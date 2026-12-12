@@ -6,10 +6,10 @@ javascript:(function(){
 
         // ===== FONTS =====
         const font1 = document.createElement('link'); font1.rel='stylesheet';
-        font1.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap';
+        font1.href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap';
         document.head.appendChild(font1);
         const font2 = document.createElement('link'); font2.rel='stylesheet';
-        font2.href='https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap';
+        font2.href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap';
         document.head.appendChild(font2);
         const font3 = document.createElement('link'); font3.rel='stylesheet';
         font3.href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&display=swap';
@@ -25,7 +25,7 @@ javascript:(function(){
 
         // ===== CSS — RED + BLACK THEME =====
         const style = document.createElement('style');
-        style.innerHTML = `#goku-app-root{font-family:'Inter',sans-serif;user-select:none;color:#d6d9e0}
+        style.innerHTML = `#goku-app-root{font-family:'Manrope',sans-serif;user-select:none;color:#d6d9e0}
 #goku-app-root *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
 #goku-trigger{position:fixed !important;bottom:85px;right:22px;width:66px;height:66px;background:#0b0b0e;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:2147483647;border:3px solid #e11d2e;overflow:hidden;transition:transform 0.2s;box-shadow:0 6px 20px rgba(225,29,46,0.45)}
@@ -37,7 +37,7 @@ javascript:(function(){
 .goku-header-left{display:flex;align-items:center;gap:11px;flex:1}
 .goku-header-logo{width:42px;height:42px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#0b0b0e;border:2px solid #e11d2e;padding:2px}
 .goku-header-info{display:flex;flex-direction:column;flex:1;gap:2px}
-.goku-header-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;color:#ffffff;letter-spacing:2px;line-height:1}
+.goku-header-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:900;color:#ffffff;letter-spacing:2px;line-height:1}
 .goku-header-sub{font-size:8px;font-weight:800;color:#ffffff;letter-spacing:2px;text-transform:uppercase;opacity:0.9;line-height:1.1}
 .goku-header-time{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;color:#ffffff;opacity:0.92;letter-spacing:0.4px;line-height:1.2}
 .goku-header-controls{display:flex;align-items:center;gap:6px}
@@ -56,10 +56,10 @@ javascript:(function(){
 .goku-hero-period{display:flex;flex-direction:column;gap:2px}
 .goku-hero-period-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1.5px;text-transform:uppercase}
 .goku-hero-period-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:900;color:#ff4757;letter-spacing:1px}
-.goku-hero-timer{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#e11d2e;border-radius:999px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:900;color:#ffffff;letter-spacing:1px}
+.goku-hero-timer{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#e11d2e;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:900;color:#ffffff;letter-spacing:1px}
 .goku-hero-timer i{font-size:11px;color:#ffffff}
 .goku-pred-display{text-align:center;padding:18px 0}
-#goku-pred{font-family:'Poppins',sans-serif;font-size:54px;font-weight:900;letter-spacing:6px;line-height:1;display:inline-block}
+#goku-pred{font-family:'Space Grotesk',sans-serif;font-size:54px;font-weight:900;letter-spacing:6px;line-height:1;display:inline-block}
 #goku-pred.big{color:#ff4757}
 #goku-pred.small{color:#22c55e}
 #goku-pred.waiting{color:#6b7280;font-size:22px;letter-spacing:4px}
@@ -74,7 +74,7 @@ javascript:(function(){
 .goku-quick-card.loss{color:#ef4444;background:#1a0d10;border-color:#4a1218}
 .goku-quick-card.total{color:#ff4757;background:#160d10;border-color:#4a1218}
 .goku-quick-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.goku-quick-val{font-family:'Poppins',sans-serif;font-size:18px;font-weight:900;line-height:1;color:currentColor}
+.goku-quick-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:900;line-height:1;color:currentColor}
 
 .goku-info-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .goku-info-card{background:#141417;border:1px solid #2a2a30;border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:9px}
@@ -83,7 +83,7 @@ javascript:(function(){
 .goku-info-icon.profit{background:#0f1a12;color:#16a34a}
 .goku-info-text{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
 .goku-info-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:0.6px;text-transform:uppercase}
-.goku-info-val{font-family:'Poppins',sans-serif;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goku-info-val{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .goku-info-val.gold{color:#ff4757}
 .goku-info-val.green{color:#16a34a}
 .goku-info-val.red{color:#ef4444}
@@ -93,7 +93,7 @@ javascript:(function(){
 .goku-mode-btn:hover{color:#ff4757;background:rgba(225,29,46,0.1)}
 .goku-mode-btn.active{background:#e11d2e;color:#ffffff}
 
-.goku-start-btn{width:100%;padding:17px;background:#e11d2e;color:#ffffff;border:none;border-radius:16px;font-family:'Poppins',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;transition:0.2s;text-transform:uppercase;box-shadow:0 4px 14px rgba(225,29,46,0.35)}
+.goku-start-btn{width:100%;padding:17px;background:#e11d2e;color:#ffffff;border:none;border-radius:16px;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;transition:0.2s;text-transform:uppercase;box-shadow:0 4px 14px rgba(225,29,46,0.35)}
 .goku-start-btn:hover{background:#ff3b4e;box-shadow:0 6px 20px rgba(225,29,46,0.5)}
 .goku-start-btn:active{transform:scale(0.98)}
 .goku-start-btn.running{background:#7f0f1b;box-shadow:0 4px 14px rgba(225,29,46,0.3)}
@@ -106,7 +106,7 @@ javascript:(function(){
 .goku-acc-ring .bg{stroke:#241014;stroke-width:10}
 .goku-acc-ring .fill{stroke:url(#gokuAccGrad);stroke-width:10;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 0.6s}
 .goku-acc-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.goku-acc-big{font-family:'Poppins',sans-serif;font-size:26px;font-weight:900;color:#ff4757;line-height:1}
+.goku-acc-big{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:900;color:#ff4757;line-height:1}
 .goku-acc-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
 .goku-acc-stats{display:flex;flex-direction:column;gap:8px;flex:1}
 .goku-acc-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#160d10;border-radius:8px;border-left:3px solid currentColor}
@@ -114,7 +114,7 @@ javascript:(function(){
 .goku-acc-stat.loss{color:#ef4444}
 .goku-acc-stat.streak{color:#ff4757}
 .goku-acc-stat-lbl{font-size:9px;font-weight:800;color:#b9bdc7;text-transform:uppercase;letter-spacing:0.5px}
-.goku-acc-stat-val{font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;color:currentColor}
+.goku-acc-stat-val{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;color:currentColor}
 
 .goku-flow-bars{display:flex;align-items:flex-end;gap:5px;height:46px;padding:4px 0;overflow-x:auto;scrollbar-width:none;margin-top:8px}
 .goku-flow-bars::-webkit-scrollbar{display:none}
@@ -129,7 +129,7 @@ javascript:(function(){
 .goku-log-card.win{border-color:#1d3a24;background:#0f1a12}
 .goku-log-card.loss{border-color:#4a1218;background:#1a0d10}
 .goku-log-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.goku-log-ball{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
+.goku-log-ball{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
 .goku-log-ball.violet{background:#a855f7}
 .goku-log-ball.red{background:#ef4444}
 .goku-log-ball.green{background:#22c55e}
@@ -147,7 +147,7 @@ javascript:(function(){
 .tag-pending{background:#3a3a40;color:#d1d5db}
 .goku-log-time{font-size:9px;font-weight:700;color:#6b7280;font-family:'JetBrains Mono',monospace}
 
-.goku-sec-title{font-family:'Poppins',sans-serif;font-size:12px;font-weight:900;color:#ff4757;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin:4px 0}
+.goku-sec-title{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:900;color:#ff4757;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin:4px 0}
 .goku-sec-title::before{content:'';width:3px;height:14px;background:#e11d2e;border-radius:3px}
 .goku-sec-title .badge{margin-left:auto;background:#160d10;color:#ff4757;padding:2px 9px;border-radius:999px;font-size:9px;border:1px solid #4a1218}
 
@@ -155,7 +155,7 @@ javascript:(function(){
 .goku-card.safety{background:#160d10;border-color:#4a1218}
 .goku-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #2a2a30}
 .goku-card.safety .goku-card-header{border-color:#4a1218}
-.goku-card-title{font-family:'Poppins',sans-serif;font-size:11px;font-weight:900;color:#ff4757;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.goku-card-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:900;color:#ff4757;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 .goku-card.safety .goku-card-title{color:#ff4757}
 .goku-card-title i{font-size:12px}
 
@@ -174,13 +174,13 @@ javascript:(function(){
 .goku-input-group{display:flex;flex-direction:column;gap:5px}
 .goku-input-group label{font-size:9px;font-weight:800;color:#8a8f9c;letter-spacing:0.5px;text-transform:uppercase}
 .goku-input-group label i{color:#ff4757;margin-right:3px}
-.goku-input-group input{width:100%;padding:11px 12px;background:#0f0f12;border:1px solid #2a2a30;border-radius:10px;color:#e5e7eb;font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;outline:none;transition:0.2s}
+.goku-input-group input{width:100%;padding:11px 12px;background:#0f0f12;border:1px solid #2a2a30;border-radius:10px;color:#e5e7eb;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;outline:none;transition:0.2s}
 .goku-input-group input:focus{border-color:#e11d2e;box-shadow:0 0 0 3px rgba(225,29,46,0.18)}
 
 .goku-preview{padding:10px 12px;background:#160d10;border:1px dashed #4a1218;border-radius:10px;font-size:10px;color:#ff8fa0;line-height:1.6;margin-bottom:10px;font-weight:700}
 .goku-preview b{color:#ff4757;font-weight:900;font-size:12px}
 
-.goku-apply-btn{width:100%;padding:13px;background:#e11d2e;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;transition:0.2s}
+.goku-apply-btn{width:100%;padding:13px;background:#e11d2e;color:#ffffff;border:none;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;transition:0.2s}
 .goku-apply-btn:hover{background:#ff3b4e}
 .goku-apply-btn:active{transform:scale(0.98)}
 .goku-apply-btn.green{background:#e11d2e}
@@ -188,7 +188,7 @@ javascript:(function(){
 
 .goku-disc-hero{background:#160d10;border:1px solid #4a1218;border-radius:18px;padding:20px 16px;text-align:center}
 .goku-disc-icon{font-size:42px;color:#ef4444;margin-bottom:8px}
-.goku-disc-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;color:#ff4757;letter-spacing:3px}
+.goku-disc-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:900;color:#ff4757;letter-spacing:3px}
 .goku-disc-sub{font-size:10px;font-weight:700;color:#8a8f9c;margin-top:5px;letter-spacing:0.5px}
 .goku-disc-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed #3a1216;align-items:flex-start}
 .goku-disc-item:last-child{border-bottom:none}
@@ -218,7 +218,7 @@ javascript:(function(){
 .goku-toast.info .goku-toast-icon{background:#e11d2e}
 .goku-toast-content{flex:1}
 .goku-toast-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-.goku-toast-title{font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#e5e7eb}
+.goku-toast-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#e5e7eb}
 .goku-toast-time{color:#8a8f9c;font-size:11px;font-weight:500}
 .goku-toast-desc{color:#b9bdc7;font-size:12px;font-weight:600}
 
@@ -233,11 +233,11 @@ javascript:(function(){
 .goku-modal-icon{font-size:44px;margin-bottom:10px}
 .goku-modal-icon.warn{color:#ff4757}
 .goku-modal-icon.danger{color:#ef4444}
-.goku-modal-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:900;color:#ff4757;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.goku-modal-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:900;color:#ff4757;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
 .goku-modal-text{font-size:12px;color:#b9bdc7;line-height:1.6;margin-bottom:20px}
 .goku-modal-text b{color:#ff4757;font-weight:900}
 .goku-modal-btns{display:flex;gap:10px}
-.goku-modal-btn{flex:1;padding:12px;border-radius:11px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;transition:0.2s;text-transform:uppercase;border:none}
+.goku-modal-btn{flex:1;padding:12px;border-radius:11px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;transition:0.2s;text-transform:uppercase;border:none}
 .goku-modal-btn.cancel{background:#26262b;color:#9ca3af;border:1px solid #3a3a40}
 .goku-modal-btn.cancel:hover{background:#3a3a40}
 .goku-modal-btn.confirm{background:#e11d2e;color:#ffffff}
@@ -313,7 +313,7 @@ javascript:(function(){
 .goku-toast-title{font-size:14.5px!important;letter-spacing:1.2px!important}
 .goku-toast.win .goku-toast-title{color:#047857!important}
 .goku-toast.loss .goku-toast-title{color:#be123c!important}
-.goku-toast-amount{font-family:'Poppins',sans-serif;font-size:23px;font-weight:900;line-height:1.15;margin-top:1px}
+.goku-toast-amount{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:900;line-height:1.15;margin-top:1px}
 .goku-toast.win .goku-toast-amount{color:#059669}
 .goku-toast.loss .goku-toast-amount{color:#e11d48}
 .goku-toast-desc{font-size:11.5px!important}
@@ -326,16 +326,58 @@ javascript:(function(){
 .goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#45b8f2,#267ed0)}
 @keyframes gokuToastProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .goku-fx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483650}
-.goku-coin{position:absolute;top:-44px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fef08a,#f59e0b 68%,#d97706);color:#92400e;font-family:'Poppins',sans-serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(217,119,6,.4);animation:gokuCoinFall 1.7s cubic-bezier(.3,.6,.6,1) forwards}
+.goku-coin{position:absolute;top:-44px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fef08a,#f59e0b 68%,#d97706);color:#92400e;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(217,119,6,.4);animation:gokuCoinFall 1.7s cubic-bezier(.3,.6,.6,1) forwards}
 .goku-confetti{position:absolute;top:-18px;width:8px;height:13px;border-radius:2px;animation:gokuCoinFall 1.55s cubic-bezier(.3,.6,.6,1) forwards}
 @keyframes gokuCoinFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}82%{opacity:1}100%{transform:translate(var(--drift),105vh) rotate(var(--spin));opacity:0}}
 .goku-loss-glow{position:fixed;inset:0;pointer-events:none;z-index:2147483649;box-shadow:inset 0 0 90px 26px rgba(225,29,72,.42);animation:gokuLossGlow .95s ease-out forwards}
 @keyframes gokuLossGlow{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
-#goku-streak-badge{display:none;margin:9px auto 0;width:fit-content;padding:6px 14px;border-radius:999px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:900;letter-spacing:1.2px}
+#goku-streak-badge{display:none;margin:9px auto 0;width:fit-content;padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:900;letter-spacing:1.2px}
 #goku-streak-badge.fire{display:block;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;border:1px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.35);animation:gokuStreakPulse 1.15s ease-in-out infinite}
 #goku-streak-badge.cold{display:block;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:1px solid #38bdf8;box-shadow:0 6px 16px rgba(56,189,248,.30)}
 @keyframes gokuStreakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 @media(prefers-reduced-motion:reduce){#goku-panel.goku-panel-in,.goku-coin,.goku-confetti,#goku-streak-badge.fire{animation:none!important}}
+
+/* ===== COMPACT DASHBOARD + SPACE GROTESK / MANROPE ===== */
+#goku-app-root,#goku-app-root button,#goku-app-root input,#goku-app-root select{font-family:'Manrope',sans-serif!important}
+.goku-header-title,#goku-pred,.goku-quick-val,.goku-info-val,.goku-start-btn,.goku-toast-title,.goku-toast-amount,.goku-modal-title,.goku-acc-big,.goku-hero-timer,#goku-streak-badge{font-family:'Space Grotesk',sans-serif!important}
+#goku-panel{width:min(342px,94vw)!important;max-height:92vh!important;border-radius:22px!important}
+.goku-header{padding:9px 12px!important}
+.goku-header-logo{width:36px!important;height:36px!important}
+.goku-header-title{font-size:15px!important;letter-spacing:1.4px!important}
+.goku-header-sub{font-size:7.5px!important}
+.goku-header-time{font-size:7.5px!important}
+.goku-status-pill{padding:4px 9px!important;font-size:8.5px!important}
+.goku-close-btn{width:27px!important;height:27px!important;font-size:14px!important}
+.goku-tab{gap:8px!important;padding:10px!important}
+.goku-hero{padding:11px 12px!important;border-radius:17px!important}
+.goku-hero-top{margin-bottom:4px!important}
+.goku-hero-period-val{font-size:12.5px!important}
+.goku-hero-timer{padding:5px 11px!important;font-size:14px!important}
+.goku-pred-display{padding:9px 0 7px!important}
+#goku-pred{font-size:46px!important;letter-spacing:5px!important}
+#goku-pred.waiting{font-size:19px!important;letter-spacing:3px!important}
+.goku-ki-wrap{margin-bottom:2px!important}
+.goku-ki-bar{height:8px!important}
+.goku-quick-strip.goku-quick-4{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+.goku-quick-4 .goku-quick-card{padding:8px 3px!important;border-radius:13px!important}
+.goku-quick-4 .goku-quick-lbl{font-size:7.5px!important;margin-bottom:3px!important}
+.goku-quick-4 .goku-quick-val{font-size:15.5px!important}
+.goku-quick-card.profit{color:#159b70;background:#effcf7!important;border-color:#c9f0df!important}
+.goku-quick-card.profit .goku-quick-val{font-size:12.5px!important;padding-top:2px}
+.goku-balance-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #d5eaf9;border-radius:15px;padding:9px 12px;box-shadow:0 3px 12px rgba(45,125,180,.05)}
+.goku-balance-left{display:flex;align-items:center;gap:9px;min-width:0}
+.goku-balance-strip .goku-info-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.goku-balance-strip .goku-info-val{font-size:15px!important}
+.goku-history-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.goku-history-balls{display:flex;gap:4px}
+.goku-mode-row{display:flex;align-items:center;gap:8px}
+.goku-mode-row .goku-modes{flex:1}
+.goku-mode-btn{padding:8px!important}
+.goku-status-line{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:800;color:#7897ad;letter-spacing:.5px;white-space:nowrap}
+.goku-status-line i{color:#38a6e5;font-size:6px}
+.goku-start-btn{position:sticky;bottom:0;z-index:5;padding:14px!important;font-size:16px!important;border-radius:14px!important;letter-spacing:2.5px!important;box-shadow:0 10px 24px rgba(40,130,195,.32)!important}
+.goku-nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){#goku-pred{font-size:40px!important}.goku-quick-4 .goku-quick-val{font-size:14px!important}.goku-quick-card.profit .goku-quick-val{font-size:11.5px!important}.goku-balance-strip .goku-info-val{font-size:13.5px!important}}
 `;
         document.head.appendChild(style);
 
@@ -386,42 +428,38 @@ javascript:(function(){
                             </div>
                         </div>
 
-                        <div class="goku-quick-strip">
+                        <div class="goku-quick-strip goku-quick-4">
                             <div class="goku-quick-card total"><div class="goku-quick-lbl">Rounds</div><div class="goku-quick-val" id="st-tot">0</div></div>
                             <div class="goku-quick-card win"><div class="goku-quick-lbl">Wins</div><div class="goku-quick-val" id="st-win">0</div></div>
                             <div class="goku-quick-card loss"><div class="goku-quick-lbl">Losses</div><div class="goku-quick-val" id="st-los">0</div></div>
+                            <div class="goku-quick-card profit"><div class="goku-quick-lbl">Profit</div><div class="goku-quick-val" id="st-pro">₹0.00</div></div>
                         </div>
 
-                        <div class="goku-info-duo">
-                            <div class="goku-info-card">
+                        <div class="goku-balance-strip">
+                            <div class="goku-balance-left">
                                 <div class="goku-info-icon money"><i class="fa-solid fa-wallet"></i></div>
                                 <div class="goku-info-text">
                                     <span class="goku-info-lbl">BALANCE</span>
                                     <span class="goku-info-val gold" id="goku-bal-val">₹0.00</span>
                                 </div>
                             </div>
-                            <div class="goku-info-card">
-                                <div class="goku-info-icon profit"><i class="fa-solid fa-chart-line"></i></div>
-                                <div class="goku-info-text">
-                                    <span class="goku-info-lbl">PROFIT</span>
-                                    <span class="goku-info-val green" id="st-pro">₹0.00</span>
-                                </div>
+                            <div class="goku-history-wrap">
+                                <span class="goku-info-lbl">LAST RESULTS</span>
+                                <div class="goku-history-balls" id="goku-history-balls"></div>
                             </div>
                         </div>
 
-                        <div class="goku-modes">
-                            <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60">WINGO 1 MIN</button>
+                        <div class="goku-mode-row">
+                            <div class="goku-modes">
+                                <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60">WINGO 1 MIN</button>
+                            </div>
+                            <div class="goku-status-line">
+                                <i class="fa-solid fa-circle"></i>
+                                <span id="goku-status-txt">RDX: STANDBY</span>
+                            </div>
                         </div>
 
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
-
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding: 4px 2px;">
-                            <div style="display:flex; align-items:center; gap:6px; font-size:9px; font-weight:900; color:#6b7280; letter-spacing:0.5px;">
-                                <i class="fa-solid fa-circle" style="color:#ff4757; font-size:6px;"></i>
-                                <span id="goku-status-txt">RDX: STANDBY</span>
-                            </div>
-                            <div style="display:flex; gap:5px;" id="goku-history-balls"></div>
-                        </div>
                     </div>
 
                     <div class="goku-tab" id="tab-history">
@@ -567,7 +605,7 @@ javascript:(function(){
                         </div>
 
                         <div style="text-align:center; padding:14px 12px 8px; font-size:10px; color:#9ca3af; font-weight:800; letter-spacing:1px; line-height:1.6;">
-                            <div style="font-family:'Poppins',sans-serif;font-size:11px;color:#ff4757;letter-spacing:1.5px;margin-bottom:4px;">RDX ONI AUTO BET</div>
+                            <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;color:#ff4757;letter-spacing:1.5px;margin-bottom:4px;">RDX ONI AUTO BET</div>
                             <i class="fa-solid fa-heart" style="color:#ef4444;"></i>
                             &nbsp; Developer ~ @rdxpredictions &nbsp;
                             <i class="fa-solid fa-heart" style="color:#ef4444;"></i>
