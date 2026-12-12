@@ -712,8 +712,8 @@ javascript:(function(){
         // ===================================================
         // DEVIL.html PREDICTION LOGIC (as-it-is) + TIME SLOT LIMIT
         // Prediction + Auto Bet SIRF in time slots me work karega:
-        //   1) 9:40 AM - 10:10 AM   2) 11:20 AM - 11:40 AM
-        //   3) 6:00 PM - 6:30 PM    4) 12:20 AM - 12:40 AM
+        //   1) 9:40 AM - 10:10 AM   2) 6:00 PM - 6:30 PM
+        //   3) 9:00 PM - 9:30 PM    4) 12:20 AM - 12:40 AM
         // Baaki kisi time par prediction show nahi hogi aur auto bet nahi lagega.
         // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
         // predictionLogs se bhara jata hai (logic text unchanged).
@@ -724,8 +724,8 @@ javascript:(function(){
         // Time slots (phone ke local time par, start/end minute dono included)
         const PRED_TIME_SLOTS = [
             [9 * 60 + 40, 10 * 60 + 10],   // 9:40 AM - 10:10 AM
-            [11 * 60 + 20, 11 * 60 + 40],  // 11:20 AM - 11:40 AM
             [18 * 60, 18 * 60 + 30],       // 6:00 PM - 6:30 PM
+            [21 * 60, 21 * 60 + 30],       // 9:00 PM - 9:30 PM
             [0 * 60 + 20, 0 * 60 + 40]     // 12:20 AM - 12:40 AM
         ];
 
