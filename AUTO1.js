@@ -672,59 +672,56 @@ javascript:(function(){
         let sessionWarned = false;
 
         // ===================================================
-        // RDX PERIOD FORMULA ENGINE (single logic)
-        // ---------------------------------------------------
-        // 1. Target period ke last 3 digits lo  (e.g. 20261209100010824 -> 824)
-        // 2. Un 3 digits ka sum karo            (8+2+4 = 14)
-        // 3. Sum x pichle period ka ACTUAL result number (14 x 7 = 98)
-        // 4. Product ko repeated digit-sum se single digit tak lao (98 -> 17 -> 8)
-        // 5. 0-4 = SMALL, 5-9 = BIG
-        //
-        // GATE: prediction + auto-bet SIRF tab jab last 3 digits
-        //       250-275, 350-375 ya 750-775 range me hon.
-        //       Baaki samay prediction show nahi hoga aur AutoBet work nahi karega.
+        // DEVIL.html PREDICTION LOGIC (as-it-is, no period gate)
+        // Prediction har period par hogi, koi 250-275 jaisi limit nahi.
+        // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
+        // predictionLogs se bhara jata hai (logic text unchanged).
         // ===================================================
-        const PRED_GATE_WINDOWS = [[250, 275], [350, 375], [750, 775]];
+        let state = { history: [] };
+        let devilCache = { period: null, result: null };
 
-        function last3Digits(periodStr) {
-            const s = String(periodStr || '');
-            return s.length >= 3 ? parseInt(s.slice(-3), 10) : NaN;
+        function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
+
+        /* AI Prediction Generator for Current Live Period */
+        function genPrediction(recentNums){
+          const last  = recentNums.length ? recentNums[0] : 7;
+          const last2 = recentNums.length > 1 ? recentNums[1] : 3;
+          const last3 = recentNums.length > 2 ? recentNums[2] : 6;
+          const b1 = bsOf(last), b2 = bsOf(last2), b3 = bsOf(last3);
+
+          let bs, patternName;
+          if(b1 === b2 && b2 === b3){
+            bs = b1;
+            patternName = "Dragon Streak 🔥";
+          }else if(b1 !== b2 && b2 !== b3){
+            bs = b1 === "BIG" ? "SMALL" : "BIG";
+            patternName = "Zig-Zag Mirror ⚡";
+          }else if(b1 === b2){
+            bs = b1 === "BIG" ? "SMALL" : "BIG";
+            patternName = "AABB Double Twin 🎯";
+          }else{
+            bs = b1;
+            patternName = "Quantum Momentum 🚀";
+          }
+
+          const pool = bs === "BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
+          const num = pool[Math.floor(Math.random() * pool.length)];
+          const conf = (95.4 + Math.random() * 3.8).toFixed(1);
+
+          // Check if last resolved round was a LOSS to recommend Level 2
+          const lastResolved = state.history.find(h => h.resolved);
+          const stepAdvice = (lastResolved && lastResolved.overall === "LOSS")
+            ? "Level 2 (3x Recovery)"
+            : "Level 1 (Base Safe)";
+
+          return {
+            bs, num, conf, patternName, stepAdvice,
+            bsHint: patternName,
+            numHint: `High-Prob ${bs} Number`
+          };
         }
 
-        function isPredictionWindow(last3) {
-            if (isNaN(last3)) return false;
-            return PRED_GATE_WINDOWS.some(w => last3 >= w[0] && last3 <= w[1]);
-        }
-
-        function digitSum(n) {
-            let s = 0;
-            String(n).split('').forEach(d => { s += parseInt(d, 10); });
-            return s;
-        }
-
-        function reduceToSingleDigit(n) {
-            while (n > 9) { n = digitSum(n); }
-            return n; // 0 explicitly stays 0
-        }
-
-        function rdxPredict(targetPeriod, history) {
-            const last3 = last3Digits(targetPeriod);
-            if (!isPredictionWindow(last3)) return null; // outside window -> no prediction
-
-            if (!history || history.length === 0) return null;
-            const prevIssue = (BigInt(targetPeriod) - 1n).toString();
-            const prev = history.find(h => String(h.issueNumber) === prevIssue);
-            if (!prev || typeof prev.number !== 'number' || isNaN(prev.number)) return null;
-
-            const total = digitSum(last3);                    // 824 -> 14
-            const product = total * prev.number;              // 14 x 7 = 98
-            const finalDigit = reduceToSingleDigit(product);  // 98 -> 17 -> 8
-            const size = finalDigit <= 4 ? 'SMALL' : 'BIG';
-            const confidence = (finalDigit === 0 || finalDigit === 9) ? 92 : 88;
-            return { size: size, confidence: confidence, digit: finalDigit };
-        }
-
-        // ===== PREDICTION DISPLAY (gated by RDX window) =====
+        // ===== PREDICTION DISPLAY (DEVIL logic, har period) =====
         function updatePredictionDisplay() {
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
@@ -738,22 +735,32 @@ javascript:(function(){
             }
 
             let result = null;
-            try { result = rdxPredict(lastPeriodFetched, latestHistoryData); } catch(e) { result = null; }
+            try {
+                if (devilCache.period === lastPeriodFetched && devilCache.result) {
+                    result = devilCache.result; // ek period = ek hi prediction (DEVIL jaisa lock)
+                } else {
+                    state.history = predictionLogs
+                        .filter(l => l.status === 'WIN' || l.status === 'LOSS')
+                        .map(l => ({ resolved: true, overall: l.status }));
+                    const recentNums = latestHistoryData.slice(0, 12).map(h => Number(h.number));
+                    result = genPrediction(recentNums);
+                    devilCache = { period: lastPeriodFetched, result: result };
+                }
+            } catch(e) { result = null; }
 
             if (!result) {
-                // Out of window OR previous result not available -> NO prediction, NO autobet
                 currentPredictionObj = null;
-                pEl.innerHTML = isPredictionWindow(last3Digits(lastPeriodFetched)) ? 'CHARGING...' : 'WINDOW LOCKED';
+                pEl.innerHTML = 'CHARGING...';
                 pEl.className = 'waiting';
                 confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
 
-            currentPredictionObj = { size: result.size, conf: result.confidence };
-            pEl.innerHTML = result.size;
-            pEl.className = result.size === 'BIG' ? 'big' : 'small';
-            confTxt.innerText = result.confidence + '%';
-            confFill.style.width = result.confidence + '%';
+            currentPredictionObj = { size: result.bs, conf: result.conf, num: result.num, patternName: result.patternName };
+            pEl.innerHTML = result.bs;
+            pEl.className = result.bs === 'BIG' ? 'big' : 'small';
+            confTxt.innerText = result.conf + '%';
+            confFill.style.width = parseFloat(result.conf) + '%';
         }
 
         // ===== FETCH API =====
@@ -1138,7 +1145,7 @@ javascript:(function(){
                     applySafety();
                     showModal(
                         'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX PERIOD FORMULA</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
+                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>DEVIL AI PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
                         'warn',
                         startBot
                     );
@@ -1326,8 +1333,6 @@ javascript:(function(){
 
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
-            // RDX GATE: auto-bet ONLY inside 250-275 / 350-375 / 750-775 window
-            if (!isPredictionWindow(last3Digits(lastPeriodFetched))) return;
             if (!currentPredictionObj || activeBetPending) return;
 
             betLevelsArray = generateBetLevels();
