@@ -710,13 +710,30 @@ javascript:(function(){
         let sessionWarned = false;
 
         // ===================================================
-        // DEVIL.html PREDICTION LOGIC (as-it-is, no period gate)
-        // Prediction har period par hogi, koi 250-275 jaisi limit nahi.
+        // DEVIL.html PREDICTION LOGIC (as-it-is) + TIME SLOT LIMIT
+        // Prediction + Auto Bet SIRF in time slots me work karega:
+        //   1) 9:40 AM - 10:10 AM   2) 11:20 AM - 11:40 AM
+        //   3) 6:00 PM - 6:30 PM    4) 12:20 AM - 12:40 AM
+        // Baaki kisi time par prediction show nahi hogi aur auto bet nahi lagega.
         // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
         // predictionLogs se bhara jata hai (logic text unchanged).
         // ===================================================
         let state = { history: [] };
         let devilCache = { period: null, result: null };
+
+        // Time slots (phone ke local time par, start/end minute dono included)
+        const PRED_TIME_SLOTS = [
+            [9 * 60 + 40, 10 * 60 + 10],   // 9:40 AM - 10:10 AM
+            [11 * 60 + 20, 11 * 60 + 40],  // 11:20 AM - 11:40 AM
+            [18 * 60, 18 * 60 + 30],       // 6:00 PM - 6:30 PM
+            [0 * 60 + 20, 0 * 60 + 40]     // 12:20 AM - 12:40 AM
+        ];
+
+        function isPredictionTimeSlot(now) {
+            const d = now || new Date();
+            const mins = d.getHours() * 60 + d.getMinutes();
+            return PRED_TIME_SLOTS.some(s => mins >= s[0] && mins <= s[1]);
+        }
 
         function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
 
@@ -759,11 +776,19 @@ javascript:(function(){
           };
         }
 
-        // ===== PREDICTION DISPLAY (DEVIL logic, har period) =====
+        // ===== PREDICTION DISPLAY (DEVIL logic, sirf time slot me) =====
         function updatePredictionDisplay() {
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
             const confFill = document.getElementById('goku-conf-fill');
+
+            if (!isPredictionTimeSlot()) {
+                // Time slot ke bahar -> NO prediction, NO auto bet
+                currentPredictionObj = null;
+                pEl.innerHTML = 'TIME LOCKED'; pEl.className = 'waiting';
+                confTxt.innerText = '0%'; confFill.style.width = '0%';
+                return;
+            }
 
             if (!latestHistoryData || latestHistoryData.length === 0) {
                 currentPredictionObj = null;
@@ -1183,7 +1208,7 @@ javascript:(function(){
                     applySafety();
                     showModal(
                         'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>DEVIL AI PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
+                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
                         'warn',
                         startBot
                     );
@@ -1371,6 +1396,7 @@ javascript:(function(){
 
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
+            if (!isPredictionTimeSlot()) return; // time slot ke bahar auto bet band
             if (!currentPredictionObj || activeBetPending) return;
 
             betLevelsArray = generateBetLevels();
