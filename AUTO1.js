@@ -295,6 +295,47 @@ javascript:(function(){
 .goku-toast-title{color:#245778!important}.goku-toast-desc,.goku-modal-text{color:#64839b!important}.goku-modal-text b{color:#1976b8!important}
 .goku-modal-overlay{background:rgba(24,65,96,.28)!important}.goku-modal-btn.cancel{background:#edf6fc!important;color:#54758d!important;border:1px solid #d3e6f3!important}
 @media(max-width:420px){#goku-panel{width:94vw!important;max-height:90vh!important}.goku-tab{padding:9px!important;gap:8px!important}.goku-hero{padding:11px!important}.goku-quick-card{padding:8px 6px!important}.goku-info-card{padding:9px!important}.goku-acc-ring{width:112px!important;height:112px!important}}
+
+/* ===== SELECTED 6: GLASS TOAST + CELEBRATION + COUNT-UP + STREAK + SOUND/HAPTIC + SPRING PANEL ===== */
+#goku-backdrop{position:fixed;inset:0;background:rgba(15,45,75,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:2147483645}
+#goku-backdrop.show{opacity:1;pointer-events:auto}
+@keyframes gokuPanelSpring{0%{opacity:0;transform:translate(-50%,-46%) scale(.92)}55%{opacity:1;transform:translate(-50%,-50.6%) scale(1.02)}78%{transform:translate(-50%,-49.7%) scale(.995)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#goku-panel.goku-panel-in{animation:gokuPanelSpring .48s cubic-bezier(.2,.9,.3,1.2) both}
+.goku-toast{overflow:hidden!important;border-radius:20px!important;padding:15px 16px 18px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.goku-toast.win{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(236,253,245,.94))!important;border:1.5px solid #6ee7b7!important;box-shadow:0 18px 44px rgba(16,185,129,.30)!important}
+.goku-toast.loss{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(255,241,242,.94))!important;border:1.5px solid #fda4af!important;box-shadow:0 18px 44px rgba(244,63,94,.26)!important;animation:goku-toast-in .4s cubic-bezier(.34,1.56,.64,1) forwards,goku-toast-out .35s cubic-bezier(.6,0,.4,1) 3.15s forwards,gokuToastShake .45s ease .08s}
+.goku-toast.info{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(232,246,255,.94))!important;border:1.5px solid #a5d8f8!important;box-shadow:0 18px 44px rgba(37,139,210,.26)!important}
+@keyframes gokuToastShake{0%,100%{transform:translateX(-50%)}20%{transform:translateX(calc(-50% - 7px))}45%{transform:translateX(calc(-50% + 6px))}70%{transform:translateX(calc(-50% - 4px))}88%{transform:translateX(calc(-50% + 2px))}}
+.goku-toast-icon{width:48px!important;height:48px!important;border-radius:50%!important;font-size:21px!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 8px 18px rgba(0,0,0,.16)}
+.goku-toast.win .goku-toast-icon{background:linear-gradient(140deg,#34d399,#059669)!important}
+.goku-toast.loss .goku-toast-icon{background:linear-gradient(140deg,#fb7185,#e11d48)!important}
+.goku-toast.info .goku-toast-icon{background:linear-gradient(140deg,#45b8f2,#267ed0)!important}
+.goku-toast-title{font-size:14.5px!important;letter-spacing:1.2px!important}
+.goku-toast.win .goku-toast-title{color:#047857!important}
+.goku-toast.loss .goku-toast-title{color:#be123c!important}
+.goku-toast-amount{font-family:'Poppins',sans-serif;font-size:23px;font-weight:900;line-height:1.15;margin-top:1px}
+.goku-toast.win .goku-toast-amount{color:#059669}
+.goku-toast.loss .goku-toast-amount{color:#e11d48}
+.goku-toast-desc{font-size:11.5px!important}
+.goku-streak-chip{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.goku-toast.win .goku-streak-chip{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
+.goku-toast.loss .goku-streak-chip{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc}
+.goku-toast-progress{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left;animation:gokuToastProgress 3.15s linear forwards}
+.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#34d399,#059669)}
+.goku-toast.loss .goku-toast-progress{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#45b8f2,#267ed0)}
+@keyframes gokuToastProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.goku-fx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483650}
+.goku-coin{position:absolute;top:-44px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fef08a,#f59e0b 68%,#d97706);color:#92400e;font-family:'Poppins',sans-serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(217,119,6,.4);animation:gokuCoinFall 1.7s cubic-bezier(.3,.6,.6,1) forwards}
+.goku-confetti{position:absolute;top:-18px;width:8px;height:13px;border-radius:2px;animation:gokuCoinFall 1.55s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes gokuCoinFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}82%{opacity:1}100%{transform:translate(var(--drift),105vh) rotate(var(--spin));opacity:0}}
+.goku-loss-glow{position:fixed;inset:0;pointer-events:none;z-index:2147483649;box-shadow:inset 0 0 90px 26px rgba(225,29,72,.42);animation:gokuLossGlow .95s ease-out forwards}
+@keyframes gokuLossGlow{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+#goku-streak-badge{display:none;margin:9px auto 0;width:fit-content;padding:6px 14px;border-radius:999px;font-family:'Poppins',sans-serif;font-size:11px;font-weight:900;letter-spacing:1.2px}
+#goku-streak-badge.fire{display:block;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;border:1px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.35);animation:gokuStreakPulse 1.15s ease-in-out infinite}
+#goku-streak-badge.cold{display:block;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:1px solid #38bdf8;box-shadow:0 6px 16px rgba(56,189,248,.30)}
+@keyframes gokuStreakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){#goku-panel.goku-panel-in,.goku-coin,.goku-confetti,#goku-streak-badge.fire{animation:none!important}}
 `;
         document.head.appendChild(style);
 
@@ -302,6 +343,7 @@ javascript:(function(){
         root.innerHTML = `
             <div id="goku-trigger">${GOKU_LOGO}</div>
 
+            <div id="goku-backdrop"></div>
             <div id="goku-panel">
                 <div class="goku-header" id="goku-move">
                     <div class="goku-header-left">
@@ -333,6 +375,7 @@ javascript:(function(){
                             </div>
                             <div class="goku-pred-display">
                                 <div id="goku-pred" class="waiting">CHARGING...</div>
+                                <div id="goku-streak-badge"></div>
                             </div>
                             <div class="goku-ki-wrap">
                                 <div class="goku-ki-head">
@@ -556,12 +599,15 @@ javascript:(function(){
         const trigger = document.getElementById('goku-trigger');
         const panel = document.getElementById('goku-panel');
         const closeBtn = document.getElementById('goku-close');
+        const backdrop = document.getElementById('goku-backdrop');
 
         trigger.style.setProperty('display', 'flex', 'important');
         panel.style.display = 'none';
 
-        trigger.onclick = () => { panel.style.display = 'flex'; trigger.style.setProperty('display', 'none', 'important'); };
-        closeBtn.onclick = () => { panel.style.display = 'none'; trigger.style.setProperty('display', 'flex', 'important'); };
+        trigger.onclick = () => { panel.style.display = 'flex'; trigger.style.setProperty('display', 'none', 'important'); if (backdrop) backdrop.classList.add('show'); panel.classList.remove('goku-panel-in'); void panel.offsetWidth; panel.classList.add('goku-panel-in'); };
+        const closePanelUI = () => { panel.style.display = 'none'; trigger.style.setProperty('display', 'flex', 'important'); if (backdrop) backdrop.classList.remove('show'); };
+        closeBtn.onclick = closePanelUI;
+        if (backdrop) backdrop.onclick = closePanelUI;
 
         // ===== DRAG =====
         function dragElement(elmnt, handle) {
@@ -932,15 +978,144 @@ javascript:(function(){
             ov.querySelector('#goku-m-confirm').onclick = () => closeModal(onConfirm);
         }
 
-        // ===== TOAST =====
+        // ===== TOAST (premium glass design; same calls, same timing) =====
+        function rdxFxSound(type) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : [85, 45, 85]);
+            } catch (e) {}
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                const ctx = rdxFxSound.ctx || (rdxFxSound.ctx = new AC());
+                if (ctx.state === 'suspended') ctx.resume();
+                const notes = type === 'win' ? [880, 1174, 1568] : [220, 164];
+                notes.forEach((f, i) => {
+                    const o = ctx.createOscillator(), g = ctx.createGain();
+                    o.type = 'sine'; o.frequency.value = f;
+                    const at = ctx.currentTime + i * 0.12;
+                    g.gain.setValueAtTime(0.0001, at);
+                    g.gain.exponentialRampToValueAtTime(0.11, at + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
+                    o.connect(g); g.connect(ctx.destination);
+                    o.start(at); o.stop(at + 0.27);
+                });
+            } catch (e) {}
+        }
+        function rdxCelebrate() {
+            try {
+                const layer = document.createElement('div');
+                layer.className = 'goku-fx-layer';
+                const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
+                for (let i = 0; i < 16; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'goku-coin'; c.textContent = '₹';
+                    c.style.left = (4 + Math.random() * 90) + '%';
+                    c.style.animationDelay = (Math.random() * 0.35) + 's';
+                    c.style.setProperty('--drift', ((Math.random() - 0.5) * 130) + 'px');
+                    c.style.setProperty('--spin', (300 + Math.random() * 420) + 'deg');
+                    layer.appendChild(c);
+                }
+                for (let i = 0; i < 22; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'goku-confetti';
+                    c.style.left = (2 + Math.random() * 94) + '%';
+                    c.style.background = colors[i % colors.length];
+                    c.style.animationDelay = (Math.random() * 0.4) + 's';
+                    c.style.setProperty('--drift', ((Math.random() - 0.5) * 170) + 'px');
+                    c.style.setProperty('--spin', (360 + Math.random() * 540) + 'deg');
+                    layer.appendChild(c);
+                }
+                document.body.appendChild(layer);
+                setTimeout(() => { if (layer) layer.remove(); }, 2300);
+            } catch (e) {}
+        }
+        function rdxLossGlow() {
+            try {
+                const g = document.createElement('div');
+                g.className = 'goku-loss-glow';
+                document.body.appendChild(g);
+                setTimeout(() => { if (g) g.remove(); }, 1000);
+            } catch (e) {}
+        }
+        function rdxUpdateStreakBadge() {
+            try {
+                const b = document.getElementById('goku-streak-badge');
+                if (!b || typeof stats === 'undefined') return;
+                const s = stats.currentStreak;
+                if (s >= 3) { b.className = 'fire'; b.textContent = '🔥 WIN STREAK x' + s; }
+                else if (s <= -3) { b.className = 'cold'; b.textContent = '❄ LOSS STREAK x' + Math.abs(s); }
+                else { b.className = ''; b.textContent = ''; }
+            } catch (e) {}
+        }
         function showToast(type, title, desc) {
             const t = document.createElement('div');
             t.className = 'goku-toast ' + type;
-            const icon = type === 'win' ? 'fa-solid fa-bolt' : (type === 'loss' ? 'fa-solid fa-heart-crack' : 'fa-solid fa-shield-halved');
-            t.innerHTML = `<div class="goku-toast-icon"><i class="${icon}"></i></div><div class="goku-toast-content"><div class="goku-toast-header"><div class="goku-toast-title">${title}</div><div class="goku-toast-time">now</div></div><div class="goku-toast-desc">${desc}</div></div>`;
+            const icon = type === 'win' ? 'fa-solid fa-trophy' : (type === 'loss' ? 'fa-solid fa-heart-crack' : 'fa-solid fa-shield-halved');
+            const m = String(desc || '').match(/₹([\d.]+)/);
+            const streak = (typeof stats !== 'undefined') ? stats.currentStreak : 0;
+            const chip = ((type === 'win' && streak >= 2) || (type === 'loss' && streak <= -2))
+                ? '<div class="goku-streak-chip">' + (type === 'win' ? '🔥 x' + streak : '❄ x' + Math.abs(streak)) + '</div>' : '';
+            const body = (m && (type === 'win' || type === 'loss'))
+                ? '<div class="goku-toast-amount" data-amt="' + m[1] + '">' + (type === 'win' ? '+₹0.00' : '-₹0.00') + '</div><div class="goku-toast-desc">' + (type === 'win' ? 'Profit credited this round' : 'Deducted this round') + '</div>'
+                : '<div class="goku-toast-desc">' + desc + '</div>';
+            t.innerHTML = '<div class="goku-toast-icon"><i class="' + icon + '"></i></div><div class="goku-toast-content"><div class="goku-toast-header"><div class="goku-toast-title">' + title + '</div>' + chip + '</div>' + body + '</div><div class="goku-toast-progress"></div>';
             document.body.appendChild(t);
+            const amtEl = t.querySelector('.goku-toast-amount');
+            if (amtEl) {
+                const target = parseFloat(amtEl.getAttribute('data-amt')) || 0;
+                const sign = type === 'win' ? '+₹' : '-₹';
+                const t0 = performance.now();
+                const tickAmt = (now) => {
+                    const k = Math.min(1, (now - t0) / 650);
+                    amtEl.textContent = sign + (target * (1 - Math.pow(1 - k, 3))).toFixed(2);
+                    if (k < 1) requestAnimationFrame(tickAmt);
+                };
+                requestAnimationFrame(tickAmt);
+            }
+            if (type === 'win') { rdxCelebrate(); rdxFxSound('win'); }
+            else if (type === 'loss') { rdxLossGlow(); rdxFxSound('loss'); }
+            rdxUpdateStreakBadge();
             setTimeout(() => { if (t) t.remove(); }, 3550);
         }
+        // ===== BALANCE / PROFIT COUNT-UP (display only) =====
+        (function rdxCountUpInit() {
+            try {
+                ['goku-bal-val', 'st-pro'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (!el || !window.MutationObserver) return;
+                    let shown = 0, animating = false, raf = 0;
+                    const parse = (txt) => {
+                        const v = parseFloat(String(txt).replace(/[^\d.]/g, '')) || 0;
+                        return String(txt).indexOf('-') > -1 ? -v : v;
+                    };
+                    shown = parse(el.textContent);
+                    new MutationObserver(() => {
+                        if (animating) return;
+                        const target = parse(el.textContent);
+                        if (target === shown) return;
+                        const from = shown;
+                        animating = true;
+                        cancelAnimationFrame(raf);
+                        const t0 = performance.now();
+                        const fmt = (v) => id === 'st-pro'
+                            ? (v >= 0 ? '+₹' : '-₹') + Math.abs(v).toFixed(2)
+                            : '₹' + v.toFixed(2);
+                        const tick = (now) => {
+                            const k = Math.min(1, (now - t0) / 600);
+                            const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
+                            el.textContent = fmt(v);
+                            if (k < 1) { raf = requestAnimationFrame(tick); }
+                            else { shown = target; el.textContent = fmt(target); animating = false; }
+                        };
+                        raf = requestAnimationFrame(tick);
+                    }).observe(el, { childList: true, characterData: true, subtree: true });
+                });
+                const streakEl = document.getElementById('hist-stat-streak');
+                if (streakEl && window.MutationObserver) {
+                    new MutationObserver(rdxUpdateStreakBadge).observe(streakEl, { childList: true, characterData: true, subtree: true });
+                }
+            } catch (e) {}
+        })();
 
         // ===== BOT START/STOP =====
         const botBtnUI = document.getElementById('goku-bot-btn');
