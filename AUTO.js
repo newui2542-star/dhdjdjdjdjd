@@ -21,7 +21,7 @@ javascript:(function(){
         const root = document.createElement('div'); root.id='goku-app-root';
 
         // ===== LOGO (PNG IMAGE) =====
-        const GOKU_LOGO = `<img src="https://i.ibb.co/My2YFbbB/1000338459-removebg-preview.png" alt="GOKU" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;">`;
+        const GOKU_LOGO = `<img src="https://i.ibb.co/vCSsKcC2/IMG-20261210-013828-820.jpg" alt="GOKU" style="width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;">`;
 
         // ===== CSS — RED + BLACK THEME =====
         const style = document.createElement('style');
