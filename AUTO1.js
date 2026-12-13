@@ -528,6 +528,10 @@ javascript:(function(){
                                 <div class="goku-toggle-lbl">Session Alert<small>Warn after 60 min of running</small></div>
                                 <label class="goku-switch"><input type="checkbox" id="sg-session-toggle" checked><span class="goku-switch-slider"></span></label>
                             </div>
+                            <div class="goku-toggle-row">
+                                <div class="goku-toggle-lbl">Automatic Auto Bet Off<small>15 bets ke baad auto bet khud band ho jayega</small></div>
+                                <label class="goku-switch"><input type="checkbox" id="sg-autooff-toggle" checked><span class="goku-switch-slider"></span></label>
+                            </div>
 
                             <div class="goku-input-row" style="margin-top:12px;">
                                 <div class="goku-input-group">
@@ -546,37 +550,14 @@ javascript:(function(){
                         <div class="goku-card">
                             <div class="goku-card-header">
                                 <div class="goku-card-title"><i class="fa-solid fa-bolt"></i> SMART BETTING</div>
-                                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:9px; color:#ff4757; font-weight:900; letter-spacing:0.5px;">
-                                    <input type="checkbox" id="bm-autoscale-toggle" style="accent-color:#ff4757; width:14px; height:14px;">
-                                    AUTO
-                                </label>
+                                <span style="font-size:8px; padding:3px 8px; background:#e8f5ff; color:#267fb9; border:1px solid #cce7f8; border-radius:999px; font-weight:900; letter-spacing:0.5px;">5 LEVEL</span>
                             </div>
-
-                            <div class="goku-input-row">
-                                <div class="goku-input-group" id="box-base-bet">
-                                    <label><i class="fa-solid fa-coins"></i> First Bet (₹)</label>
-                                    <input type="number" id="bm-first-bet" value="10" min="1">
-                                </div>
-                                <div class="goku-input-group" id="box-maintain-lvl" style="display:none;">
-                                    <label><i class="fa-solid fa-layer-group"></i> Auto Lvl</label>
-                                    <input type="number" id="bm-auto-levels" value="5" min="1">
-                                </div>
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-xmark"></i> Multiplier X</label>
-                                    <input type="number" id="bm-multiple-x" value="2" step="0.1" min="1">
-                                </div>
+                            <div style="font-size:10.5px; font-weight:700; color:#64839b; line-height:1.65; margin-bottom:10px;">
+                                L1 = Balance ka 3% &middot; Har level pichle ka 2x &middot; L5 = All Wallet<br>
+                                Balance badhne par hi amounts update honge, kam hone par nahi.<br>
+                                Kisi bhi level par WIN = agla bet wapas L1 se.
                             </div>
-
-                            <div class="goku-input-row" id="box-max-lvl-fixed">
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-layer-group"></i> Max Levels</label>
-                                    <input type="number" id="bm-max-levels" value="5" min="1" max="10">
-                                </div>
-                            </div>
-
                             <div class="goku-preview" id="goku-levels-preview">...</div>
-
-                            <button class="goku-apply-btn" id="bm-apply-btn">⚡ SAVE BET CONFIG</button>
                         </div>
                     </div>
 
@@ -683,6 +664,7 @@ javascript:(function(){
         let isBotRunning = false;
         let isAutoScale = false, autoScaleLevels = 5, fixedBaseBet = 10, martingaleMultiplier = 2, maxLevelsAllowed = 5;
         let currentLevel = 0, currentBalance = 0, betLevelsArray = [];
+        let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
@@ -701,6 +683,7 @@ javascript:(function(){
             confirmBeforeStart: true,
             betPercentWarn: true,
             sessionAlert: true,
+            autoOff15: true,
             stopLossAmount: 500,
             takeProfitAmount: 1000,
             stopLossActive: true,
@@ -708,12 +691,14 @@ javascript:(function(){
         };
         let botStartedAt = 0;
         let sessionWarned = false;
+        let betsPlacedThisRun = 0;
+        const AUTO_OFF_BET_LIMIT = 15;
 
         // ===================================================
         // DEVIL.html PREDICTION LOGIC (as-it-is) + TIME SLOT LIMIT
         // Prediction + Auto Bet SIRF in time slots me work karega:
-        //   1) 9:40 AM - 10:10 AM   2) 6:00 PM - 6:30 PM
-        //   3) 9:00 PM - 9:30 PM    4) 12:20 AM - 12:40 AM
+        //   1) 5:00 PM - 5:20 PM    2) 5:40 PM - 6:00 PM
+        //   3) 11:40 PM - 12:01 AM  4) 1:20 AM - 1:40 AM
         // Baaki kisi time par prediction show nahi hogi aur auto bet nahi lagega.
         // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
         // predictionLogs se bhara jata hai (logic text unchanged).
@@ -723,16 +708,18 @@ javascript:(function(){
 
         // Time slots (phone ke local time par, start/end minute dono included)
         const PRED_TIME_SLOTS = [
-            [9 * 60 + 40, 10 * 60 + 10],   // 9:40 AM - 10:10 AM
-            [18 * 60, 18 * 60 + 30],       // 6:00 PM - 6:30 PM
-            [21 * 60, 21 * 60 + 30],       // 9:00 PM - 9:30 PM
-            [0 * 60 + 20, 0 * 60 + 40]     // 12:20 AM - 12:40 AM
+            [17 * 60, 17 * 60 + 20],       // 5:00 PM - 5:20 PM
+            [17 * 60 + 40, 18 * 60],       // 5:40 PM - 6:00 PM
+            [23 * 60 + 40, 0 * 60 + 1],    // 11:40 PM - 12:01 AM (midnight cross)
+            [1 * 60 + 20, 1 * 60 + 40]     // 1:20 AM - 1:40 AM
         ];
 
         function isPredictionTimeSlot(now) {
             const d = now || new Date();
             const mins = d.getHours() * 60 + d.getMinutes();
-            return PRED_TIME_SLOTS.some(s => mins >= s[0] && mins <= s[1]);
+            return PRED_TIME_SLOTS.some(s => s[0] <= s[1]
+                ? (mins >= s[0] && mins <= s[1])
+                : (mins >= s[0] || mins <= s[1])); // midnight cross wala slot
         }
 
         function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
@@ -915,7 +902,7 @@ javascript:(function(){
                     }
                 }
 
-                if (isAutoScale) updateLevelsPreview();
+                updateLevelsPreview();
 
                 const nearBoundary = secondsLeft <= 4 || (maxSeconds - secondsLeft) <= 3;
                 const sinceLast = Date.now() - lastFetchAt;
@@ -933,13 +920,15 @@ javascript:(function(){
             if (nv === lastBalVal) return;
             lastBalVal = nv;
             currentBalance = nv;
+            if (currentBalance > ladderBaseBalance) ladderBaseBalance = currentBalance;
             document.getElementById('goku-bal-val').innerText = "₹" + currentBalance.toFixed(2);
+            updateLevelsPreview();
         }
 
         // ===== SAFETY CONFIG =====
         function updateSafetyBadge() {
             const badge = document.getElementById('goku-safety-badge');
-            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart;
+            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart || safety.autoOff15;
             badge.style.background = active ? '#160d10' : '#26262b';
             badge.style.color = active ? '#ff4757' : '#9ca3af';
             badge.innerText = active ? 'ON' : 'OFF';
@@ -949,6 +938,7 @@ javascript:(function(){
             safety.confirmBeforeStart = document.getElementById('sg-confirm-toggle').checked;
             safety.betPercentWarn = document.getElementById('sg-betwarn-toggle').checked;
             safety.sessionAlert = document.getElementById('sg-session-toggle').checked;
+            safety.autoOff15 = document.getElementById('sg-autooff-toggle').checked;
             safety.stopLossAmount = parseFloat(document.getElementById('sg-stop-loss').value) || 0;
             safety.takeProfitAmount = parseFloat(document.getElementById('sg-take-profit').value) || 0;
             safety.stopLossActive = safety.stopLossAmount > 0;
@@ -970,60 +960,32 @@ javascript:(function(){
             showToast('info', '🛡️ GUARDS ACTIVE', `SL: ₹${safety.stopLossAmount} • TP: ₹${safety.takeProfitAmount}`);
         };
 
-        // ===== RISK CONFIG =====
-        document.getElementById('bm-autoscale-toggle').onchange = (e) => {
-            isAutoScale = e.target.checked;
-            document.getElementById('box-base-bet').style.display = isAutoScale ? 'none' : 'flex';
-            document.getElementById('box-max-lvl-fixed').style.display = isAutoScale ? 'none' : 'grid';
-            document.getElementById('box-maintain-lvl').style.display = isAutoScale ? 'flex' : 'none';
-            updateLevelsPreview();
-        };
+        // ===== BET AMOUNT SYSTEM: 5 LEVEL LADDER =====
+        // Balance 1000 -> L1 30 (3%), L2 60, L3 120, L4 240, L5 All Wallet
+        // Amounts ladderBaseBalance (sabse zyada balance) se bante hain:
+        // balance badhe to update, balance kam ho to amounts wahi rahenge.
+        function generateBetLevels() {
+            if (currentBalance > ladderBaseBalance) ladderBaseBalance = currentBalance;
+            maxLevelsAllowed = 5;
+            const l1 = Math.max(1, Math.round(ladderBaseBalance * 0.03));
+            return [l1, l1 * 2, l1 * 4, l1 * 8, Math.max(1, Math.floor(currentBalance))];
+        }
 
         function updateLevelsPreview() {
-            const sig = `${isAutoScale}|${currentBalance}|${document.getElementById('bm-multiple-x').value}|${document.getElementById('bm-auto-levels').value}|${document.getElementById('bm-first-bet').value}|${document.getElementById('bm-max-levels').value}`;
+            const el = document.getElementById('goku-levels-preview');
+            if (!el) return;
+            const sig = ladderBaseBalance + '|' + currentBalance;
             if (sig === lastPreviewSig) return;
             lastPreviewSig = sig;
-
-            const mult = parseFloat(document.getElementById('bm-multiple-x').value) || 2;
-            let arr = [], total = 0, first = 10, maxL = 5;
-            if (isAutoScale) {
-                maxL = parseInt(document.getElementById('bm-auto-levels').value) || 5;
-                let factor = 0; for (let i = 0; i < maxL; i++) factor += Math.pow(mult, i);
-                first = Math.max(1, Math.floor(currentBalance / factor));
-                if (currentBalance === 0) first = 0;
-            } else {
-                first = parseFloat(document.getElementById('bm-first-bet').value) || 10;
-                maxL = parseInt(document.getElementById('bm-max-levels').value) || 5;
+            if (!ladderBaseBalance) {
+                el.innerHTML = 'Balance sync hone par 5 levels banenge';
+                return;
             }
-            let curr = first;
-            for (let i = 0; i < maxL; i++) { arr.push(`L${i+1}=₹${curr}`); total += curr; curr = Math.round(curr * mult); }
-            document.getElementById('goku-levels-preview').innerHTML =
-                `${arr.join(' • ')}<br>TOTAL REQ: <b>₹${total}</b>`;
+            const lv = generateBetLevels();
+            el.innerHTML =
+                `L1=₹${lv[0]} • L2=₹${lv[1]} • L3=₹${lv[2]} • L4=₹${lv[3]} • L5=All Wallet (₹${lv[4]})<br>` +
+                `BASE BALANCE: <b>₹${ladderBaseBalance.toFixed(2)}</b> (sirf badhne par update)`;
         }
-        ['bm-first-bet','bm-multiple-x','bm-max-levels','bm-auto-levels'].forEach(id => {
-            document.getElementById(id).addEventListener('input', updateLevelsPreview);
-        });
-
-        function generateBetLevels() {
-            const arr = []; let curr = 0;
-            if (isAutoScale) {
-                let factor = 0; for (let i = 0; i < autoScaleLevels; i++) factor += Math.pow(martingaleMultiplier, i);
-                curr = Math.max(1, Math.floor(currentBalance / factor));
-                maxLevelsAllowed = autoScaleLevels;
-            } else { curr = fixedBaseBet; }
-            for (let i = 0; i < maxLevelsAllowed; i++) { arr.push(curr); curr = Math.round(curr * martingaleMultiplier); }
-            return arr;
-        }
-
-        document.getElementById('bm-apply-btn').onclick = () => {
-            isAutoScale = document.getElementById('bm-autoscale-toggle').checked;
-            martingaleMultiplier = parseFloat(document.getElementById('bm-multiple-x').value) || 2;
-            if (isAutoScale) { autoScaleLevels = parseInt(document.getElementById('bm-auto-levels').value) || 5; maxLevelsAllowed = autoScaleLevels; }
-            else { fixedBaseBet = parseFloat(document.getElementById('bm-first-bet').value) || 10; maxLevelsAllowed = parseInt(document.getElementById('bm-max-levels').value) || 5; }
-            currentLevel = 0; updateStatsUI();
-            showToast('info', '⚡ CONFIG SAVED', 'Bet configuration updated successfully');
-            document.querySelector('.goku-nav-item[data-target="tab-predict"]').click();
-        };
 
         // ===== MODAL =====
         function showModal(title, message, type, onConfirm) {
@@ -1197,6 +1159,7 @@ javascript:(function(){
                     updateStatsUI();
                     isBotRunning = true;
                     activeBetPending = false;
+                    betsPlacedThisRun = 0;
                     botStartedAt = Date.now();
                     sessionWarned = false;
                     botBtnUI.innerText = "🛑 STOP";
@@ -1251,7 +1214,7 @@ javascript:(function(){
 
             if (isWin) {
                 stats.wins++;
-                totalProfitThisRound += (amt * 0.98);
+                totalProfitThisRound += (amt * 0.96); // game 2% fee: ₹10 -> ₹9.80 place -> ₹19.60 back -> net +₹9.60
                 currentLevel = 0;
             } else {
                 stats.losses++;
@@ -1283,6 +1246,12 @@ javascript:(function(){
 
             const hit = guardHit(0);
             if (hit) { autoStopBot(hit); return; }
+
+            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT && isBotRunning) {
+                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
+                updatePredictionDisplay();
+                return;
+            }
         }
 
         function updateStatsUI() {
@@ -1397,6 +1366,11 @@ javascript:(function(){
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
             if (!isPredictionTimeSlot()) return; // time slot ke bahar auto bet band
+            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT) {
+                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
+                updatePredictionDisplay();
+                return;
+            }
             if (!currentPredictionObj || activeBetPending) return;
 
             betLevelsArray = generateBetLevels();
@@ -1410,6 +1384,7 @@ javascript:(function(){
             }
 
             activeBetPending = lastPeriodFetched;
+            betsPlacedThisRun++;
 
             if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
                 showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
