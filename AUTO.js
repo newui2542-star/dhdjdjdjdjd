@@ -6,10 +6,10 @@ javascript:(function(){
 
         // ===== FONTS =====
         const font1 = document.createElement('link'); font1.rel='stylesheet';
-        font1.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap';
+        font1.href='https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap';
         document.head.appendChild(font1);
         const font2 = document.createElement('link'); font2.rel='stylesheet';
-        font2.href='https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap';
+        font2.href='https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap';
         document.head.appendChild(font2);
         const font3 = document.createElement('link'); font3.rel='stylesheet';
         font3.href='https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&display=swap';
@@ -25,7 +25,7 @@ javascript:(function(){
 
         // ===== CSS — RED + BLACK THEME =====
         const style = document.createElement('style');
-        style.innerHTML = `#goku-app-root{font-family:'Inter',sans-serif;user-select:none;color:#d6d9e0}
+        style.innerHTML = `#goku-app-root{font-family:'Manrope',sans-serif;user-select:none;color:#d6d9e0}
 #goku-app-root *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 
 #goku-trigger{position:fixed !important;bottom:85px;right:22px;width:66px;height:66px;background:#0b0b0e;border-radius:50%;display:none;align-items:center;justify-content:center;cursor:pointer;z-index:2147483647;border:3px solid #e11d2e;overflow:hidden;transition:transform 0.2s;box-shadow:0 6px 20px rgba(225,29,46,0.45)}
@@ -37,7 +37,7 @@ javascript:(function(){
 .goku-header-left{display:flex;align-items:center;gap:11px;flex:1}
 .goku-header-logo{width:42px;height:42px;flex-shrink:0;border-radius:50%;overflow:hidden;background:#0b0b0e;border:2px solid #e11d2e;padding:2px}
 .goku-header-info{display:flex;flex-direction:column;flex:1;gap:2px}
-.goku-header-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;color:#ffffff;letter-spacing:2px;line-height:1}
+.goku-header-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:900;color:#ffffff;letter-spacing:2px;line-height:1}
 .goku-header-sub{font-size:8px;font-weight:800;color:#ffffff;letter-spacing:2px;text-transform:uppercase;opacity:0.9;line-height:1.1}
 .goku-header-time{font-family:'JetBrains Mono',monospace;font-size:8px;font-weight:700;color:#ffffff;opacity:0.92;letter-spacing:0.4px;line-height:1.2}
 .goku-header-controls{display:flex;align-items:center;gap:6px}
@@ -56,10 +56,10 @@ javascript:(function(){
 .goku-hero-period{display:flex;flex-direction:column;gap:2px}
 .goku-hero-period-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1.5px;text-transform:uppercase}
 .goku-hero-period-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:900;color:#ff4757;letter-spacing:1px}
-.goku-hero-timer{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#e11d2e;border-radius:999px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:900;color:#ffffff;letter-spacing:1px}
+.goku-hero-timer{display:flex;align-items:center;gap:6px;padding:6px 12px;background:#e11d2e;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:900;color:#ffffff;letter-spacing:1px}
 .goku-hero-timer i{font-size:11px;color:#ffffff}
 .goku-pred-display{text-align:center;padding:18px 0}
-#goku-pred{font-family:'Poppins',sans-serif;font-size:54px;font-weight:900;letter-spacing:6px;line-height:1;display:inline-block}
+#goku-pred{font-family:'Space Grotesk',sans-serif;font-size:54px;font-weight:900;letter-spacing:6px;line-height:1;display:inline-block}
 #goku-pred.big{color:#ff4757}
 #goku-pred.small{color:#22c55e}
 #goku-pred.waiting{color:#6b7280;font-size:22px;letter-spacing:4px}
@@ -74,7 +74,7 @@ javascript:(function(){
 .goku-quick-card.loss{color:#ef4444;background:#1a0d10;border-color:#4a1218}
 .goku-quick-card.total{color:#ff4757;background:#160d10;border-color:#4a1218}
 .goku-quick-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
-.goku-quick-val{font-family:'Poppins',sans-serif;font-size:18px;font-weight:900;line-height:1;color:currentColor}
+.goku-quick-val{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:900;line-height:1;color:currentColor}
 
 .goku-info-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .goku-info-card{background:#141417;border:1px solid #2a2a30;border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:9px}
@@ -83,7 +83,7 @@ javascript:(function(){
 .goku-info-icon.profit{background:#0f1a12;color:#16a34a}
 .goku-info-text{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
 .goku-info-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:0.6px;text-transform:uppercase}
-.goku-info-val{font-family:'Poppins',sans-serif;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goku-info-val{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .goku-info-val.gold{color:#ff4757}
 .goku-info-val.green{color:#16a34a}
 .goku-info-val.red{color:#ef4444}
@@ -93,7 +93,7 @@ javascript:(function(){
 .goku-mode-btn:hover{color:#ff4757;background:rgba(225,29,46,0.1)}
 .goku-mode-btn.active{background:#e11d2e;color:#ffffff}
 
-.goku-start-btn{width:100%;padding:17px;background:#e11d2e;color:#ffffff;border:none;border-radius:16px;font-family:'Poppins',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;transition:0.2s;text-transform:uppercase;box-shadow:0 4px 14px rgba(225,29,46,0.35)}
+.goku-start-btn{width:100%;padding:17px;background:#e11d2e;color:#ffffff;border:none;border-radius:16px;font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:900;letter-spacing:3px;cursor:pointer;transition:0.2s;text-transform:uppercase;box-shadow:0 4px 14px rgba(225,29,46,0.35)}
 .goku-start-btn:hover{background:#ff3b4e;box-shadow:0 6px 20px rgba(225,29,46,0.5)}
 .goku-start-btn:active{transform:scale(0.98)}
 .goku-start-btn.running{background:#7f0f1b;box-shadow:0 4px 14px rgba(225,29,46,0.3)}
@@ -106,7 +106,7 @@ javascript:(function(){
 .goku-acc-ring .bg{stroke:#241014;stroke-width:10}
 .goku-acc-ring .fill{stroke:url(#gokuAccGrad);stroke-width:10;stroke-dasharray:283;stroke-dashoffset:283;transition:stroke-dashoffset 0.6s}
 .goku-acc-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.goku-acc-big{font-family:'Poppins',sans-serif;font-size:26px;font-weight:900;color:#ff4757;line-height:1}
+.goku-acc-big{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:900;color:#ff4757;line-height:1}
 .goku-acc-lbl{font-size:8px;font-weight:900;color:#8a8f9c;letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
 .goku-acc-stats{display:flex;flex-direction:column;gap:8px;flex:1}
 .goku-acc-stat{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#160d10;border-radius:8px;border-left:3px solid currentColor}
@@ -114,7 +114,7 @@ javascript:(function(){
 .goku-acc-stat.loss{color:#ef4444}
 .goku-acc-stat.streak{color:#ff4757}
 .goku-acc-stat-lbl{font-size:9px;font-weight:800;color:#b9bdc7;text-transform:uppercase;letter-spacing:0.5px}
-.goku-acc-stat-val{font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;color:currentColor}
+.goku-acc-stat-val{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;color:currentColor}
 
 .goku-flow-bars{display:flex;align-items:flex-end;gap:5px;height:46px;padding:4px 0;overflow-x:auto;scrollbar-width:none;margin-top:8px}
 .goku-flow-bars::-webkit-scrollbar{display:none}
@@ -129,7 +129,7 @@ javascript:(function(){
 .goku-log-card.win{border-color:#1d3a24;background:#0f1a12}
 .goku-log-card.loss{border-color:#4a1218;background:#1a0d10}
 .goku-log-left{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-.goku-log-ball{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
+.goku-log-ball{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0}
 .goku-log-ball.violet{background:#a855f7}
 .goku-log-ball.red{background:#ef4444}
 .goku-log-ball.green{background:#22c55e}
@@ -147,7 +147,7 @@ javascript:(function(){
 .tag-pending{background:#3a3a40;color:#d1d5db}
 .goku-log-time{font-size:9px;font-weight:700;color:#6b7280;font-family:'JetBrains Mono',monospace}
 
-.goku-sec-title{font-family:'Poppins',sans-serif;font-size:12px;font-weight:900;color:#ff4757;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin:4px 0}
+.goku-sec-title{font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:900;color:#ff4757;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:8px;margin:4px 0}
 .goku-sec-title::before{content:'';width:3px;height:14px;background:#e11d2e;border-radius:3px}
 .goku-sec-title .badge{margin-left:auto;background:#160d10;color:#ff4757;padding:2px 9px;border-radius:999px;font-size:9px;border:1px solid #4a1218}
 
@@ -155,7 +155,7 @@ javascript:(function(){
 .goku-card.safety{background:#160d10;border-color:#4a1218}
 .goku-card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #2a2a30}
 .goku-card.safety .goku-card-header{border-color:#4a1218}
-.goku-card-title{font-family:'Poppins',sans-serif;font-size:11px;font-weight:900;color:#ff4757;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.goku-card-title{font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:900;color:#ff4757;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 .goku-card.safety .goku-card-title{color:#ff4757}
 .goku-card-title i{font-size:12px}
 
@@ -174,13 +174,13 @@ javascript:(function(){
 .goku-input-group{display:flex;flex-direction:column;gap:5px}
 .goku-input-group label{font-size:9px;font-weight:800;color:#8a8f9c;letter-spacing:0.5px;text-transform:uppercase}
 .goku-input-group label i{color:#ff4757;margin-right:3px}
-.goku-input-group input{width:100%;padding:11px 12px;background:#0f0f12;border:1px solid #2a2a30;border-radius:10px;color:#e5e7eb;font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;outline:none;transition:0.2s}
+.goku-input-group input{width:100%;padding:11px 12px;background:#0f0f12;border:1px solid #2a2a30;border-radius:10px;color:#e5e7eb;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;outline:none;transition:0.2s}
 .goku-input-group input:focus{border-color:#e11d2e;box-shadow:0 0 0 3px rgba(225,29,46,0.18)}
 
 .goku-preview{padding:10px 12px;background:#160d10;border:1px dashed #4a1218;border-radius:10px;font-size:10px;color:#ff8fa0;line-height:1.6;margin-bottom:10px;font-weight:700}
 .goku-preview b{color:#ff4757;font-weight:900;font-size:12px}
 
-.goku-apply-btn{width:100%;padding:13px;background:#e11d2e;color:#ffffff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;transition:0.2s}
+.goku-apply-btn{width:100%;padding:13px;background:#e11d2e;color:#ffffff;border:none;border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;transition:0.2s}
 .goku-apply-btn:hover{background:#ff3b4e}
 .goku-apply-btn:active{transform:scale(0.98)}
 .goku-apply-btn.green{background:#e11d2e}
@@ -188,7 +188,7 @@ javascript:(function(){
 
 .goku-disc-hero{background:#160d10;border:1px solid #4a1218;border-radius:18px;padding:20px 16px;text-align:center}
 .goku-disc-icon{font-size:42px;color:#ef4444;margin-bottom:8px}
-.goku-disc-title{font-family:'Poppins',sans-serif;font-size:17px;font-weight:900;color:#ff4757;letter-spacing:3px}
+.goku-disc-title{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:900;color:#ff4757;letter-spacing:3px}
 .goku-disc-sub{font-size:10px;font-weight:700;color:#8a8f9c;margin-top:5px;letter-spacing:0.5px}
 .goku-disc-item{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed #3a1216;align-items:flex-start}
 .goku-disc-item:last-child{border-bottom:none}
@@ -218,7 +218,7 @@ javascript:(function(){
 .goku-toast.info .goku-toast-icon{background:#e11d2e}
 .goku-toast-content{flex:1}
 .goku-toast-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
-.goku-toast-title{font-family:'Poppins',sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#e5e7eb}
+.goku-toast-title{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:900;letter-spacing:1px;color:#e5e7eb}
 .goku-toast-time{color:#8a8f9c;font-size:11px;font-weight:500}
 .goku-toast-desc{color:#b9bdc7;font-size:12px;font-weight:600}
 
@@ -233,21 +233,159 @@ javascript:(function(){
 .goku-modal-icon{font-size:44px;margin-bottom:10px}
 .goku-modal-icon.warn{color:#ff4757}
 .goku-modal-icon.danger{color:#ef4444}
-.goku-modal-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:900;color:#ff4757;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
+.goku-modal-title{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:900;color:#ff4757;letter-spacing:2px;margin-bottom:10px;text-transform:uppercase}
 .goku-modal-text{font-size:12px;color:#b9bdc7;line-height:1.6;margin-bottom:20px}
 .goku-modal-text b{color:#ff4757;font-weight:900}
 .goku-modal-btns{display:flex;gap:10px}
-.goku-modal-btn{flex:1;padding:12px;border-radius:11px;font-family:'Poppins',sans-serif;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;transition:0.2s;text-transform:uppercase;border:none}
+.goku-modal-btn{flex:1;padding:12px;border-radius:11px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:900;letter-spacing:1.5px;cursor:pointer;transition:0.2s;text-transform:uppercase;border:none}
 .goku-modal-btn.cancel{background:#26262b;color:#9ca3af;border:1px solid #3a3a40}
 .goku-modal-btn.cancel:hover{background:#3a3a40}
 .goku-modal-btn.confirm{background:#e11d2e;color:#ffffff}
-.goku-modal-btn.confirm:hover{background:#ff3b4e}`;
+ .goku-modal-btn.confirm:hover{background:#ff3b4e}
+/* ===== LIGHT BLUE + WHITE PROFESSIONAL THEME ===== */
+#goku-app-root{color:#183b5b!important}
+#goku-panel{width:min(360px,94vw)!important;max-height:91vh!important;background:#f7fbff!important;color:#183b5b!important;border:1px solid #c8e4fa!important;box-shadow:0 18px 55px rgba(40,115,175,.20)!important;border-radius:20px!important}
+#goku-trigger{background:#fff!important;border:2px solid #38a8ed!important;box-shadow:0 6px 22px rgba(37,139,210,.25)!important}
+.goku-header{background:linear-gradient(135deg,#dff2ff,#b9e2ff)!important;border-bottom:1px solid #b7dcf5!important}
+.goku-header-title{color:#164d78!important}.goku-header-sub,.goku-header-time{color:#39749e!important}
+.goku-header-logo{background:#fff!important;border:2px solid #68bdf0!important}
+.goku-status-pill{background:#fff!important;border:1px solid #b9def6!important;color:#2475aa!important}
+.goku-status-pill .dot{background:#20b981!important}
+.goku-close-btn{background:#fff!important;color:#287db5!important;border:1px solid #b9def6!important}
+.goku-close-btn:hover{background:#e6f5ff!important;color:#145b91!important}
+.goku-body{background:#f5faff!important}
+.goku-tab{gap:9px!important;padding:11px!important}
+.goku-hero{background:linear-gradient(145deg,#fff,#eaf6ff)!important;border:1px solid #cce7fa!important;border-radius:16px!important;padding:13px!important;box-shadow:0 5px 16px rgba(45,125,180,.07)!important}
+.goku-hero-period-lbl,.goku-quick-lbl,.goku-info-lbl,.goku-acc-lbl,.goku-log-period,.goku-toggle-lbl small{color:#7897b0!important}
+.goku-hero-period-val,.goku-sec-title,.goku-card-title,.goku-acc-big,.goku-log-period b{color:#1976b8!important}
+.goku-hero-timer{background:linear-gradient(135deg,#45b8f2,#267ed0)!important;color:#fff!important}
+#goku-pred.big{color:#258bd0!important}#goku-pred.small{color:#16a477!important}#goku-pred.waiting{color:#8aa8bf!important}
+.goku-ki-head{color:#287fb8!important}.goku-ki-bar{background:#e5f2fc!important;border:1px solid #c6e3f7!important}.goku-ki-fill{background:linear-gradient(90deg,#83d4fa,#258bd0)!important}
+.goku-quick-card,.goku-info-card,.goku-hist-card,.goku-card,.goku-log-card{background:#fff!important;border:1px solid #d5eaf9!important;box-shadow:0 3px 12px rgba(45,125,180,.05)!important}
+.goku-quick-card.total{color:#247db8!important;background:#eef8ff!important;border-color:#cfe8fa!important}
+.goku-quick-card.win{color:#159b70!important;background:#effcf7!important;border-color:#c9f0df!important}
+.goku-quick-card.loss{color:#dc6262!important;background:#fff5f5!important;border-color:#f6dada!important}
+.goku-info-icon.money{background:#e6f5ff!important;color:#258bd0!important}.goku-info-icon.profit{background:#e9fbf4!important;color:#159b70!important}
+.goku-info-val.gold{color:#247fba!important}.goku-info-val.green{color:#159b70!important}.goku-info-val.red{color:#dc6262!important}
+.goku-modes{grid-template-columns:1fr!important;background:#eaf6ff!important;border:1px solid #cde7f8!important;padding:4px!important}
+.goku-mode-btn{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important;padding:9px!important;font-size:10px!important;letter-spacing:1px!important}
+.goku-mode-btn.active{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important}
+.goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#43b8f1,#287ed0)!important;color:#fff!important;box-shadow:0 5px 15px rgba(40,130,195,.20)!important}
+.goku-start-btn{padding:13px!important;font-size:15px!important;border-radius:13px!important;letter-spacing:2px!important}
+.goku-start-btn.running{background:linear-gradient(135deg,#f08b8b,#d95768)!important}
+.goku-acc-stat{background:#f1f8fe!important}.goku-acc-stat-lbl{color:#547894!important}
+.goku-acc-ring .bg{stroke:#e2f0fa!important}
+.goku-flow-win{background:#27bd8b!important}.flow-loss{background:#e87979!important}.flow-pending{background:#c4d8e8!important}
+.goku-log-card.win{background:#f0fcf7!important;border-color:#c8efdf!important}.goku-log-card.loss{background:#fff6f6!important;border-color:#f4dada!important}
+.goku-log-pred.big{background:#e8f5ff!important;color:#237fba!important}.goku-log-pred.small{background:#eafaf3!important;color:#159b70!important}
+.tag-pending{background:#e4eff7!important;color:#55758d!important}
+.goku-sec-title::before{background:#43aee8!important}.goku-sec-title .badge{background:#e8f5ff!important;color:#267fb9!important;border:1px solid #cce7f8!important}
+.goku-card.safety,.goku-preview,.goku-disc-hero{background:#eef8ff!important;border-color:#cce7f8!important}
+.goku-card-header{border-color:#e0edf6!important}.goku-toggle-row{border-color:#e1edf6!important}.goku-toggle-lbl{color:#315b79!important}
+.goku-switch-slider{background:#c5d8e7!important}.goku-switch input:checked + .goku-switch-slider{background:#38a6e5!important}
+.goku-input-group label{color:#6688a2!important}.goku-input-group label i{color:#258bd0!important}
+.goku-input-group input{background:#f6fbff!important;border:1px solid #cfe4f3!important;color:#214d6e!important}
+.goku-input-group input:focus{border-color:#48aee8!important;box-shadow:0 0 0 3px rgba(56,166,229,.14)!important}
+.goku-preview{color:#477b9e!important}.goku-preview b{color:#1976b8!important}
+.goku-disc-icon,.goku-modal-icon.warn,.goku-modal-title{color:#258bd0!important}.goku-disc-title{color:#1976b8!important}.goku-disc-sub,.goku-disc-item-text{color:#63839c!important}.goku-disc-item{border-color:#d9eaf6!important}.goku-disc-item i{color:#258bd0!important}.goku-disc-item-text b{color:#1976b8!important}
+.goku-nav{background:#fff!important;border-top:1px solid #d5eaf9!important}
+.goku-nav-item svg,.goku-nav-item span{fill:#86a5bb!important;color:#7897ad!important}
+.goku-nav-item.active{background:#e9f6ff!important}.goku-nav-item.active svg{fill:#258bd0!important}.goku-nav-item.active span{color:#258bd0!important}
+.goku-toast,.goku-modal{background:#fff!important;color:#244d6b!important;border:1px solid #cde6f7!important;box-shadow:0 15px 40px rgba(40,115,175,.20)!important}
+.goku-toast-title{color:#245778!important}.goku-toast-desc,.goku-modal-text{color:#64839b!important}.goku-modal-text b{color:#1976b8!important}
+.goku-modal-overlay{background:rgba(24,65,96,.28)!important}.goku-modal-btn.cancel{background:#edf6fc!important;color:#54758d!important;border:1px solid #d3e6f3!important}
+@media(max-width:420px){#goku-panel{width:94vw!important;max-height:90vh!important}.goku-tab{padding:9px!important;gap:8px!important}.goku-hero{padding:11px!important}.goku-quick-card{padding:8px 6px!important}.goku-info-card{padding:9px!important}.goku-acc-ring{width:112px!important;height:112px!important}}
+
+/* ===== SELECTED 6: GLASS TOAST + CELEBRATION + COUNT-UP + STREAK + SOUND/HAPTIC + SPRING PANEL ===== */
+#goku-backdrop{position:fixed;inset:0;background:rgba(15,45,75,.34);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:2147483645}
+#goku-backdrop.show{opacity:1;pointer-events:auto}
+@keyframes gokuPanelSpring{0%{opacity:0;transform:translate(-50%,-46%) scale(.92)}55%{opacity:1;transform:translate(-50%,-50.6%) scale(1.02)}78%{transform:translate(-50%,-49.7%) scale(.995)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+#goku-panel.goku-panel-in{animation:gokuPanelSpring .48s cubic-bezier(.2,.9,.3,1.2) both}
+.goku-toast{overflow:hidden!important;border-radius:20px!important;padding:15px 16px 18px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.goku-toast.win{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(236,253,245,.94))!important;border:1.5px solid #6ee7b7!important;box-shadow:0 18px 44px rgba(16,185,129,.30)!important}
+.goku-toast.loss{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(255,241,242,.94))!important;border:1.5px solid #fda4af!important;box-shadow:0 18px 44px rgba(244,63,94,.26)!important;animation:goku-toast-in .4s cubic-bezier(.34,1.56,.64,1) forwards,goku-toast-out .35s cubic-bezier(.6,0,.4,1) 3.15s forwards,gokuToastShake .45s ease .08s}
+.goku-toast.info{background:linear-gradient(140deg,rgba(255,255,255,.96),rgba(232,246,255,.94))!important;border:1.5px solid #a5d8f8!important;box-shadow:0 18px 44px rgba(37,139,210,.26)!important}
+@keyframes gokuToastShake{0%,100%{transform:translateX(-50%)}20%{transform:translateX(calc(-50% - 7px))}45%{transform:translateX(calc(-50% + 6px))}70%{transform:translateX(calc(-50% - 4px))}88%{transform:translateX(calc(-50% + 2px))}}
+.goku-toast-icon{width:48px!important;height:48px!important;border-radius:50%!important;font-size:21px!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.55),0 8px 18px rgba(0,0,0,.16)}
+.goku-toast.win .goku-toast-icon{background:linear-gradient(140deg,#34d399,#059669)!important}
+.goku-toast.loss .goku-toast-icon{background:linear-gradient(140deg,#fb7185,#e11d48)!important}
+.goku-toast.info .goku-toast-icon{background:linear-gradient(140deg,#45b8f2,#267ed0)!important}
+.goku-toast-title{font-size:14.5px!important;letter-spacing:1.2px!important}
+.goku-toast.win .goku-toast-title{color:#047857!important}
+.goku-toast.loss .goku-toast-title{color:#be123c!important}
+.goku-toast-amount{font-family:'Space Grotesk',sans-serif;font-size:23px;font-weight:900;line-height:1.15;margin-top:1px}
+.goku-toast.win .goku-toast-amount{color:#059669}
+.goku-toast.loss .goku-toast-amount{color:#e11d48}
+.goku-toast-desc{font-size:11.5px!important}
+.goku-streak-chip{flex:0 0 auto;padding:4px 9px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.5px}
+.goku-toast.win .goku-streak-chip{background:#fef3c7;color:#b45309;border:1px solid #fcd34d}
+.goku-toast.loss .goku-streak-chip{background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc}
+.goku-toast-progress{position:absolute;left:0;bottom:0;height:4px;width:100%;transform-origin:left;animation:gokuToastProgress 3.15s linear forwards}
+.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#34d399,#059669)}
+.goku-toast.loss .goku-toast-progress{background:linear-gradient(90deg,#fb7185,#e11d48)}
+.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#45b8f2,#267ed0)}
+@keyframes gokuToastProgress{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.goku-fx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2147483650}
+.goku-coin{position:absolute;top:-44px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#fef08a,#f59e0b 68%,#d97706);color:#92400e;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 12px rgba(217,119,6,.4);animation:gokuCoinFall 1.7s cubic-bezier(.3,.6,.6,1) forwards}
+.goku-confetti{position:absolute;top:-18px;width:8px;height:13px;border-radius:2px;animation:gokuCoinFall 1.55s cubic-bezier(.3,.6,.6,1) forwards}
+@keyframes gokuCoinFall{0%{transform:translate(0,0) rotate(0deg);opacity:1}82%{opacity:1}100%{transform:translate(var(--drift),105vh) rotate(var(--spin));opacity:0}}
+.goku-loss-glow{position:fixed;inset:0;pointer-events:none;z-index:2147483649;box-shadow:inset 0 0 90px 26px rgba(225,29,72,.42);animation:gokuLossGlow .95s ease-out forwards}
+@keyframes gokuLossGlow{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+#goku-streak-badge{display:none;margin:9px auto 0;width:fit-content;padding:6px 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:900;letter-spacing:1.2px}
+#goku-streak-badge.fire{display:block;background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;border:1px solid #f59e0b;box-shadow:0 6px 16px rgba(245,158,11,.35);animation:gokuStreakPulse 1.15s ease-in-out infinite}
+#goku-streak-badge.cold{display:block;background:linear-gradient(135deg,#e0f2fe,#bae6fd);color:#0369a1;border:1px solid #38bdf8;box-shadow:0 6px 16px rgba(56,189,248,.30)}
+@keyframes gokuStreakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){#goku-panel.goku-panel-in,.goku-coin,.goku-confetti,#goku-streak-badge.fire{animation:none!important}}
+
+/* ===== COMPACT DASHBOARD + SPACE GROTESK / MANROPE ===== */
+#goku-app-root,#goku-app-root button,#goku-app-root input,#goku-app-root select{font-family:'Manrope',sans-serif!important}
+.goku-header-title,#goku-pred,.goku-quick-val,.goku-info-val,.goku-start-btn,.goku-toast-title,.goku-toast-amount,.goku-modal-title,.goku-acc-big,.goku-hero-timer,#goku-streak-badge{font-family:'Space Grotesk',sans-serif!important}
+#goku-panel{width:min(342px,94vw)!important;max-height:92vh!important;border-radius:22px!important}
+.goku-header{padding:9px 12px!important}
+.goku-header-logo{width:36px!important;height:36px!important}
+.goku-header-title{font-size:15px!important;letter-spacing:1.4px!important}
+.goku-header-sub{font-size:7.5px!important}
+.goku-header-time{font-size:7.5px!important}
+.goku-status-pill{padding:4px 9px!important;font-size:8.5px!important}
+.goku-close-btn{width:27px!important;height:27px!important;font-size:14px!important}
+.goku-tab{gap:8px!important;padding:10px!important}
+.goku-hero{padding:11px 12px!important;border-radius:17px!important}
+.goku-hero-top{margin-bottom:4px!important}
+.goku-hero-period-val{font-size:12.5px!important}
+.goku-hero-timer{padding:5px 11px!important;font-size:14px!important}
+.goku-pred-display{padding:9px 0 7px!important}
+#goku-pred{font-size:46px!important;letter-spacing:5px!important}
+#goku-pred.waiting{font-size:19px!important;letter-spacing:3px!important}
+.goku-ki-wrap{margin-bottom:2px!important}
+.goku-ki-bar{height:8px!important}
+.goku-quick-strip.goku-quick-4{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+.goku-quick-4 .goku-quick-card{padding:8px 3px!important;border-radius:13px!important}
+.goku-quick-4 .goku-quick-lbl{font-size:7.5px!important;margin-bottom:3px!important}
+.goku-quick-4 .goku-quick-val{font-size:15.5px!important}
+.goku-quick-card.profit{color:#159b70;background:#effcf7!important;border-color:#c9f0df!important}
+.goku-quick-card.profit .goku-quick-val{font-size:12.5px!important;padding-top:2px}
+.goku-balance-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #d5eaf9;border-radius:15px;padding:9px 12px;box-shadow:0 3px 12px rgba(45,125,180,.05)}
+.goku-balance-left{display:flex;align-items:center;gap:9px;min-width:0}
+.goku-balance-strip .goku-info-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.goku-balance-strip .goku-info-val{font-size:15px!important}
+.goku-history-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0}
+.goku-history-balls{display:flex;gap:4px}
+.goku-mode-row{display:flex;align-items:center;gap:8px}
+.goku-mode-row .goku-modes{flex:1}
+.goku-mode-btn{padding:8px!important}
+.goku-status-line{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:800;color:#7897ad;letter-spacing:.5px;white-space:nowrap}
+.goku-status-line i{color:#38a6e5;font-size:6px}
+.goku-start-btn{position:sticky;bottom:0;z-index:5;padding:14px!important;font-size:16px!important;border-radius:14px!important;letter-spacing:2.5px!important;box-shadow:0 10px 24px rgba(40,130,195,.32)!important}
+.goku-nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
+@media(max-width:360px){#goku-pred{font-size:40px!important}.goku-quick-4 .goku-quick-val{font-size:14px!important}.goku-quick-card.profit .goku-quick-val{font-size:11.5px!important}.goku-balance-strip .goku-info-val{font-size:13.5px!important}}
+`;
         document.head.appendChild(style);
 
         // ===== HTML =====
         root.innerHTML = `
             <div id="goku-trigger">${GOKU_LOGO}</div>
 
+            <div id="goku-backdrop"></div>
             <div id="goku-panel">
                 <div class="goku-header" id="goku-move">
                     <div class="goku-header-left">
@@ -279,6 +417,7 @@ javascript:(function(){
                             </div>
                             <div class="goku-pred-display">
                                 <div id="goku-pred" class="waiting">CHARGING...</div>
+                                <div id="goku-streak-badge"></div>
                             </div>
                             <div class="goku-ki-wrap">
                                 <div class="goku-ki-head">
@@ -289,45 +428,38 @@ javascript:(function(){
                             </div>
                         </div>
 
-                        <div class="goku-quick-strip">
+                        <div class="goku-quick-strip goku-quick-4">
                             <div class="goku-quick-card total"><div class="goku-quick-lbl">Rounds</div><div class="goku-quick-val" id="st-tot">0</div></div>
                             <div class="goku-quick-card win"><div class="goku-quick-lbl">Wins</div><div class="goku-quick-val" id="st-win">0</div></div>
                             <div class="goku-quick-card loss"><div class="goku-quick-lbl">Losses</div><div class="goku-quick-val" id="st-los">0</div></div>
+                            <div class="goku-quick-card profit"><div class="goku-quick-lbl">Profit</div><div class="goku-quick-val" id="st-pro">₹0.00</div></div>
                         </div>
 
-                        <div class="goku-info-duo">
-                            <div class="goku-info-card">
+                        <div class="goku-balance-strip">
+                            <div class="goku-balance-left">
                                 <div class="goku-info-icon money"><i class="fa-solid fa-wallet"></i></div>
                                 <div class="goku-info-text">
                                     <span class="goku-info-lbl">BALANCE</span>
                                     <span class="goku-info-val gold" id="goku-bal-val">₹0.00</span>
                                 </div>
                             </div>
-                            <div class="goku-info-card">
-                                <div class="goku-info-icon profit"><i class="fa-solid fa-chart-line"></i></div>
-                                <div class="goku-info-text">
-                                    <span class="goku-info-lbl">PROFIT</span>
-                                    <span class="goku-info-val green" id="st-pro">₹0.00</span>
-                                </div>
+                            <div class="goku-history-wrap">
+                                <span class="goku-info-lbl">LAST RESULTS</span>
+                                <div class="goku-history-balls" id="goku-history-balls"></div>
                             </div>
                         </div>
 
-                        <div class="goku-modes">
-                            <button class="goku-mode-btn" data-api="WinGo_30S" data-sec="30">30S</button>
-                            <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60">1M</button>
-                            <button class="goku-mode-btn" data-api="WinGo_3M" data-sec="180">3M</button>
-                            <button class="goku-mode-btn" data-api="WinGo_5M" data-sec="300">5M</button>
+                        <div class="goku-mode-row">
+                            <div class="goku-modes">
+                                <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60">WINGO 1 MIN</button>
+                            </div>
+                            <div class="goku-status-line">
+                                <i class="fa-solid fa-circle"></i>
+                                <span id="goku-status-txt">RDX: STANDBY</span>
+                            </div>
                         </div>
 
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
-
-                        <div style="display:flex; justify-content:space-between; align-items:center; padding: 4px 2px;">
-                            <div style="display:flex; align-items:center; gap:6px; font-size:9px; font-weight:900; color:#6b7280; letter-spacing:0.5px;">
-                                <i class="fa-solid fa-circle" style="color:#ff4757; font-size:6px;"></i>
-                                <span id="goku-status-txt">RDX: STANDBY</span>
-                            </div>
-                            <div style="display:flex; gap:5px;" id="goku-history-balls"></div>
-                        </div>
                     </div>
 
                     <div class="goku-tab" id="tab-history">
@@ -396,6 +528,10 @@ javascript:(function(){
                                 <div class="goku-toggle-lbl">Session Alert<small>Warn after 60 min of running</small></div>
                                 <label class="goku-switch"><input type="checkbox" id="sg-session-toggle" checked><span class="goku-switch-slider"></span></label>
                             </div>
+                            <div class="goku-toggle-row">
+                                <div class="goku-toggle-lbl">Automatic Auto Bet Off<small>15 bets ke baad auto bet khud band ho jayega</small></div>
+                                <label class="goku-switch"><input type="checkbox" id="sg-autooff-toggle" checked><span class="goku-switch-slider"></span></label>
+                            </div>
 
                             <div class="goku-input-row" style="margin-top:12px;">
                                 <div class="goku-input-group">
@@ -414,37 +550,14 @@ javascript:(function(){
                         <div class="goku-card">
                             <div class="goku-card-header">
                                 <div class="goku-card-title"><i class="fa-solid fa-bolt"></i> SMART BETTING</div>
-                                <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-size:9px; color:#ff4757; font-weight:900; letter-spacing:0.5px;">
-                                    <input type="checkbox" id="bm-autoscale-toggle" style="accent-color:#ff4757; width:14px; height:14px;">
-                                    AUTO
-                                </label>
+                                <span style="font-size:8px; padding:3px 8px; background:#e8f5ff; color:#267fb9; border:1px solid #cce7f8; border-radius:999px; font-weight:900; letter-spacing:0.5px;">5 LEVEL</span>
                             </div>
-
-                            <div class="goku-input-row">
-                                <div class="goku-input-group" id="box-base-bet">
-                                    <label><i class="fa-solid fa-coins"></i> First Bet (₹)</label>
-                                    <input type="number" id="bm-first-bet" value="10" min="1">
-                                </div>
-                                <div class="goku-input-group" id="box-maintain-lvl" style="display:none;">
-                                    <label><i class="fa-solid fa-layer-group"></i> Auto Lvl</label>
-                                    <input type="number" id="bm-auto-levels" value="5" min="1">
-                                </div>
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-xmark"></i> Multiplier X</label>
-                                    <input type="number" id="bm-multiple-x" value="2" step="0.1" min="1">
-                                </div>
+                            <div style="font-size:10.5px; font-weight:700; color:#64839b; line-height:1.65; margin-bottom:10px;">
+                                L1 = Balance ka 3% &middot; Har level pichle ka 2x &middot; L5 = All Wallet<br>
+                                Balance badhne par hi amounts update honge, kam hone par nahi.<br>
+                                Kisi bhi level par WIN = agla bet wapas L1 se.
                             </div>
-
-                            <div class="goku-input-row" id="box-max-lvl-fixed">
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-layer-group"></i> Max Levels</label>
-                                    <input type="number" id="bm-max-levels" value="5" min="1" max="10">
-                                </div>
-                            </div>
-
                             <div class="goku-preview" id="goku-levels-preview">...</div>
-
-                            <button class="goku-apply-btn" id="bm-apply-btn">⚡ SAVE BET CONFIG</button>
                         </div>
                     </div>
 
@@ -473,7 +586,7 @@ javascript:(function(){
                         </div>
 
                         <div style="text-align:center; padding:14px 12px 8px; font-size:10px; color:#9ca3af; font-weight:800; letter-spacing:1px; line-height:1.6;">
-                            <div style="font-family:'Poppins',sans-serif;font-size:11px;color:#ff4757;letter-spacing:1.5px;margin-bottom:4px;">RDX ONI AUTO BET</div>
+                            <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;color:#ff4757;letter-spacing:1.5px;margin-bottom:4px;">RDX ONI AUTO BET</div>
                             <i class="fa-solid fa-heart" style="color:#ef4444;"></i>
                             &nbsp; Developer ~ @rdxpredictions &nbsp;
                             <i class="fa-solid fa-heart" style="color:#ef4444;"></i>
@@ -505,12 +618,15 @@ javascript:(function(){
         const trigger = document.getElementById('goku-trigger');
         const panel = document.getElementById('goku-panel');
         const closeBtn = document.getElementById('goku-close');
+        const backdrop = document.getElementById('goku-backdrop');
 
         trigger.style.setProperty('display', 'flex', 'important');
         panel.style.display = 'none';
 
-        trigger.onclick = () => { panel.style.display = 'flex'; trigger.style.setProperty('display', 'none', 'important'); };
-        closeBtn.onclick = () => { panel.style.display = 'none'; trigger.style.setProperty('display', 'flex', 'important'); };
+        trigger.onclick = () => { panel.style.display = 'flex'; trigger.style.setProperty('display', 'none', 'important'); if (backdrop) backdrop.classList.add('show'); panel.classList.remove('goku-panel-in'); void panel.offsetWidth; panel.classList.add('goku-panel-in'); };
+        const closePanelUI = () => { panel.style.display = 'none'; trigger.style.setProperty('display', 'flex', 'important'); if (backdrop) backdrop.classList.remove('show'); };
+        closeBtn.onclick = closePanelUI;
+        if (backdrop) backdrop.onclick = closePanelUI;
 
         // ===== DRAG =====
         function dragElement(elmnt, handle) {
@@ -548,6 +664,7 @@ javascript:(function(){
         let isBotRunning = false;
         let isAutoScale = false, autoScaleLevels = 5, fixedBaseBet = 10, martingaleMultiplier = 2, maxLevelsAllowed = 5;
         let currentLevel = 0, currentBalance = 0, betLevelsArray = [];
+        let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
@@ -566,6 +683,7 @@ javascript:(function(){
             confirmBeforeStart: true,
             betPercentWarn: true,
             sessionAlert: true,
+            autoOff15: true,
             stopLossAmount: 500,
             takeProfitAmount: 1000,
             stopLossActive: true,
@@ -573,61 +691,60 @@ javascript:(function(){
         };
         let botStartedAt = 0;
         let sessionWarned = false;
+        let betsPlacedThisRun = 0;
+        const AUTO_OFF_BET_LIMIT = 15;
 
         // ===================================================
-        // RDX PERIOD FORMULA ENGINE (single logic)
-        // ---------------------------------------------------
-        // 1. Target period ke last 3 digits lo  (e.g. 20261209100010824 -> 824)
-        // 2. Un 3 digits ka sum karo            (8+2+4 = 14)
-        // 3. Sum x pichle period ka ACTUAL result number (14 x 7 = 98)
-        // 4. Product ko repeated digit-sum se single digit tak lao (98 -> 17 -> 8)
-        // 5. 0-4 = SMALL, 5-9 = BIG
-        //
-        // GATE: prediction + auto-bet SIRF tab jab last 3 digits
-        //       250-275, 350-375 ya 750-775 range me hon.
-        //       Baaki samay prediction show nahi hoga aur AutoBet work nahi karega.
+        // DEVIL.html PREDICTION LOGIC (as-it-is, koi time limit nahi)
+        // Prediction + Auto Bet har time work karega.
+        // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
+        // predictionLogs se bhara jata hai (logic text unchanged).
         // ===================================================
-        const PRED_GATE_WINDOWS = [[250, 275], [350, 375], [750, 775]];
+        let state = { history: [] };
+        let devilCache = { period: null, result: null };
 
-        function last3Digits(periodStr) {
-            const s = String(periodStr || '');
-            return s.length >= 3 ? parseInt(s.slice(-3), 10) : NaN;
+        function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
+
+        /* AI Prediction Generator for Current Live Period */
+        function genPrediction(recentNums){
+          const last  = recentNums.length ? recentNums[0] : 7;
+          const last2 = recentNums.length > 1 ? recentNums[1] : 3;
+          const last3 = recentNums.length > 2 ? recentNums[2] : 6;
+          const b1 = bsOf(last), b2 = bsOf(last2), b3 = bsOf(last3);
+
+          let bs, patternName;
+          if(b1 === b2 && b2 === b3){
+            bs = b1;
+            patternName = "Dragon Streak 🔥";
+          }else if(b1 !== b2 && b2 !== b3){
+            bs = b1 === "BIG" ? "SMALL" : "BIG";
+            patternName = "Zig-Zag Mirror ⚡";
+          }else if(b1 === b2){
+            bs = b1 === "BIG" ? "SMALL" : "BIG";
+            patternName = "AABB Double Twin 🎯";
+          }else{
+            bs = b1;
+            patternName = "Quantum Momentum 🚀";
+          }
+
+          const pool = bs === "BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
+          const num = pool[Math.floor(Math.random() * pool.length)];
+          const conf = (95.4 + Math.random() * 3.8).toFixed(1);
+
+          // Check if last resolved round was a LOSS to recommend Level 2
+          const lastResolved = state.history.find(h => h.resolved);
+          const stepAdvice = (lastResolved && lastResolved.overall === "LOSS")
+            ? "Level 2 (3x Recovery)"
+            : "Level 1 (Base Safe)";
+
+          return {
+            bs, num, conf, patternName, stepAdvice,
+            bsHint: patternName,
+            numHint: `High-Prob ${bs} Number`
+          };
         }
 
-        function isPredictionWindow(last3) {
-            if (isNaN(last3)) return false;
-            return PRED_GATE_WINDOWS.some(w => last3 >= w[0] && last3 <= w[1]);
-        }
-
-        function digitSum(n) {
-            let s = 0;
-            String(n).split('').forEach(d => { s += parseInt(d, 10); });
-            return s;
-        }
-
-        function reduceToSingleDigit(n) {
-            while (n > 9) { n = digitSum(n); }
-            return n; // 0 explicitly stays 0
-        }
-
-        function rdxPredict(targetPeriod, history) {
-            const last3 = last3Digits(targetPeriod);
-            if (!isPredictionWindow(last3)) return null; // outside window -> no prediction
-
-            if (!history || history.length === 0) return null;
-            const prevIssue = (BigInt(targetPeriod) - 1n).toString();
-            const prev = history.find(h => String(h.issueNumber) === prevIssue);
-            if (!prev || typeof prev.number !== 'number' || isNaN(prev.number)) return null;
-
-            const total = digitSum(last3);                    // 824 -> 14
-            const product = total * prev.number;              // 14 x 7 = 98
-            const finalDigit = reduceToSingleDigit(product);  // 98 -> 17 -> 8
-            const size = finalDigit <= 4 ? 'SMALL' : 'BIG';
-            const confidence = (finalDigit === 0 || finalDigit === 9) ? 92 : 88;
-            return { size: size, confidence: confidence, digit: finalDigit };
-        }
-
-        // ===== PREDICTION DISPLAY (gated by RDX window) =====
+        // ===== PREDICTION DISPLAY (DEVIL logic, har time) =====
         function updatePredictionDisplay() {
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
@@ -641,22 +758,32 @@ javascript:(function(){
             }
 
             let result = null;
-            try { result = rdxPredict(lastPeriodFetched, latestHistoryData); } catch(e) { result = null; }
+            try {
+                if (devilCache.period === lastPeriodFetched && devilCache.result) {
+                    result = devilCache.result; // ek period = ek hi prediction (DEVIL jaisa lock)
+                } else {
+                    state.history = predictionLogs
+                        .filter(l => l.status === 'WIN' || l.status === 'LOSS')
+                        .map(l => ({ resolved: true, overall: l.status }));
+                    const recentNums = latestHistoryData.slice(0, 12).map(h => Number(h.number));
+                    result = genPrediction(recentNums);
+                    devilCache = { period: lastPeriodFetched, result: result };
+                }
+            } catch(e) { result = null; }
 
             if (!result) {
-                // Out of window OR previous result not available -> NO prediction, NO autobet
                 currentPredictionObj = null;
-                pEl.innerHTML = isPredictionWindow(last3Digits(lastPeriodFetched)) ? 'CHARGING...' : 'WINDOW LOCKED';
+                pEl.innerHTML = 'CHARGING...';
                 pEl.className = 'waiting';
                 confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
 
-            currentPredictionObj = { size: result.size, conf: result.confidence };
-            pEl.innerHTML = result.size;
-            pEl.className = result.size === 'BIG' ? 'big' : 'small';
-            confTxt.innerText = result.confidence + '%';
-            confFill.style.width = result.confidence + '%';
+            currentPredictionObj = { size: result.bs, conf: result.conf, num: result.num, patternName: result.patternName };
+            pEl.innerHTML = result.bs;
+            pEl.className = result.bs === 'BIG' ? 'big' : 'small';
+            confTxt.innerText = result.conf + '%';
+            confFill.style.width = parseFloat(result.conf) + '%';
         }
 
         // ===== FETCH API =====
@@ -748,7 +875,7 @@ javascript:(function(){
                     }
                 }
 
-                if (isAutoScale) updateLevelsPreview();
+                updateLevelsPreview();
 
                 const nearBoundary = secondsLeft <= 4 || (maxSeconds - secondsLeft) <= 3;
                 const sinceLast = Date.now() - lastFetchAt;
@@ -766,13 +893,15 @@ javascript:(function(){
             if (nv === lastBalVal) return;
             lastBalVal = nv;
             currentBalance = nv;
+            if (currentBalance > ladderBaseBalance) ladderBaseBalance = currentBalance;
             document.getElementById('goku-bal-val').innerText = "₹" + currentBalance.toFixed(2);
+            updateLevelsPreview();
         }
 
         // ===== SAFETY CONFIG =====
         function updateSafetyBadge() {
             const badge = document.getElementById('goku-safety-badge');
-            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart;
+            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart || safety.autoOff15;
             badge.style.background = active ? '#160d10' : '#26262b';
             badge.style.color = active ? '#ff4757' : '#9ca3af';
             badge.innerText = active ? 'ON' : 'OFF';
@@ -782,6 +911,7 @@ javascript:(function(){
             safety.confirmBeforeStart = document.getElementById('sg-confirm-toggle').checked;
             safety.betPercentWarn = document.getElementById('sg-betwarn-toggle').checked;
             safety.sessionAlert = document.getElementById('sg-session-toggle').checked;
+            safety.autoOff15 = document.getElementById('sg-autooff-toggle').checked;
             safety.stopLossAmount = parseFloat(document.getElementById('sg-stop-loss').value) || 0;
             safety.takeProfitAmount = parseFloat(document.getElementById('sg-take-profit').value) || 0;
             safety.stopLossActive = safety.stopLossAmount > 0;
@@ -803,60 +933,32 @@ javascript:(function(){
             showToast('info', '🛡️ GUARDS ACTIVE', `SL: ₹${safety.stopLossAmount} • TP: ₹${safety.takeProfitAmount}`);
         };
 
-        // ===== RISK CONFIG =====
-        document.getElementById('bm-autoscale-toggle').onchange = (e) => {
-            isAutoScale = e.target.checked;
-            document.getElementById('box-base-bet').style.display = isAutoScale ? 'none' : 'flex';
-            document.getElementById('box-max-lvl-fixed').style.display = isAutoScale ? 'none' : 'grid';
-            document.getElementById('box-maintain-lvl').style.display = isAutoScale ? 'flex' : 'none';
-            updateLevelsPreview();
-        };
+        // ===== BET AMOUNT SYSTEM: 5 LEVEL LADDER =====
+        // Balance 1000 -> L1 30 (3%), L2 60, L3 120, L4 240, L5 All Wallet
+        // Amounts ladderBaseBalance (sabse zyada balance) se bante hain:
+        // balance badhe to update, balance kam ho to amounts wahi rahenge.
+        function generateBetLevels() {
+            if (currentBalance > ladderBaseBalance) ladderBaseBalance = currentBalance;
+            maxLevelsAllowed = 5;
+            const l1 = Math.max(1, Math.round(ladderBaseBalance * 0.03));
+            return [l1, l1 * 2, l1 * 4, l1 * 8, Math.max(1, Math.floor(currentBalance))];
+        }
 
         function updateLevelsPreview() {
-            const sig = `${isAutoScale}|${currentBalance}|${document.getElementById('bm-multiple-x').value}|${document.getElementById('bm-auto-levels').value}|${document.getElementById('bm-first-bet').value}|${document.getElementById('bm-max-levels').value}`;
+            const el = document.getElementById('goku-levels-preview');
+            if (!el) return;
+            const sig = ladderBaseBalance + '|' + currentBalance;
             if (sig === lastPreviewSig) return;
             lastPreviewSig = sig;
-
-            const mult = parseFloat(document.getElementById('bm-multiple-x').value) || 2;
-            let arr = [], total = 0, first = 10, maxL = 5;
-            if (isAutoScale) {
-                maxL = parseInt(document.getElementById('bm-auto-levels').value) || 5;
-                let factor = 0; for (let i = 0; i < maxL; i++) factor += Math.pow(mult, i);
-                first = Math.max(1, Math.floor(currentBalance / factor));
-                if (currentBalance === 0) first = 0;
-            } else {
-                first = parseFloat(document.getElementById('bm-first-bet').value) || 10;
-                maxL = parseInt(document.getElementById('bm-max-levels').value) || 5;
+            if (!ladderBaseBalance) {
+                el.innerHTML = 'Balance sync hone par 5 levels banenge';
+                return;
             }
-            let curr = first;
-            for (let i = 0; i < maxL; i++) { arr.push(`L${i+1}=₹${curr}`); total += curr; curr = Math.round(curr * mult); }
-            document.getElementById('goku-levels-preview').innerHTML =
-                `${arr.join(' • ')}<br>TOTAL REQ: <b>₹${total}</b>`;
+            const lv = generateBetLevels();
+            el.innerHTML =
+                `L1=₹${lv[0]} • L2=₹${lv[1]} • L3=₹${lv[2]} • L4=₹${lv[3]} • L5=All Wallet (₹${lv[4]})<br>` +
+                `BASE BALANCE: <b>₹${ladderBaseBalance.toFixed(2)}</b> (sirf badhne par update)`;
         }
-        ['bm-first-bet','bm-multiple-x','bm-max-levels','bm-auto-levels'].forEach(id => {
-            document.getElementById(id).addEventListener('input', updateLevelsPreview);
-        });
-
-        function generateBetLevels() {
-            const arr = []; let curr = 0;
-            if (isAutoScale) {
-                let factor = 0; for (let i = 0; i < autoScaleLevels; i++) factor += Math.pow(martingaleMultiplier, i);
-                curr = Math.max(1, Math.floor(currentBalance / factor));
-                maxLevelsAllowed = autoScaleLevels;
-            } else { curr = fixedBaseBet; }
-            for (let i = 0; i < maxLevelsAllowed; i++) { arr.push(curr); curr = Math.round(curr * martingaleMultiplier); }
-            return arr;
-        }
-
-        document.getElementById('bm-apply-btn').onclick = () => {
-            isAutoScale = document.getElementById('bm-autoscale-toggle').checked;
-            martingaleMultiplier = parseFloat(document.getElementById('bm-multiple-x').value) || 2;
-            if (isAutoScale) { autoScaleLevels = parseInt(document.getElementById('bm-auto-levels').value) || 5; maxLevelsAllowed = autoScaleLevels; }
-            else { fixedBaseBet = parseFloat(document.getElementById('bm-first-bet').value) || 10; maxLevelsAllowed = parseInt(document.getElementById('bm-max-levels').value) || 5; }
-            currentLevel = 0; updateStatsUI();
-            showToast('info', '⚡ CONFIG SAVED', 'Bet configuration updated successfully');
-            document.querySelector('.goku-nav-item[data-target="tab-predict"]').click();
-        };
 
         // ===== MODAL =====
         function showModal(title, message, type, onConfirm) {
@@ -881,15 +983,144 @@ javascript:(function(){
             ov.querySelector('#goku-m-confirm').onclick = () => closeModal(onConfirm);
         }
 
-        // ===== TOAST =====
+        // ===== TOAST (premium glass design; same calls, same timing) =====
+        function rdxFxSound(type) {
+            try {
+                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : [85, 45, 85]);
+            } catch (e) {}
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                const ctx = rdxFxSound.ctx || (rdxFxSound.ctx = new AC());
+                if (ctx.state === 'suspended') ctx.resume();
+                const notes = type === 'win' ? [880, 1174, 1568] : [220, 164];
+                notes.forEach((f, i) => {
+                    const o = ctx.createOscillator(), g = ctx.createGain();
+                    o.type = 'sine'; o.frequency.value = f;
+                    const at = ctx.currentTime + i * 0.12;
+                    g.gain.setValueAtTime(0.0001, at);
+                    g.gain.exponentialRampToValueAtTime(0.11, at + 0.03);
+                    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
+                    o.connect(g); g.connect(ctx.destination);
+                    o.start(at); o.stop(at + 0.27);
+                });
+            } catch (e) {}
+        }
+        function rdxCelebrate() {
+            try {
+                const layer = document.createElement('div');
+                layer.className = 'goku-fx-layer';
+                const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
+                for (let i = 0; i < 16; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'goku-coin'; c.textContent = '₹';
+                    c.style.left = (4 + Math.random() * 90) + '%';
+                    c.style.animationDelay = (Math.random() * 0.35) + 's';
+                    c.style.setProperty('--drift', ((Math.random() - 0.5) * 130) + 'px');
+                    c.style.setProperty('--spin', (300 + Math.random() * 420) + 'deg');
+                    layer.appendChild(c);
+                }
+                for (let i = 0; i < 22; i++) {
+                    const c = document.createElement('div');
+                    c.className = 'goku-confetti';
+                    c.style.left = (2 + Math.random() * 94) + '%';
+                    c.style.background = colors[i % colors.length];
+                    c.style.animationDelay = (Math.random() * 0.4) + 's';
+                    c.style.setProperty('--drift', ((Math.random() - 0.5) * 170) + 'px');
+                    c.style.setProperty('--spin', (360 + Math.random() * 540) + 'deg');
+                    layer.appendChild(c);
+                }
+                document.body.appendChild(layer);
+                setTimeout(() => { if (layer) layer.remove(); }, 2300);
+            } catch (e) {}
+        }
+        function rdxLossGlow() {
+            try {
+                const g = document.createElement('div');
+                g.className = 'goku-loss-glow';
+                document.body.appendChild(g);
+                setTimeout(() => { if (g) g.remove(); }, 1000);
+            } catch (e) {}
+        }
+        function rdxUpdateStreakBadge() {
+            try {
+                const b = document.getElementById('goku-streak-badge');
+                if (!b || typeof stats === 'undefined') return;
+                const s = stats.currentStreak;
+                if (s >= 3) { b.className = 'fire'; b.textContent = '🔥 WIN STREAK x' + s; }
+                else if (s <= -3) { b.className = 'cold'; b.textContent = '❄ LOSS STREAK x' + Math.abs(s); }
+                else { b.className = ''; b.textContent = ''; }
+            } catch (e) {}
+        }
         function showToast(type, title, desc) {
             const t = document.createElement('div');
             t.className = 'goku-toast ' + type;
-            const icon = type === 'win' ? 'fa-solid fa-bolt' : (type === 'loss' ? 'fa-solid fa-heart-crack' : 'fa-solid fa-shield-halved');
-            t.innerHTML = `<div class="goku-toast-icon"><i class="${icon}"></i></div><div class="goku-toast-content"><div class="goku-toast-header"><div class="goku-toast-title">${title}</div><div class="goku-toast-time">now</div></div><div class="goku-toast-desc">${desc}</div></div>`;
+            const icon = type === 'win' ? 'fa-solid fa-trophy' : (type === 'loss' ? 'fa-solid fa-heart-crack' : 'fa-solid fa-shield-halved');
+            const m = String(desc || '').match(/₹([\d.]+)/);
+            const streak = (typeof stats !== 'undefined') ? stats.currentStreak : 0;
+            const chip = ((type === 'win' && streak >= 2) || (type === 'loss' && streak <= -2))
+                ? '<div class="goku-streak-chip">' + (type === 'win' ? '🔥 x' + streak : '❄ x' + Math.abs(streak)) + '</div>' : '';
+            const body = (m && (type === 'win' || type === 'loss'))
+                ? '<div class="goku-toast-amount" data-amt="' + m[1] + '">' + (type === 'win' ? '+₹0.00' : '-₹0.00') + '</div><div class="goku-toast-desc">' + (type === 'win' ? 'Profit credited this round' : 'Deducted this round') + '</div>'
+                : '<div class="goku-toast-desc">' + desc + '</div>';
+            t.innerHTML = '<div class="goku-toast-icon"><i class="' + icon + '"></i></div><div class="goku-toast-content"><div class="goku-toast-header"><div class="goku-toast-title">' + title + '</div>' + chip + '</div>' + body + '</div><div class="goku-toast-progress"></div>';
             document.body.appendChild(t);
+            const amtEl = t.querySelector('.goku-toast-amount');
+            if (amtEl) {
+                const target = parseFloat(amtEl.getAttribute('data-amt')) || 0;
+                const sign = type === 'win' ? '+₹' : '-₹';
+                const t0 = performance.now();
+                const tickAmt = (now) => {
+                    const k = Math.min(1, (now - t0) / 650);
+                    amtEl.textContent = sign + (target * (1 - Math.pow(1 - k, 3))).toFixed(2);
+                    if (k < 1) requestAnimationFrame(tickAmt);
+                };
+                requestAnimationFrame(tickAmt);
+            }
+            if (type === 'win') { rdxCelebrate(); rdxFxSound('win'); }
+            else if (type === 'loss') { rdxLossGlow(); rdxFxSound('loss'); }
+            rdxUpdateStreakBadge();
             setTimeout(() => { if (t) t.remove(); }, 3550);
         }
+        // ===== BALANCE / PROFIT COUNT-UP (display only) =====
+        (function rdxCountUpInit() {
+            try {
+                ['goku-bal-val', 'st-pro'].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (!el || !window.MutationObserver) return;
+                    let shown = 0, animating = false, raf = 0;
+                    const parse = (txt) => {
+                        const v = parseFloat(String(txt).replace(/[^\d.]/g, '')) || 0;
+                        return String(txt).indexOf('-') > -1 ? -v : v;
+                    };
+                    shown = parse(el.textContent);
+                    new MutationObserver(() => {
+                        if (animating) return;
+                        const target = parse(el.textContent);
+                        if (target === shown) return;
+                        const from = shown;
+                        animating = true;
+                        cancelAnimationFrame(raf);
+                        const t0 = performance.now();
+                        const fmt = (v) => id === 'st-pro'
+                            ? (v >= 0 ? '+₹' : '-₹') + Math.abs(v).toFixed(2)
+                            : '₹' + v.toFixed(2);
+                        const tick = (now) => {
+                            const k = Math.min(1, (now - t0) / 600);
+                            const v = from + (target - from) * (1 - Math.pow(1 - k, 3));
+                            el.textContent = fmt(v);
+                            if (k < 1) { raf = requestAnimationFrame(tick); }
+                            else { shown = target; el.textContent = fmt(target); animating = false; }
+                        };
+                        raf = requestAnimationFrame(tick);
+                    }).observe(el, { childList: true, characterData: true, subtree: true });
+                });
+                const streakEl = document.getElementById('hist-stat-streak');
+                if (streakEl && window.MutationObserver) {
+                    new MutationObserver(rdxUpdateStreakBadge).observe(streakEl, { childList: true, characterData: true, subtree: true });
+                }
+            } catch (e) {}
+        })();
 
         // ===== BOT START/STOP =====
         const botBtnUI = document.getElementById('goku-bot-btn');
@@ -901,6 +1132,7 @@ javascript:(function(){
                     updateStatsUI();
                     isBotRunning = true;
                     activeBetPending = false;
+                    betsPlacedThisRun = 0;
                     botStartedAt = Date.now();
                     sessionWarned = false;
                     botBtnUI.innerText = "🛑 STOP";
@@ -912,7 +1144,7 @@ javascript:(function(){
                     applySafety();
                     showModal(
                         'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX PERIOD FORMULA</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
+                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
                         'warn',
                         startBot
                     );
@@ -955,7 +1187,7 @@ javascript:(function(){
 
             if (isWin) {
                 stats.wins++;
-                totalProfitThisRound += (amt * 0.98);
+                totalProfitThisRound += (amt * 0.96); // game 2% fee: ₹10 -> ₹9.80 place -> ₹19.60 back -> net +₹9.60
                 currentLevel = 0;
             } else {
                 stats.losses++;
@@ -987,6 +1219,12 @@ javascript:(function(){
 
             const hit = guardHit(0);
             if (hit) { autoStopBot(hit); return; }
+
+            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT && isBotRunning) {
+                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
+                updatePredictionDisplay();
+                return;
+            }
         }
 
         function updateStatsUI() {
@@ -1100,8 +1338,11 @@ javascript:(function(){
 
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
-            // RDX GATE: auto-bet ONLY inside 250-275 / 350-375 / 750-775 window
-            if (!isPredictionWindow(last3Digits(lastPeriodFetched))) return;
+            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT) {
+                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
+                updatePredictionDisplay();
+                return;
+            }
             if (!currentPredictionObj || activeBetPending) return;
 
             betLevelsArray = generateBetLevels();
@@ -1115,6 +1356,7 @@ javascript:(function(){
             }
 
             activeBetPending = lastPeriodFetched;
+            betsPlacedThisRun++;
 
             if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
                 showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
