@@ -378,6 +378,86 @@ javascript:(function(){
 .goku-start-btn{position:sticky;bottom:0;z-index:5;padding:14px!important;font-size:16px!important;border-radius:14px!important;letter-spacing:2.5px!important;box-shadow:0 10px 24px rgba(40,130,195,.32)!important}
 .goku-nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){#goku-pred{font-size:40px!important}.goku-quick-4 .goku-quick-val{font-size:14px!important}.goku-quick-card.profit .goku-quick-val{font-size:11.5px!important}.goku-balance-strip .goku-info-val{font-size:13.5px!important}}
+/* ===== A: MIDNIGHT NAVY + GOLD THEME ===== */
+#goku-app-root{color:#e8ecf5!important}
+#goku-panel{background:linear-gradient(165deg,#0b1530,#0a1128 55%,#0e1a3d)!important;color:#e8ecf5!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 0 1px rgba(212,175,55,.12),0 0 34px rgba(212,175,55,.14)!important}
+#goku-trigger{background:#0b1530!important;border:2px solid #d4af37!important;box-shadow:0 6px 22px rgba(212,175,55,.35)!important}
+.goku-header{background:linear-gradient(135deg,#12224d,#0b1530)!important;border-bottom:1px solid rgba(212,175,55,.35)!important}
+.goku-header-title{color:#f5d67b!important;letter-spacing:1.6px!important}
+.goku-header-sub,.goku-header-time{color:#93a3c4!important}
+.goku-header-logo{background:#0e1a3d!important;border:2px solid #d4af37!important}
+.goku-status-pill{background:rgba(212,175,55,.10)!important;border:1px solid rgba(212,175,55,.45)!important;color:#f5d67b!important}
+.goku-close-btn{background:rgba(255,255,255,.06)!important;color:#f5d67b!important;border:1px solid rgba(212,175,55,.4)!important}
+.goku-body{background:transparent!important}
+.goku-hero{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(212,175,55,.05))!important;border:1px solid rgba(212,175,55,.35)!important;box-shadow:0 8px 24px rgba(2,6,23,.45)!important}
+.goku-hero-period-lbl,.goku-quick-lbl,.goku-info-lbl,.goku-acc-lbl,.goku-log-period,.goku-toggle-lbl small{color:#93a3c4!important}
+.goku-hero-period-val,.goku-sec-title,.goku-card-title,.goku-acc-big,.goku-log-period b{color:#f5d67b!important}
+.goku-hero-timer{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;box-shadow:0 5px 16px rgba(212,175,55,.35)!important}
+#goku-pred.big{color:#f5c542!important;text-shadow:0 0 26px rgba(245,197,66,.45)}
+#goku-pred.small{color:#2ee6c8!important;text-shadow:0 0 26px rgba(46,230,200,.40)}
+#goku-pred.waiting{color:#7d8db3!important;text-shadow:none}
+.goku-ki-head{color:#c8b26a!important}.goku-ki-bar{background:rgba(255,255,255,.08)!important;border:1px solid rgba(212,175,55,.3)!important}.goku-ki-fill{background:linear-gradient(90deg,#f5d67b,#c9962e)!important}
+.goku-quick-card,.goku-info-card,.goku-hist-card,.goku-card,.goku-log-card,.goku-balance-strip{background:rgba(255,255,255,.045)!important;border:1px solid rgba(212,175,55,.22)!important;box-shadow:0 4px 14px rgba(2,6,23,.35)!important;color:#e8ecf5!important}
+.goku-quick-card.total{color:#f5d67b!important}.goku-quick-card.win{color:#34d399!important}.goku-quick-card.loss{color:#fb7185!important}.goku-quick-card.profit{color:#34d399!important}
+.goku-info-icon.money{background:rgba(212,175,55,.14)!important;color:#f5d67b!important}.goku-info-icon.profit{background:rgba(52,211,153,.14)!important;color:#34d399!important}
+.goku-info-val.gold{color:#f5d67b!important}.goku-info-val.green{color:#34d399!important}.goku-info-val.red{color:#fb7185!important}
+.goku-modes{background:rgba(255,255,255,.05)!important;border:1px solid rgba(212,175,55,.3)!important}
+.goku-mode-btn,.goku-mode-btn.active{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;font-weight:900!important}
+.goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;box-shadow:0 10px 26px rgba(212,175,55,.35)!important}
+.goku-start-btn.running{background:linear-gradient(135deg,#fb7185,#e11d48)!important;color:#fff!important;box-shadow:0 10px 26px rgba(225,29,72,.35)!important}
+.goku-status-line{color:#93a3c4!important}.goku-status-line i{color:#d4af37!important}
+.goku-acc-stat{background:rgba(255,255,255,.05)!important}.goku-acc-stat-lbl{color:#93a3c4!important}
+.goku-acc-ring .bg{stroke:rgba(255,255,255,.10)!important}
+.goku-log-card.win{background:rgba(52,211,153,.08)!important;border-color:rgba(52,211,153,.35)!important}.goku-log-card.loss{background:rgba(251,113,133,.08)!important;border-color:rgba(251,113,133,.35)!important}
+.goku-log-pred.big{background:rgba(245,197,66,.14)!important;color:#f5c542!important}.goku-log-pred.small{background:rgba(46,230,200,.12)!important;color:#2ee6c8!important}
+.tag-pending{background:rgba(255,255,255,.08)!important;color:#93a3c4!important}
+.goku-sec-title::before{background:#d4af37!important}.goku-sec-title .badge{background:rgba(212,175,55,.12)!important;color:#f5d67b!important;border:1px solid rgba(212,175,55,.4)!important}
+.goku-card.safety,.goku-preview,.goku-disc-hero{background:rgba(212,175,55,.06)!important;border-color:rgba(212,175,55,.25)!important}
+.goku-card-header{border-color:rgba(212,175,55,.18)!important}.goku-toggle-row{border-color:rgba(255,255,255,.08)!important}.goku-toggle-lbl{color:#dbe3f5!important}
+.goku-switch-slider{background:rgba(255,255,255,.16)!important}.goku-switch input:checked + .goku-switch-slider{background:#c9962e!important}
+.goku-input-group label{color:#93a3c4!important}.goku-input-group label i{color:#d4af37!important}
+.goku-input-group input{background:rgba(255,255,255,.06)!important;border:1px solid rgba(212,175,55,.3)!important;color:#e8ecf5!important}
+.goku-input-group input:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px rgba(212,175,55,.18)!important}
+.goku-preview{color:#aebadd!important}.goku-preview b{color:#f5d67b!important}
+.goku-disc-icon,.goku-modal-icon.warn,.goku-modal-title{color:#f5d67b!important}.goku-disc-title{color:#f5d67b!important}.goku-disc-sub,.goku-disc-item-text{color:#93a3c4!important}.goku-disc-item{border-color:rgba(255,255,255,.09)!important}.goku-disc-item i{color:#d4af37!important}.goku-disc-item-text b{color:#f5d67b!important}
+.goku-nav{background:#0b1530!important;border-top:1px solid rgba(212,175,55,.3)!important}
+.goku-nav-item svg,.goku-nav-item span{fill:#7d8db3!important;color:#7d8db3!important}
+.goku-nav-item.active{background:rgba(212,175,55,.12)!important}.goku-nav-item.active svg{fill:#f5d67b!important}.goku-nav-item.active span{color:#f5d67b!important}
+.goku-modal{background:linear-gradient(160deg,#101f45,#0b1530)!important;color:#e8ecf5!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 22px 60px rgba(2,6,23,.65)!important}
+.goku-modal-text{color:#aebadd!important}.goku-modal-text b{color:#f5d67b!important}
+.goku-modal-overlay{background:rgba(2,6,23,.62)!important}.goku-modal-btn.cancel{background:rgba(255,255,255,.07)!important;color:#aebadd!important;border:1px solid rgba(255,255,255,.14)!important}
+#goku-backdrop{background:rgba(2,6,23,.55)!important}
+/* ===== 1+6: SLOT COUNTDOWN + SLOT PROGRESS BAR ===== */
+.goku-slot-strip{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.28)}
+.goku-slot-head{display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:#c8b26a;margin-bottom:6px}
+.goku-slot-head #goku-slot-val{color:#f5d67b;font-size:11px}
+.goku-slot-strip.active{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+.goku-slot-strip.active .goku-slot-head{color:#6ee7b7}.goku-slot-strip.active #goku-slot-val{color:#34d399}
+.goku-slot-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.goku-slot-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f5d67b,#c9962e);transition:width .5s ease}
+.goku-slot-strip.active .goku-slot-fill{background:linear-gradient(90deg,#34d399,#059669)}
+/* ===== 7: PREMIUM WIN/LOSS TOAST UPGRADE ===== */
+.goku-toast{width:min(400px,94vw)!important;max-width:400px!important;padding:17px 18px 20px!important;border-radius:22px!important;gap:15px!important}
+.goku-toast.win{background:linear-gradient(145deg,rgba(16,42,34,.97),rgba(10,32,26,.96))!important;border:1.5px solid #d4af37!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 30px rgba(212,175,55,.28)!important}
+.goku-toast.loss{background:linear-gradient(145deg,rgba(46,16,28,.97),rgba(32,10,22,.96))!important;border:1.5px solid rgba(251,113,133,.65)!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 28px rgba(225,29,72,.30)!important}
+.goku-toast.info{background:linear-gradient(145deg,rgba(16,31,69,.97),rgba(11,21,48,.96))!important;border:1.5px solid rgba(212,175,55,.55)!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 28px rgba(212,175,55,.22)!important}
+.goku-toast::after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:gokuToastShine 1.15s ease .15s forwards;pointer-events:none}
+@keyframes gokuToastShine{to{left:130%}}
+.goku-toast-icon{width:56px!important;height:56px!important;font-size:25px!important;border:2px solid rgba(212,175,55,.55)}
+.goku-toast-title{font-size:16px!important;letter-spacing:1.6px!important}
+.goku-toast.win .goku-toast-title{color:#6ee7b7!important}
+.goku-toast.loss .goku-toast-title{color:#fda4af!important}
+.goku-toast.info .goku-toast-title{color:#f5d67b!important}
+.goku-toast-amount{font-size:30px!important}
+.goku-toast.win .goku-toast-amount{color:#34d399!important;text-shadow:0 0 20px rgba(52,211,153,.45)}
+.goku-toast.loss .goku-toast-amount{color:#fb7185!important;text-shadow:0 0 20px rgba(251,113,133,.40)}
+.goku-toast-desc{color:#aebadd!important;font-size:12px!important}
+.goku-toast-time{color:#7d8db3!important}
+.goku-toast.win .goku-streak-chip{background:rgba(212,175,55,.16);color:#f5d67b;border:1px solid #d4af37}
+.goku-toast.loss .goku-streak-chip{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.55)}
+.goku-toast-progress{height:5px!important}
+.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#34d399)}
+.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#c9962e)}
 `;
         document.head.appendChild(style);
 
@@ -425,6 +505,10 @@ javascript:(function(){
                                     <span id="goku-conf-txt">0%</span>
                                 </div>
                                 <div class="goku-ki-bar"><div class="goku-ki-fill" id="goku-conf-fill"></div></div>
+                            </div>
+                            <div class="goku-slot-strip" id="goku-slot-strip">
+                                <div class="goku-slot-head"><span id="goku-slot-lbl">⏳ NEXT SLOT</span><span id="goku-slot-val">—</span></div>
+                                <div class="goku-slot-bar"><div class="goku-slot-fill" id="goku-slot-fill"></div></div>
                             </div>
                         </div>
 
@@ -740,8 +824,57 @@ javascript:(function(){
             return { bs: bs, bigCount: bigCount, logic: logic };
         }
 
+        const SLOT_ALL = [[226,241],[242,264],[426,447],[467,487],[489,501],[502,523]];
+
+        function slotStatus(periodStr) {
+            const last3 = periodLast3(periodStr);
+            if (isNaN(last3)) return null;
+            for (const r of SLOT_ALL) {
+                if (last3 >= r[0] && last3 <= r[1]) {
+                    return { active: true, start: r[0], end: r[1], now: last3,
+                             left: r[1] - last3,
+                             pct: Math.round(((last3 - r[0] + 1) / (r[1] - r[0] + 1)) * 100) };
+                }
+            }
+            let next = SLOT_ALL.find(r => r[0] > last3);
+            let periodsLeft, gapStart;
+            if (next) {
+                periodsLeft = next[0] - last3;
+                const prev = [...SLOT_ALL].reverse().find(r => r[1] < last3);
+                gapStart = prev ? prev[1] : next[0] - 100;
+            } else {
+                next = SLOT_ALL[0];
+                periodsLeft = (1000 - last3) + next[0];
+                gapStart = SLOT_ALL[SLOT_ALL.length - 1][1];
+            }
+            const gapTotal = periodsLeft + (last3 - gapStart);
+            const pct = gapTotal > 0 ? Math.max(2, Math.min(98, Math.round(((last3 - gapStart) / gapTotal) * 100))) : 2;
+            return { active: false, nextStart: next[0], nextEnd: next[1], now: last3, periodsLeft: periodsLeft, pct: pct };
+        }
+
+        function updateSlotStrip() {
+            const strip = document.getElementById('goku-slot-strip');
+            const lbl = document.getElementById('goku-slot-lbl');
+            const val = document.getElementById('goku-slot-val');
+            const fill = document.getElementById('goku-slot-fill');
+            if (!strip || !lbl || !val || !fill) return;
+            const st = slotStatus(lastPeriodFetched);
+            if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
+            if (st.active) {
+                strip.className = 'goku-slot-strip active';
+                lbl.innerText = '🎯 SLOT ACTIVE ' + st.start + '–' + st.end;
+                val.innerText = st.now + ' / ' + st.end + ' • ' + st.left + ' bache';
+            } else {
+                strip.className = 'goku-slot-strip';
+                lbl.innerText = '⏳ NEXT SLOT ' + st.nextStart + '–' + st.nextEnd;
+                val.innerText = st.periodsLeft + ' periods baad';
+            }
+            fill.style.width = st.pct + '%';
+        }
+
         // ===== PREDICTION DISPLAY (period slot logic) =====
         function updatePredictionDisplay() {
+            updateSlotStrip();
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
             const confFill = document.getElementById('goku-conf-fill');
