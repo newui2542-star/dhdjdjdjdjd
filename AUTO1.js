@@ -695,84 +695,61 @@ javascript:(function(){
         const AUTO_OFF_BET_LIMIT = 15;
 
         // ===================================================
-        // DEVIL.html PREDICTION LOGIC (as-it-is) + TIME SLOT LIMIT
-        // Prediction + Auto Bet SIRF in time slots me work karega:
-        //   1) 5:00 PM - 5:20 PM    2) 5:40 PM - 6:00 PM
-        //   3) 11:40 PM - 12:01 AM  4) 1:20 AM - 1:40 AM
-        // Baaki kisi time par prediction show nahi hogi aur auto bet nahi lagega.
-        // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
-        // predictionLogs se bhara jata hai (logic text unchanged).
+        // PERIOD SLOT PREDICTION LOGIC (koi time restriction nahi)
+        // Prediction + Auto Bet SIRF tab jab period number ke last 3 digits
+        // in slots me hon: 226-241, 242-264, 426-447, 467-487, 489-501, 502-523
+        //
+        // Logic A (226-241, 426-447, 489-501):
+        //   Last 10 results me Total Big Count Even (0,2,4,6,8,10) -> SMALL
+        //   Total Big Count Odd (1,3,5,7,9) -> BIG
+        // Logic B (242-264, 467-487, 502-523):
+        //   Total Big Count Even -> BIG
+        //   Total Big Count Odd -> SMALL
         // ===================================================
-        let state = { history: [] };
-        let devilCache = { period: null, result: null };
+        const SLOT_LOGIC_A = [[226, 241], [426, 447], [489, 501]];
+        const SLOT_LOGIC_B = [[242, 264], [467, 487], [502, 523]];
+        let slotCache = { period: null, result: null };
 
-        // Time slots (phone ke local time par, start/end minute dono included)
-        const PRED_TIME_SLOTS = [
-            [17 * 60, 17 * 60 + 20],       // 5:00 PM - 5:20 PM
-            [17 * 60 + 40, 18 * 60],       // 5:40 PM - 6:00 PM
-            [23 * 60 + 40, 0 * 60 + 1],    // 11:40 PM - 12:01 AM (midnight cross)
-            [1 * 60 + 20, 1 * 60 + 40]     // 1:20 AM - 1:40 AM
-        ];
-
-        function isPredictionTimeSlot(now) {
-            const d = now || new Date();
-            const mins = d.getHours() * 60 + d.getMinutes();
-            return PRED_TIME_SLOTS.some(s => s[0] <= s[1]
-                ? (mins >= s[0] && mins <= s[1])
-                : (mins >= s[0] || mins <= s[1])); // midnight cross wala slot
+        function periodLast3(periodStr) {
+            const s = String(periodStr || '');
+            return s.length >= 3 ? parseInt(s.slice(-3), 10) : NaN;
         }
 
-        function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
-
-        /* AI Prediction Generator for Current Live Period */
-        function genPrediction(recentNums){
-          const last  = recentNums.length ? recentNums[0] : 7;
-          const last2 = recentNums.length > 1 ? recentNums[1] : 3;
-          const last3 = recentNums.length > 2 ? recentNums[2] : 6;
-          const b1 = bsOf(last), b2 = bsOf(last2), b3 = bsOf(last3);
-
-          let bs, patternName;
-          if(b1 === b2 && b2 === b3){
-            bs = b1;
-            patternName = "Dragon Streak 🔥";
-          }else if(b1 !== b2 && b2 !== b3){
-            bs = b1 === "BIG" ? "SMALL" : "BIG";
-            patternName = "Zig-Zag Mirror ⚡";
-          }else if(b1 === b2){
-            bs = b1 === "BIG" ? "SMALL" : "BIG";
-            patternName = "AABB Double Twin 🎯";
-          }else{
-            bs = b1;
-            patternName = "Quantum Momentum 🚀";
-          }
-
-          const pool = bs === "BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
-          const num = pool[Math.floor(Math.random() * pool.length)];
-          const conf = (95.4 + Math.random() * 3.8).toFixed(1);
-
-          // Check if last resolved round was a LOSS to recommend Level 2
-          const lastResolved = state.history.find(h => h.resolved);
-          const stepAdvice = (lastResolved && lastResolved.overall === "LOSS")
-            ? "Level 2 (3x Recovery)"
-            : "Level 1 (Base Safe)";
-
-          return {
-            bs, num, conf, patternName, stepAdvice,
-            bsHint: patternName,
-            numHint: `High-Prob ${bs} Number`
-          };
+        function slotLogicOf(periodStr) {
+            const last3 = periodLast3(periodStr);
+            if (isNaN(last3)) return null;
+            if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
+            if (SLOT_LOGIC_B.some(r => last3 >= r[0] && last3 <= r[1])) return 'B';
+            return null;
         }
 
-        // ===== PREDICTION DISPLAY (DEVIL logic, sirf time slot me) =====
+        function isPredictionPeriodSlot(periodStr) {
+            return slotLogicOf(periodStr) !== null;
+        }
+
+        function slotPredict(periodStr, history) {
+            const logic = slotLogicOf(periodStr);
+            if (!logic) return null;
+            if (!history || history.length < 10) return null;
+            const last10 = history.slice(0, 10);
+            const bigCount = last10.filter(h => Number(h.number) >= 5).length;
+            const isEven = (bigCount % 2 === 0);
+            let bs;
+            if (logic === 'A') bs = isEven ? 'SMALL' : 'BIG';
+            else bs = isEven ? 'BIG' : 'SMALL';
+            return { bs: bs, bigCount: bigCount, logic: logic };
+        }
+
+        // ===== PREDICTION DISPLAY (period slot logic) =====
         function updatePredictionDisplay() {
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
             const confFill = document.getElementById('goku-conf-fill');
 
-            if (!isPredictionTimeSlot()) {
-                // Time slot ke bahar -> NO prediction, NO auto bet
+            if (!isPredictionPeriodSlot(lastPeriodFetched)) {
+                // Period slot ke bahar -> NO prediction, NO auto bet
                 currentPredictionObj = null;
-                pEl.innerHTML = 'TIME LOCKED'; pEl.className = 'waiting';
+                pEl.innerHTML = 'SLOT LOCKED'; pEl.className = 'waiting';
                 confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
@@ -786,15 +763,11 @@ javascript:(function(){
 
             let result = null;
             try {
-                if (devilCache.period === lastPeriodFetched && devilCache.result) {
-                    result = devilCache.result; // ek period = ek hi prediction (DEVIL jaisa lock)
+                if (slotCache.period === lastPeriodFetched && slotCache.result) {
+                    result = slotCache.result; // ek period = ek hi prediction lock
                 } else {
-                    state.history = predictionLogs
-                        .filter(l => l.status === 'WIN' || l.status === 'LOSS')
-                        .map(l => ({ resolved: true, overall: l.status }));
-                    const recentNums = latestHistoryData.slice(0, 12).map(h => Number(h.number));
-                    result = genPrediction(recentNums);
-                    devilCache = { period: lastPeriodFetched, result: result };
+                    result = slotPredict(lastPeriodFetched, latestHistoryData);
+                    if (result) slotCache = { period: lastPeriodFetched, result: result };
                 }
             } catch(e) { result = null; }
 
@@ -806,11 +779,11 @@ javascript:(function(){
                 return;
             }
 
-            currentPredictionObj = { size: result.bs, conf: result.conf, num: result.num, patternName: result.patternName };
+            currentPredictionObj = { size: result.bs, bigCount: result.bigCount, logic: result.logic };
             pEl.innerHTML = result.bs;
             pEl.className = result.bs === 'BIG' ? 'big' : 'small';
-            confTxt.innerText = result.conf + '%';
-            confFill.style.width = parseFloat(result.conf) + '%';
+            confTxt.innerText = result.bigCount + ' BIG / 10';
+            confFill.style.width = (result.bigCount * 10) + '%';
         }
 
         // ===== FETCH API =====
@@ -1365,7 +1338,7 @@ javascript:(function(){
 
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
-            if (!isPredictionTimeSlot()) return; // time slot ke bahar auto bet band
+            if (!isPredictionPeriodSlot(lastPeriodFetched)) return; // period slot ke bahar auto bet band
             if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT) {
                 autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
                 updatePredictionDisplay();
