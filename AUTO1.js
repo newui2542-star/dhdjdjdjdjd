@@ -639,22 +639,6 @@ javascript:(function(){
                                 <div class="goku-toggle-lbl">Session Alert<small>Warn after 60 min of running</small></div>
                                 <label class="goku-switch"><input type="checkbox" id="sg-session-toggle" checked><span class="goku-switch-slider"></span></label>
                             </div>
-                            <div class="goku-toggle-row">
-                                <div class="goku-toggle-lbl">Automatic Auto Bet Off<small>15 bets ke baad auto bet khud band ho jayega</small></div>
-                                <label class="goku-switch"><input type="checkbox" id="sg-autooff-toggle" checked><span class="goku-switch-slider"></span></label>
-                            </div>
-
-                            <div class="goku-input-row" style="margin-top:12px;">
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-arrow-down"></i> Stop Loss (₹)</label>
-                                    <input type="number" id="sg-stop-loss" value="500" min="0">
-                                </div>
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-arrow-up"></i> Take Profit (₹)</label>
-                                    <input type="number" id="sg-take-profit" value="1000" min="0">
-                                </div>
-                            </div>
-
                             <button class="goku-apply-btn green" id="sg-apply-btn">🛡️ APPLY GUARDS</button>
                         </div>
 
@@ -793,17 +777,10 @@ javascript:(function(){
         let safety = {
             confirmBeforeStart: true,
             betPercentWarn: true,
-            sessionAlert: true,
-            autoOff15: true,
-            stopLossAmount: 500,
-            takeProfitAmount: 1000,
-            stopLossActive: true,
-            takeProfitActive: true
+            sessionAlert: true
         };
         let botStartedAt = 0;
         let sessionWarned = false;
-        let betsPlacedThisRun = 0;
-        const AUTO_OFF_BET_LIMIT = 15;
 
         // ===================================================
         // PERIOD SLOT PREDICTION LOGIC (koi time restriction nahi)
@@ -1091,7 +1068,7 @@ javascript:(function(){
         // ===== SAFETY CONFIG =====
         function updateSafetyBadge() {
             const badge = document.getElementById('goku-safety-badge');
-            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart || safety.autoOff15;
+            const active = safety.confirmBeforeStart || safety.betPercentWarn || safety.sessionAlert;
             badge.style.background = active ? '#160d10' : '#26262b';
             badge.style.color = active ? '#ff4757' : '#9ca3af';
             badge.innerText = active ? 'ON' : 'OFF';
@@ -1101,26 +1078,12 @@ javascript:(function(){
             safety.confirmBeforeStart = document.getElementById('sg-confirm-toggle').checked;
             safety.betPercentWarn = document.getElementById('sg-betwarn-toggle').checked;
             safety.sessionAlert = document.getElementById('sg-session-toggle').checked;
-            safety.autoOff15 = document.getElementById('sg-autooff-toggle').checked;
-            safety.stopLossAmount = parseFloat(document.getElementById('sg-stop-loss').value) || 0;
-            safety.takeProfitAmount = parseFloat(document.getElementById('sg-take-profit').value) || 0;
-            safety.stopLossActive = safety.stopLossAmount > 0;
-            safety.takeProfitActive = safety.takeProfitAmount > 0;
             updateSafetyBadge();
-        }
-
-        function guardHit(nextAmt) {
-            nextAmt = nextAmt || 0;
-            if (safety.stopLossActive && stats.profit - nextAmt <= -safety.stopLossAmount)
-                return { title: '🛡️ STOP-LOSS HIT', desc: `Stopped. P/L: ₹${stats.profit.toFixed(2)}` };
-            if (safety.takeProfitActive && stats.profit >= safety.takeProfitAmount)
-                return { title: '🎯 TAKE-PROFIT HIT', desc: `Stopped at +₹${stats.profit.toFixed(2)}` };
-            return null;
         }
 
         document.getElementById('sg-apply-btn').onclick = () => {
             applySafety();
-            showToast('info', '🛡️ GUARDS ACTIVE', `SL: ₹${safety.stopLossAmount} • TP: ₹${safety.takeProfitAmount}`);
+            showToast('info', '🛡️ GUARDS UPDATED', 'Safety settings applied');
         };
 
         // ===== BET AMOUNT SYSTEM: 5 LEVEL LADDER =====
@@ -1327,7 +1290,6 @@ javascript:(function(){
                     updateStatsUI();
                     isBotRunning = true;
                     activeBetPending = false;
-                    betsPlacedThisRun = 0;
                     botStartedAt = Date.now();
                     sessionWarned = false;
                     botBtnUI.innerText = "🛑 STOP";
@@ -1339,7 +1301,7 @@ javascript:(function(){
                     applySafety();
                     showModal(
                         'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
+                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br><br>Please ensure you are using funds you can afford to lose.`,
                         'warn',
                         startBot
                     );
@@ -1414,14 +1376,6 @@ javascript:(function(){
             updateStatsUI();
             renderHistoryPageUI();
 
-            const hit = guardHit(0);
-            if (hit) { autoStopBot(hit); return; }
-
-            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT && isBotRunning) {
-                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
-                updatePredictionDisplay();
-                return;
-            }
         }
 
         function updateStatsUI() {
@@ -1536,25 +1490,17 @@ javascript:(function(){
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
             if (!isPredictionPeriodSlot(lastPeriodFetched)) return; // period slot ke bahar auto bet band
-            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT) {
-                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
-                updatePredictionDisplay();
-                return;
-            }
             if (!currentPredictionObj || activeBetPending) return;
 
             betLevelsArray = generateBetLevels();
             const amt = betLevelsArray[currentLevel] || betLevelsArray[0];
 
-            const hit = guardHit(amt);
-            if (hit) { autoStopBot(hit); return; }
             if (currentBalance > 0 && amt > currentBalance) {
                 autoStopBot({ title: '💸 LOW BALANCE', desc: `Bet ₹${amt} > balance ₹${currentBalance.toFixed(2)}` });
                 return;
             }
 
             activeBetPending = lastPeriodFetched;
-            betsPlacedThisRun++;
 
             if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
                 showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
