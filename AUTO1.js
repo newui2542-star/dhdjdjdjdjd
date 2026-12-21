@@ -458,6 +458,25 @@ javascript:(function(){
 .goku-toast-progress{height:5px!important}
 .goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#34d399)}
 .goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#c9962e)}
+/* ===== 1: SLOT ROYAL ENTRY ===== */
+.goku-royal-sweep{position:fixed;inset:0;pointer-events:none;z-index:2147483652;overflow:hidden}
+.goku-royal-sweep::before{content:'';position:absolute;top:-20%;left:-70%;width:55%;height:140%;background:linear-gradient(105deg,transparent,rgba(245,214,123,.34),rgba(212,175,55,.55),rgba(245,214,123,.34),transparent);transform:skewX(-16deg);animation:gokuRoyalSweep 1.25s cubic-bezier(.4,.6,.3,1) forwards}
+.goku-royal-sweep::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 110px 30px rgba(212,175,55,.45);animation:gokuRoyalGlow 1.5s ease-out forwards}
+@keyframes gokuRoyalSweep{to{left:135%}}
+@keyframes gokuRoyalGlow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#goku-panel.goku-royal-pulse{animation:gokuRoyalPulse 1.6s ease-in-out}
+@keyframes gokuRoyalPulse{0%,100%{box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 34px rgba(212,175,55,.14)}30%,65%{box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 0 2px #d4af37,0 0 64px rgba(212,175,55,.65)}}
+/* ===== 5: GOLDEN RAIN ===== */
+.goku-coin{box-shadow:0 5px 14px rgba(212,175,55,.55)!important;border:1px solid rgba(146,64,14,.45)}
+/* ===== 9: SLOT CALENDAR STRIP ===== */
+.goku-slot-cal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.goku-slot-chip{padding:6px 2px;border-radius:10px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.20);color:#93a3c4}
+.goku-slot-chip b{display:block;font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.4px;color:#c8b26a}
+.goku-slot-chip span{font-size:9px;font-weight:800}
+.goku-slot-chip.active{background:rgba(52,211,153,.14);border-color:#34d399;color:#6ee7b7;box-shadow:0 0 16px rgba(52,211,153,.35);animation:gokuStreakPulse 1.3s ease-in-out infinite}
+.goku-slot-chip.active b{color:#34d399}
+.goku-slot-chip.done{opacity:.42}
+.goku-slot-chip.done b{color:#7d8db3}
 `;
         document.head.appendChild(style);
 
@@ -509,6 +528,14 @@ javascript:(function(){
                             <div class="goku-slot-strip" id="goku-slot-strip">
                                 <div class="goku-slot-head"><span id="goku-slot-lbl">⏳ NEXT SLOT</span><span id="goku-slot-val">—</span></div>
                                 <div class="goku-slot-bar"><div class="goku-slot-fill" id="goku-slot-fill"></div></div>
+                                <div class="goku-slot-cal" id="goku-slot-cal">
+                                    <div class="goku-slot-chip" data-s="226" data-e="241"><b>226–241</b><span>9:15 AM</span></div>
+                                    <div class="goku-slot-chip" data-s="242" data-e="264"><b>242–264</b><span>9:31 AM</span></div>
+                                    <div class="goku-slot-chip" data-s="426" data-e="447"><b>426–447</b><span>12:35 PM</span></div>
+                                    <div class="goku-slot-chip" data-s="467" data-e="487"><b>467–487</b><span>1:16 PM</span></div>
+                                    <div class="goku-slot-chip" data-s="489" data-e="501"><b>489–501</b><span>1:38 PM</span></div>
+                                    <div class="goku-slot-chip" data-s="502" data-e="523"><b>502–523</b><span>1:51 PM</span></div>
+                                </div>
                             </div>
                         </div>
 
@@ -852,6 +879,24 @@ javascript:(function(){
             return { active: false, nextStart: next[0], nextEnd: next[1], now: last3, periodsLeft: periodsLeft, pct: pct };
         }
 
+        let prevSlotActive = null;
+        function rdxRoyalEntry() {
+            try {
+                const sweep = document.createElement('div');
+                sweep.className = 'goku-royal-sweep';
+                document.body.appendChild(sweep);
+                setTimeout(() => { if (sweep) sweep.remove(); }, 1600);
+                const panel = document.getElementById('goku-panel');
+                if (panel) {
+                    panel.classList.remove('goku-royal-pulse');
+                    void panel.offsetWidth;
+                    panel.classList.add('goku-royal-pulse');
+                    setTimeout(() => panel.classList.remove('goku-royal-pulse'), 1650);
+                }
+                if (typeof rdxFxSound === 'function') rdxFxSound('slot');
+            } catch (e) {}
+        }
+
         function updateSlotStrip() {
             const strip = document.getElementById('goku-slot-strip');
             const lbl = document.getElementById('goku-slot-lbl');
@@ -870,6 +915,18 @@ javascript:(function(){
                 val.innerText = st.periodsLeft + ' periods baad';
             }
             fill.style.width = st.pct + '%';
+            // 9: calendar chips — active glow, nikal gaya to dim
+            const cal = document.getElementById('goku-slot-cal');
+            if (cal) {
+                cal.querySelectorAll('.goku-slot-chip').forEach(chip => {
+                    const cs = parseInt(chip.getAttribute('data-s'), 10);
+                    const ce = parseInt(chip.getAttribute('data-e'), 10);
+                    chip.className = 'goku-slot-chip' + (st.now >= cs && st.now <= ce ? ' active' : (st.now > ce ? ' done' : ''));
+                });
+            }
+            // 1: slot shuru hote hi royal entry (sirf band -> chalu transition par)
+            if (prevSlotActive === false && st.active) rdxRoyalEntry();
+            prevSlotActive = st.active;
         }
 
         // ===== PREDICTION DISPLAY (period slot logic) =====
@@ -1119,14 +1176,14 @@ javascript:(function(){
         // ===== TOAST (premium glass design; same calls, same timing) =====
         function rdxFxSound(type) {
             try {
-                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : [85, 45, 85]);
+                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : (type === 'slot' ? [80, 40, 130] : [85, 45, 85]));
             } catch (e) {}
             try {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return;
                 const ctx = rdxFxSound.ctx || (rdxFxSound.ctx = new AC());
                 if (ctx.state === 'suspended') ctx.resume();
-                const notes = type === 'win' ? [880, 1174, 1568] : [220, 164];
+                const notes = type === 'win' ? [880, 1174, 1568] : (type === 'slot' ? [659, 880, 1318] : [220, 164]);
                 notes.forEach((f, i) => {
                     const o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'sine'; o.frequency.value = f;
@@ -1143,17 +1200,22 @@ javascript:(function(){
             try {
                 const layer = document.createElement('div');
                 layer.className = 'goku-fx-layer';
-                const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
-                for (let i = 0; i < 16; i++) {
+                const colors = ['#f5d67b', '#d4af37', '#34d399', '#f5c542', '#2ee6c8'];
+                const winLevel = (typeof window !== 'undefined' && window.__rdxWinLevel) ? window.__rdxWinLevel : 0;
+                const coinCount = 20 + winLevel * 18; // L1:20, L2:38, L3:56, L4:74, L5:92 gold coins
+                for (let i = 0; i < coinCount; i++) {
                     const c = document.createElement('div');
                     c.className = 'goku-coin'; c.textContent = '₹';
-                    c.style.left = (4 + Math.random() * 90) + '%';
-                    c.style.animationDelay = (Math.random() * 0.35) + 's';
+                    const sz = 24 + Math.random() * 18;
+                    c.style.width = sz + 'px'; c.style.height = sz + 'px';
+                    c.style.fontSize = Math.round(sz * 0.5) + 'px';
+                    c.style.left = (2 + Math.random() * 94) + '%';
+                    c.style.animationDelay = (Math.random() * (0.35 + winLevel * 0.18)) + 's';
                     c.style.setProperty('--drift', ((Math.random() - 0.5) * 130) + 'px');
                     c.style.setProperty('--spin', (300 + Math.random() * 420) + 'deg');
                     layer.appendChild(c);
                 }
-                for (let i = 0; i < 22; i++) {
+                for (let i = 0; i < 22 + winLevel * 8; i++) {
                     const c = document.createElement('div');
                     c.className = 'goku-confetti';
                     c.style.left = (2 + Math.random() * 94) + '%';
@@ -1164,7 +1226,7 @@ javascript:(function(){
                     layer.appendChild(c);
                 }
                 document.body.appendChild(layer);
-                setTimeout(() => { if (layer) layer.remove(); }, 2300);
+                setTimeout(() => { if (layer) layer.remove(); }, 2300 + winLevel * 350);
             } catch (e) {}
         }
         function rdxLossGlow() {
@@ -1315,6 +1377,7 @@ javascript:(function(){
             const isWin = (currentPredictionObj.size === actualSize);
 
             stats.total++;
+            const winLevel = currentLevel;
             const amt = betLevelsArray[currentLevel] || betLevelsArray[0];
             let totalProfitThisRound = 0;
 
@@ -1333,7 +1396,8 @@ javascript:(function(){
             if (totalProfitThisRound > 0) {
                 stats.currentStreak = stats.currentStreak > 0 ? stats.currentStreak + 1 : 1;
                 if (stats.currentStreak > stats.bestWinStreak) stats.bestWinStreak = stats.currentStreak;
-                showToast('win', '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
+                window.__rdxWinLevel = winLevel;
+                showToast('win', winLevel >= 3 ? '👑 JACKPOT WIN!' : '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
             } else {
                 stats.currentStreak = stats.currentStreak < 0 ? stats.currentStreak - 1 : -1;
                 if (Math.abs(stats.currentStreak) > stats.worstLossStreak) stats.worstLossStreak = Math.abs(stats.currentStreak);
