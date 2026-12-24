@@ -881,14 +881,25 @@ javascript:(function(){
             if (!strip || !lbl || !val || !fill) return;
             const st = slotStatus(lastPeriodFetched);
             if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
+            const pad3 = n => String(n).padStart(3, '0');
             if (st.active) {
                 strip.className = 'goku-slot-strip active';
-                lbl.innerText = '🎯 SLOT ACTIVE ' + st.start + '–' + st.end;
-                val.innerText = st.now + ' / ' + st.end + ' • ' + st.left + ' bache';
+                lbl.innerText = '🎯 SLOT ACTIVE ' + pad3(st.start) + '–' + pad3(st.end);
+                val.innerText = pad3(st.now) + ' / ' + pad3(st.end) + ' • ' + st.left + ' bache';
             } else {
                 strip.className = 'goku-slot-strip';
-                lbl.innerText = '⏳ NEXT SLOT ' + st.nextStart + '–' + st.nextEnd;
-                val.innerText = st.periodsLeft + ' periods baad';
+                lbl.innerText = '⏳ NEXT SLOT ' + pad3(st.nextStart) + '–' + pad3(st.nextEnd);
+                // Next slot ka exact start time + live countdown (har second update)
+                const secsLeftInPeriod = 60 - new Date().getSeconds();
+                const totalSecs = (st.periodsLeft - 1) * 60 + secsLeftInPeriod;
+                const startDate = new Date(Date.now() + totalSecs * 1000);
+                let hh = startDate.getHours();
+                const ampm = hh >= 12 ? 'PM' : 'AM';
+                hh = hh % 12; if (hh === 0) hh = 12;
+                const startTime = hh + ':' + String(startDate.getMinutes()).padStart(2, '0') + ' ' + ampm;
+                const ch = Math.floor(totalSecs / 3600), cm = Math.floor((totalSecs % 3600) / 60), cs = totalSecs % 60;
+                const countdown = (ch > 0 ? ch + 'h ' : '') + String(cm).padStart(2, '0') + ':' + String(cs).padStart(2, '0');
+                val.innerText = 'Start ' + startTime + ' • ' + countdown + ' baad';
             }
             fill.style.width = st.pct + '%';
             // 9: calendar chips — active glow, nikal gaya to dim
@@ -904,6 +915,8 @@ javascript:(function(){
             if (prevSlotActive === false && st.active) rdxRoyalEntry();
             prevSlotActive = st.active;
         }
+        // Live countdown: har second slot strip refresh
+        if (!window.__rdxSlotTick) window.__rdxSlotTick = setInterval(updateSlotStrip, 1000);
 
         // ===== PREDICTION DISPLAY (period slot logic) =====
         function updatePredictionDisplay() {
