@@ -529,10 +529,11 @@ javascript:(function(){
                                 <div class="goku-slot-head"><span id="goku-slot-lbl">⏳ NEXT SLOT</span><span id="goku-slot-val">—</span></div>
                                 <div class="goku-slot-bar"><div class="goku-slot-fill" id="goku-slot-fill"></div></div>
                                 <div class="goku-slot-cal" id="goku-slot-cal">
-                                    <div class="goku-slot-chip" data-s="225" data-e="241"><b>225–241</b><span>9:14 AM</span></div>
-                                    <div class="goku-slot-chip" data-s="242" data-e="264"><b>242–264</b><span>9:31 AM</span></div>
-                                    <div class="goku-slot-chip" data-s="467" data-e="487"><b>467–487</b><span>1:16 PM</span></div>
-                                    <div class="goku-slot-chip" data-s="489" data-e="510"><b>489–510</b><span>1:38 PM</span></div>
+                                    <div class="goku-slot-chip" data-s="4" data-e="19"><b>004–019</b></div>
+                                    <div class="goku-slot-chip" data-s="69" data-e="84"><b>069–084</b></div>
+                                    <div class="goku-slot-chip" data-s="185" data-e="200"><b>185–200</b></div>
+                                    <div class="goku-slot-chip" data-s="496" data-e="513"><b>496–513</b></div>
+                                    <div class="goku-slot-chip" data-s="770" data-e="786"><b>770–786</b></div>
                                 </div>
                             </div>
                         </div>
@@ -783,17 +784,17 @@ javascript:(function(){
         // ===================================================
         // PERIOD SLOT PREDICTION LOGIC (koi time restriction nahi)
         // Prediction + Auto Bet SIRF tab jab period number ke last 3 digits
-        // in slots me hon: 225-241, 242-264, 467-487, 489-510
+        // in slots me hon: 004-019, 069-084, 185-200, 496-513, 770-786
         //
-        // Logic A (225-241, 489-510):
+        // Logic A (496-513, 069-084, 770-786):
         //   Last 10 results me Total Big Count Even (0,2,4,6,8,10) -> SMALL
         //   Total Big Count Odd (1,3,5,7,9) -> BIG
-        // Logic B (242-264, 467-487):
+        // Logic B (004-019, 185-200):
         //   Total Big Count Even -> BIG
         //   Total Big Count Odd -> SMALL
         // ===================================================
-        const SLOT_LOGIC_A = [[225, 241], [489, 510]];
-        const SLOT_LOGIC_B = [[242, 264], [467, 487]];
+        const SLOT_LOGIC_A = [[496, 513], [69, 84], [770, 786]];
+        const SLOT_LOGIC_B = [[4, 19], [185, 200]];
         let slotCache = { period: null, result: null };
 
         function periodLast3(periodStr) {
@@ -826,7 +827,7 @@ javascript:(function(){
             return { bs: bs, bigCount: bigCount, logic: logic };
         }
 
-        const SLOT_ALL = [[225,241],[242,264],[467,487],[489,510]];
+        const SLOT_ALL = [[4,19],[69,84],[185,200],[496,513],[770,786]];
 
         function slotStatus(periodStr) {
             const last3 = periodLast3(periodStr);
