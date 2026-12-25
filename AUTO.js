@@ -1262,8 +1262,12 @@ javascript:(function(){
             const e = document.querySelector('.Wallet__C-balance-l1 div, .balance-amount, #balance, .balance, .money');
             let v = e ? e.innerText.replace(/[^\d.]/g,'') : "0.00";
             if (!parseFloat(v)) {
-                // K3 page fallback: "Wallet balance" label wale card me amount dhundho
+                // K3 page fallback: exact "₹123.45" wala element, phir label card
                 try {
+                    const amtEl = Array.from(document.querySelectorAll('div, span')).find(el =>
+                        el.children.length === 0 && el.innerText && /^₹[\d,]+\.\d{2}$/.test(el.innerText.trim()) &&
+                        !el.closest('#goku-app-root'));
+                    if (amtEl) v = amtEl.innerText.replace(/[^\d.]/g, '');
                     const label = Array.from(document.querySelectorAll('div, span')).find(el =>
                         el.children.length === 0 && el.innerText && el.innerText.trim().toLowerCase() === 'wallet balance' &&
                         !el.closest('#goku-app-root'));
@@ -1668,10 +1672,10 @@ javascript:(function(){
         // Charon buttons exactly ek-ek mile tabhi aage badhta hai.
         function k3FindButtons() {
             const norm = t => (t || '').replace(/\s+/g, '').toUpperCase();
-            const all = Array.from(document.querySelectorAll('button, div, span')).filter(el => {
+            const all = Array.from(document.querySelectorAll('button, div, span, li, a')).filter(el => {
                 if (el.closest('#goku-app-root')) return false;
                 const r = el.getBoundingClientRect();
-                if (r.width < 55 || r.height < 32) return false;
+                if (r.width < 45 || r.height < 28) return false;
                 const st = window.getComputedStyle(el);
                 if (st.display === 'none' || st.visibility === 'hidden') return false;
                 return /^(SMALL|BIG|EVEN|ODD)2(\.0)?X$/.test(norm(el.innerText));
@@ -1707,19 +1711,25 @@ javascript:(function(){
             await new Promise(r => setTimeout(r, 700));
             if (!isBotRunning) return false;
 
-            // Bet slip verify: "Total amount" wala confirm + amount input + slip me
-            // wahi label jo prediction tha. EVEN/ODD dikha to galat selection — abort.
-            const confirmNodes = Array.from(document.querySelectorAll('button, div, span')).filter(el =>
+            // Bet slip verify (live structure 2026-12-26): title me label (Big/Small),
+            // chips 1/10/100/1000, Quantity input, X1..X100, Cancel, "Total amount₹X.XX".
+            const confirmNodes = Array.from(document.querySelectorAll('button, div, span, li, a')).filter(el =>
                 !el.closest('#goku-app-root') && el.innerText && el.innerText.toLowerCase().includes('total amount'));
             if (confirmNodes.length === 0) {
                 showToast('info', '⛔ BET SLIP NAHI KHULA', 'Bet nahi laga — confirm nahi dabaya gaya');
                 return false;
             }
-            const confirmEl = confirmNodes[confirmNodes.length - 1];
+            // Confirm = "Total amount" + ₹ dono wala sabse andar ka element
+            // (sirf label wala child alag hota hai, usme amount nahi hota)
+            const withAmt = confirmNodes.filter(el => (el.innerText || '').includes('₹'));
+            const pool = withAmt.length ? withAmt : confirmNodes;
+            const confirmEl = pool.filter(el => !pool.some(o => o !== el && el.contains(o))).pop() || pool[pool.length - 1];
             let slip = confirmEl, inputField = null;
-            for (let i = 0; i < 7 && slip; i++) {
-                inputField = slip.querySelector && slip.querySelector('input[type="number"], input[type="tel"], input[type="text"], .van-field__control');
-                if (inputField) break;
+            for (let i = 0; i < 10 && slip; i++) {
+                const inp = slip.querySelector && slip.querySelector('input[type="number"], input[type="tel"], input[type="text"], .van-field__control');
+                const hasCancel = slip.querySelector && Array.from(slip.querySelectorAll('button, div, span, li, a')).some(el =>
+                    el.innerText && el.innerText.trim().toLowerCase() === 'cancel');
+                if (inp && hasCancel) { inputField = inp; break; }
                 slip = slip.parentElement;
             }
             const slipText = ((slip && slip.innerText) || '').toUpperCase();
@@ -1734,6 +1744,14 @@ javascript:(function(){
                 return false;
             }
 
+            // Chip 1 aur X1 select karke normalize karo — purana chip 10/100
+            // selected reh gaya to quantity x chip = galat amount lag jayega.
+            const slipBtns = Array.from(slip.querySelectorAll('button, div, span, li, a'));
+            const chip1 = slipBtns.find(el => el.children.length === 0 && el.innerText && el.innerText.trim() === '1');
+            const mult1 = slipBtns.find(el => el.children.length === 0 && el.innerText && el.innerText.trim().toUpperCase() === 'X1');
+            if (chip1) dispatchForceClick(chip1);
+            if (mult1) dispatchForceClick(mult1);
+            await new Promise(r => setTimeout(r, 250));
             try {
                 const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
                 nativeSetter.call(inputField, amount);
@@ -1745,11 +1763,18 @@ javascript:(function(){
             }
             await new Promise(r => setTimeout(r, 500));
             if (!isBotRunning) return false;
-            if (parseFloat(inputField.value) !== parseFloat(amount)) {
-                showToast('info', '⛔ AMOUNT VERIFY FAIL', 'Bet nahi laga — amount ₹' + amount + ' set nahi hua');
+            // Quantity aur Total amount dono verify — total galat ho to confirm nahi
+            const totalMatch = (confirmEl.innerText || '').replace(/,/g, '').match(/₹\s*([\d.]+)/);
+            const totalVal = totalMatch ? parseFloat(totalMatch[1]) : NaN;
+            if (parseFloat(inputField.value) !== parseFloat(amount) || totalVal !== parseFloat(amount)) {
+                const cancelEl = Array.from(slip.querySelectorAll('button, div, span, li, a')).find(el =>
+                    el.innerText && el.innerText.trim().toLowerCase() === 'cancel');
+                if (cancelEl) dispatchForceClick(cancelEl);
+                showToast('info', '⛔ AMOUNT VERIFY FAIL', 'Bet nahi laga — total ₹' + amount + ' confirm nahi hua');
                 return false;
             }
             dispatchForceClick(confirmEl);
+            if (confirmEl.parentElement) dispatchForceClick(confirmEl.parentElement);
             await new Promise(r => setTimeout(r, 800));
             return true;
         }
