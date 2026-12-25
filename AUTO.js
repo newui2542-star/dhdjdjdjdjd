@@ -429,6 +429,18 @@ javascript:(function(){
 #goku-backdrop{background:rgba(2,6,23,.55)!important}
 /* ===== 1+6: SLOT COUNTDOWN + SLOT PROGRESS BAR ===== */
 .goku-mode-btn:not(.active){opacity:.45!important}
+.goku-dice-reveal{display:none;justify-content:center;gap:10px;padding:4px 0 2px}
+.goku-dice-reveal.show{display:flex}
+.goku-die{width:44px;height:44px;border-radius:11px;background:linear-gradient(145deg,#fff8e1,#f5d67b);color:#0a1128;font-size:34px;line-height:44px;text-align:center;box-shadow:0 6px 18px rgba(212,175,55,.45);animation:gokuDiceRoll .16s linear infinite}
+.goku-die:nth-child(2){animation-delay:.05s}.goku-die:nth-child(3){animation-delay:.1s}
+@keyframes gokuDiceRoll{0%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(9deg) translateY(-5px)}100%{transform:rotate(-9deg) translateY(0)}}
+#goku-pred.goku-pred-pop{animation:gokuPredPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes gokuPredPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
+.goku-util-row{display:flex;gap:6px;margin-top:8px}
+.goku-util-btn{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:rgba(255,255,255,.05);color:#f5d67b;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:.6px;cursor:pointer}
+.goku-util-btn.off{opacity:.45}
+#goku-demo-btn{display:none;border-color:rgba(255,71,87,.55);color:#ff8b96}
+#goku-demo-btn.on{background:linear-gradient(135deg,#ff4757,#c81e2b);color:#fff;box-shadow:0 0 16px rgba(255,71,87,.55)}
 .goku-slot-strip{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.28)}
 .goku-slot-head{display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:#c8b26a;margin-bottom:6px}
 .goku-slot-head #goku-slot-val{color:#f5d67b;font-size:11px}
@@ -516,15 +528,9 @@ javascript:(function(){
                                 </div>
                             </div>
                             <div class="goku-pred-display">
+                                <div class="goku-dice-reveal" id="goku-dice-reveal"><div class="goku-die">⚀</div><div class="goku-die">⚂</div><div class="goku-die">⚅</div></div>
                                 <div id="goku-pred" class="waiting">CHARGING...</div>
                                 <div id="goku-streak-badge"></div>
-                            </div>
-                            <div class="goku-ki-wrap">
-                                <div class="goku-ki-head">
-                                    <span>⚡ CONFIDENCE</span>
-                                    <span id="goku-conf-txt">0%</span>
-                                </div>
-                                <div class="goku-ki-bar"><div class="goku-ki-fill" id="goku-conf-fill"></div></div>
                             </div>
                             <div class="goku-slot-strip" id="goku-slot-strip">
                                 <div class="goku-slot-head"><span id="goku-slot-lbl">⏳ NEXT SLOT</span><span id="goku-slot-val">—</span></div>
@@ -569,6 +575,12 @@ javascript:(function(){
                                 <i class="fa-solid fa-circle"></i>
                                 <span id="goku-status-txt">RDX: STANDBY</span>
                             </div>
+                        </div>
+
+                        <div class="goku-util-row">
+                            <button class="goku-util-btn" id="goku-copy-btn">📋 COPY SIGNAL</button>
+                            <button class="goku-util-btn" id="goku-voice-btn">🔊 VOICE ON</button>
+                            <button class="goku-util-btn" id="goku-demo-btn">🧪 DEMO OFF</button>
                         </div>
 
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
@@ -771,8 +783,10 @@ javascript:(function(){
                 if (ballsEl) ballsEl.innerHTML = '';
                 const periodEl = document.getElementById('goku-period');
                 if (periodEl) periodEl.innerText = '—';
-                const confEl = document.getElementById('goku-conf-txt');
-                if (confEl) confEl.innerText = newGame === 'K3' ? 'K3 API...' : 'API...';
+                const statusEl = document.getElementById('goku-status-txt');
+                if (statusEl) statusEl.innerText = 'RDX: ' + newGame + ' SYNC...';
+                k3DemoMode = false; // demo sirf K3 ke liye, mode badalte hi OFF
+                refreshDemoBtn();
                 renderSlotChips();
                 prevSlotActive = null;
                 updateSlotStrip();
@@ -787,6 +801,9 @@ javascript:(function(){
         let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let currentGame = "WINGO"; // WINGO ya K3 — mode button se badalta hai
+        let k3DemoMode = false; // DEMO: K3 slot limit OFF (sirf auto-bet test ke liye, baad me hatana hai)
+        let voiceOn = true;
+        let lastAnnouncedKey = '';
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
         let stats = { total: 0, wins: 0, losses: 0, profit: 0.0, currentStreak: 0, bestWinStreak: 0, worstLossStreak: 0 };
@@ -851,6 +868,7 @@ javascript:(function(){
             const last3 = periodLast3(periodStr);
             if (isNaN(last3)) return null;
             if (currentGame === 'K3') {
+                if (k3DemoMode) return 'K3'; // DEMO: har period prediction + auto bet
                 return SLOT_K3.some(r => last3 >= r[0] && last3 <= r[1]) ? 'K3' : null;
             }
             if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
@@ -962,6 +980,16 @@ javascript:(function(){
             const val = document.getElementById('goku-slot-val');
             const fill = document.getElementById('goku-slot-fill');
             if (!strip || !lbl || !val || !fill) return;
+            if (currentGame === 'K3' && k3DemoMode) {
+                strip.className = 'goku-slot-strip active';
+                lbl.innerText = '🧪 DEMO MODE — SLOT LIMIT OFF';
+                val.innerText = 'Har period bet lagega';
+                fill.style.width = '100%';
+                const calD = document.getElementById('goku-slot-cal');
+                if (calD) calD.querySelectorAll('.goku-slot-chip').forEach(c => c.className = 'goku-slot-chip active');
+                prevSlotActive = true;
+                return;
+            }
             const st = slotStatus(lastPeriodFetched);
             if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
             const pad3 = n => String(n).padStart(3, '0');
@@ -1008,21 +1036,17 @@ javascript:(function(){
         function updatePredictionDisplay() {
             updateSlotStrip();
             const pEl = document.getElementById('goku-pred');
-            const confTxt = document.getElementById('goku-conf-txt');
-            const confFill = document.getElementById('goku-conf-fill');
 
             if (!isPredictionPeriodSlot(lastPeriodFetched)) {
                 // Period slot ke bahar -> NO prediction, NO auto bet
                 currentPredictionObj = null;
                 pEl.innerHTML = 'SLOT LOCKED'; pEl.className = 'waiting';
-                confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
 
             if (!latestHistoryData || latestHistoryData.length === 0) {
                 currentPredictionObj = null;
                 pEl.innerHTML = 'WAITING...'; pEl.className = 'waiting';
-                confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
 
@@ -1040,19 +1064,17 @@ javascript:(function(){
                 currentPredictionObj = null;
                 pEl.innerHTML = 'CHARGING...';
                 pEl.className = 'waiting';
-                confTxt.innerText = '0%'; confFill.style.width = '0%';
                 return;
             }
 
             currentPredictionObj = { size: result.bs, bigCount: result.bigCount, logic: result.logic, calc: result.calc };
             pEl.innerHTML = result.bs;
             pEl.className = result.bs === 'BIG' ? 'big' : 'small';
-            if (result.calc) {
-                confTxt.innerText = result.calc;
-                confFill.style.width = Math.round((result.digit / 9) * 100) + '%';
-            } else {
-                confTxt.innerText = result.bigCount + ' BIG / 10';
-                confFill.style.width = (result.bigCount * 10) + '%';
+            const announceKey = currentGame + ':' + lastPeriodFetched;
+            if (announceKey !== lastAnnouncedKey) {
+                lastAnnouncedKey = announceKey;
+                rdxDiceReveal();
+                rdxSpeak((currentGame === 'K3' ? 'K3 ' : 'WinGo ') + result.bs + ' lagao');
             }
         }
 
@@ -1066,8 +1088,13 @@ javascript:(function(){
             if ([d1, d2, d3].every(d => Number(d) >= 1 && Number(d) <= 6)) {
                 return Number(d1) + Number(d2) + Number(d3);
             }
-            const rawVal = item.openNumber ?? item.openNum ?? item.openResult ?? item.winNumber ??
-                           item.result ?? item.sum ?? item.total ?? item.dice ?? item.number ?? '';
+            // Asli K3 API format (live check 2026-12-26):
+            // {"issueNumber":"...","number":"","color":"","premium":"424","sum":10}
+            // number khaali hota hai, dice "premium" me, total "sum" me hai.
+            if (Number(item.sum) >= 3 && Number(item.sum) <= 18) return Number(item.sum);
+            const rawVal = item.premium ?? item.openNumber ?? item.openNum ?? item.openResult ??
+                           item.winNumber ?? item.result ?? item.total ?? item.dice ??
+                           (item.number !== '' ? item.number : undefined) ?? '';
             const raw = Array.isArray(rawVal) ? rawVal.join(',') : String(rawVal);
             const parts = raw.split(/[^0-9]+/).filter(x => x !== '').map(Number);
             // "2,3,6" / "2+3+6" dice
@@ -1131,8 +1158,8 @@ javascript:(function(){
                         });
                     }
                     if (historyList.length === 0) {
-                        const confEl = document.getElementById('goku-conf-txt');
-                        if (confEl && !currentPredictionObj) confEl.innerText = gameAtStart + ' DATA?';
+                        const statusEl = document.getElementById('goku-status-txt');
+                        if (statusEl && !currentPredictionObj) statusEl.innerText = 'RDX: ' + gameAtStart + ' DATA?';
                         return; // data samajh nahi aaya -> prediction/bet band
                     }
                     latestHistoryData = historyList;
@@ -1141,6 +1168,10 @@ javascript:(function(){
 
                     document.getElementById('goku-period').innerText = currentPeriodStr;
                     renderHistory(historyList);
+                    if (!isBotRunning) {
+                        const statusEl = document.getElementById('goku-status-txt');
+                        if (statusEl) statusEl.innerText = 'RDX: STANDBY';
+                    }
 
                     if (lastPeriodFetched && lastPeriodFetched !== currentPeriodStr) {
                         if (activeBetPending) checkWinLoss(lastIssue);
@@ -1160,8 +1191,8 @@ javascript:(function(){
                 }
             } catch (e) {
                 if (currentGame === gameAtStart && !latestHistoryData.length) {
-                    const confEl = document.getElementById('goku-conf-txt');
-                    if (confEl) confEl.innerText = gameAtStart + ' API FAIL';
+                    const statusEl = document.getElementById('goku-status-txt');
+                    if (statusEl) statusEl.innerText = 'RDX: ' + gameAtStart + ' API FAIL';
                 }
             } finally {
                 isFetchingApi = false;
@@ -1549,10 +1580,12 @@ javascript:(function(){
                 if (stats.currentStreak > stats.bestWinStreak) stats.bestWinStreak = stats.currentStreak;
                 window.__rdxWinLevel = winLevel;
                 showToast('win', winLevel >= 3 ? '👑 JACKPOT WIN!' : '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
+                rdxSpeak('Win! Plus ' + Math.round(totalProfitThisRound) + ' rupees');
             } else {
                 stats.currentStreak = stats.currentStreak < 0 ? stats.currentStreak - 1 : -1;
                 if (Math.abs(stats.currentStreak) > stats.worstLossStreak) stats.worstLossStreak = Math.abs(stats.currentStreak);
                 showToast('loss', '💀 DEFEATED', `Lost: -₹${Math.abs(totalProfitThisRound).toFixed(2)}`);
+                rdxSpeak('Loss. Minus ' + Math.round(Math.abs(totalProfitThisRound)) + ' rupees');
             }
 
             const logFound = predictionLogs.find(l => l.period === activeBetPending);
@@ -1822,6 +1855,110 @@ javascript:(function(){
                 await forceBet(currentPredictionObj.size, amt);
             }
         }
+
+        // ===== VOICE ANNOUNCEMENT (feature 2) =====
+        function rdxSpeak(text) {
+            if (!voiceOn) return;
+            try {
+                if (!window.speechSynthesis) return;
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'en-IN'; u.rate = 1.05; u.pitch = 1;
+                window.speechSynthesis.speak(u);
+            } catch (e) {}
+        }
+
+        // ===== DICE ROLL REVEAL (feature 1) =====
+        function rdxDiceReveal() {
+            const box = document.getElementById('goku-dice-reveal');
+            const pEl = document.getElementById('goku-pred');
+            if (currentGame !== 'K3' || !box) {
+                if (pEl) { pEl.classList.remove('goku-pred-pop'); void pEl.offsetWidth; pEl.classList.add('goku-pred-pop'); }
+                return;
+            }
+            const faces = ['⚀','⚁','⚂','⚃','⚄','⚅'];
+            const dice = box.querySelectorAll('.goku-die');
+            box.classList.add('show');
+            if (pEl) pEl.style.opacity = '0.25';
+            const iv = setInterval(() => {
+                dice.forEach(d => d.innerText = faces[Math.floor(Math.random() * 6)]);
+            }, 80);
+            setTimeout(() => {
+                clearInterval(iv);
+                box.classList.remove('show');
+                if (pEl) {
+                    pEl.style.opacity = '';
+                    pEl.classList.remove('goku-pred-pop'); void pEl.offsetWidth; pEl.classList.add('goku-pred-pop');
+                }
+            }, 700);
+        }
+
+        // ===== COPY SIGNAL (feature 7) + VOICE TOGGLE + DEMO BUTTON =====
+        document.getElementById('goku-copy-btn').onclick = async () => {
+            if (!currentPredictionObj || !lastPeriodFetched) {
+                showToast('info', '📋 SIGNAL NAHI HAI', 'Pehle prediction aane do');
+                return;
+            }
+            const levels = generateBetLevels();
+            const amt = levels[currentLevel] || levels[0];
+            const now = new Date();
+            let hh = now.getHours(); const ampm = hh >= 12 ? 'PM' : 'AM'; hh = hh % 12 || 12;
+            const timeStr = hh + ':' + String(now.getMinutes()).padStart(2, '0') + ' ' + ampm;
+            const text =
+                '🎯 RDX ONI AUTO BET — ' + (currentGame === 'K3' ? 'K3 1 MIN' : 'WINGO 1 MIN') + '\n' +
+                'Period: ' + lastPeriodFetched + '\n' +
+                'Prediction: ' + currentPredictionObj.size + '\n' +
+                'Bet: ₹' + amt + ' (L' + (currentLevel + 1) + ')\n' +
+                '⏰ ' + timeStr + '\n' +
+                '@rdxpredictions';
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('info', '📋 SIGNAL COPY HO GAYA', currentPredictionObj.size + ' • Period ' + String(lastPeriodFetched).slice(-3));
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = text; document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); showToast('info', '📋 SIGNAL COPY HO GAYA', currentPredictionObj.size); }
+                catch (e2) { showToast('info', '📋 COPY FAIL', 'Clipboard allow nahi hua'); }
+                ta.remove();
+            }
+        };
+        document.getElementById('goku-voice-btn').onclick = (e) => {
+            voiceOn = !voiceOn;
+            e.currentTarget.innerText = voiceOn ? '🔊 VOICE ON' : '🔇 VOICE OFF';
+            e.currentTarget.classList.toggle('off', !voiceOn);
+            if (voiceOn) rdxSpeak('Voice on');
+            else if (window.speechSynthesis) window.speechSynthesis.cancel();
+        };
+        function refreshDemoBtn() {
+            const btn = document.getElementById('goku-demo-btn');
+            if (!btn) return;
+            btn.style.display = currentGame === 'K3' ? 'block' : 'none';
+            btn.innerText = k3DemoMode ? '🧪 DEMO ON' : '🧪 DEMO OFF';
+            btn.classList.toggle('on', k3DemoMode);
+        }
+        document.getElementById('goku-demo-btn').onclick = () => {
+            if (currentGame !== 'K3') return;
+            if (k3DemoMode) {
+                k3DemoMode = false;
+                refreshDemoBtn();
+                slotCache = { period: null, result: null };
+                updatePredictionDisplay();
+                showToast('info', '🧪 DEMO OFF', 'K3 slot limit wapas ON');
+                return;
+            }
+            showModal('🧪 DEMO MODE ON KARUN?',
+                'Demo ON hote hi K3 ki <b>period slot limit hat jayegi</b> — har period prediction banegi aur bot START ho to <b>har minute bet lagega</b>.<br><br>Ye sirf auto-bet test karne ke liye hai. Test ho jaye to DEMO OFF kar dena.',
+                'warn', () => {
+                    k3DemoMode = true;
+                    refreshDemoBtn();
+                    slotCache = { period: null, result: null };
+                    lastAnnouncedKey = '';
+                    updatePredictionDisplay();
+                    showToast('info', '🧪 DEMO ON', 'Slot limit OFF — har period prediction + auto bet');
+                    if (isBotRunning) setTimeout(() => executeAutoBetSequence(), 800);
+                });
+        };
 
         // ===== INIT =====
         startLiveClock();
