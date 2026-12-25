@@ -768,6 +768,7 @@ javascript:(function(){
                 const pEl = document.getElementById('goku-pred');
                 if (pEl) { pEl.innerHTML = 'WAITING...'; pEl.className = 'waiting'; }
                 renderSlotChips();
+                prevSlotActive = null;
                 updateSlotStrip();
                 fetchApiData();
             };
@@ -891,27 +892,44 @@ javascript:(function(){
             const SLOT_ALL = currentSlots();
             const last3 = periodLast3(periodStr);
             if (isNaN(last3)) return null;
+            // Period ke last 4 digits = din ka minute number (1-1440).
+            // Sirf last3 se raat aur subah alag nahi hote, isliye next slot ka
+            // time/countdown hamesha is full minute number se niklega.
+            let minute = parseInt(String(periodStr).slice(-4), 10);
+            if (isNaN(minute) || minute < 1 || minute > 1440) minute = last3 === 0 ? 1000 : last3;
+            // Har slot ke aaj ke occurrences (WinGo ke chhote slots raat ko repeat hote hain)
+            const occ = [];
             for (const r of SLOT_ALL) {
-                if (last3 >= r[0] && last3 <= r[1]) {
-                    return { active: true, start: r[0], end: r[1], now: last3,
-                             left: r[1] - last3,
-                             pct: Math.round(((last3 - r[0] + 1) / (r[1] - r[0] + 1)) * 100) };
+                for (const base of [0, 1000]) {
+                    const st = r[0] + base, en = Math.min(r[1] + base, 1440);
+                    if (st >= 1 && st <= 1440) occ.push({ slot: r, start: st, end: en });
                 }
             }
-            let next = SLOT_ALL.find(r => r[0] > last3);
-            let periodsLeft, gapStart;
-            if (next) {
-                periodsLeft = next[0] - last3;
-                const prev = [...SLOT_ALL].reverse().find(r => r[1] < last3);
-                gapStart = prev ? prev[1] : next[0] - 100;
-            } else {
-                next = SLOT_ALL[0];
-                periodsLeft = (1000 - last3) + next[0];
-                gapStart = SLOT_ALL[SLOT_ALL.length - 1][1];
+            occ.sort((a, b) => a.start - b.start);
+            for (const o of occ) {
+                if (minute >= o.start && minute <= o.end) {
+                    return { active: true, start: o.slot[0], end: o.slot[1], now: last3, minute: minute,
+                             left: o.end - minute,
+                             pct: Math.round(((minute - o.start + 1) / (o.end - o.start + 1)) * 100) };
+                }
             }
-            const gapTotal = periodsLeft + (last3 - gapStart);
-            const pct = gapTotal > 0 ? Math.max(2, Math.min(98, Math.round(((last3 - gapStart) / gapTotal) * 100))) : 2;
-            return { active: false, nextStart: next[0], nextEnd: next[1], now: last3, periodsLeft: periodsLeft, pct: pct };
+            const nextOcc = occ.find(o => o.start > minute);
+            let next, periodsLeft, prevEnd;
+            if (nextOcc) {
+                next = nextOcc.slot;
+                periodsLeft = nextOcc.start - minute;
+                const prevs = occ.filter(o => o.end < minute);
+                prevEnd = prevs.length ? prevs[prevs.length - 1].end : null;
+            } else {
+                // Aaj ke slot khatam — agla slot kal pehla wala
+                next = occ[0].slot;
+                periodsLeft = (1440 - minute) + occ[0].start;
+                prevEnd = occ[occ.length - 1].end;
+            }
+            const elapsed = prevEnd !== null ? minute - prevEnd : 0;
+            const gapTotal = periodsLeft + elapsed;
+            const pct = gapTotal > 0 ? Math.max(2, Math.min(98, Math.round((elapsed / gapTotal) * 100))) : 2;
+            return { active: false, nextStart: next[0], nextEnd: next[1], now: last3, minute: minute, periodsLeft: periodsLeft, pct: pct };
         }
 
         let prevSlotActive = null;
@@ -967,7 +985,10 @@ javascript:(function(){
                 cal.querySelectorAll('.goku-slot-chip').forEach(chip => {
                     const cs = parseInt(chip.getAttribute('data-s'), 10);
                     const ce = parseInt(chip.getAttribute('data-e'), 10);
-                    chip.className = 'goku-slot-chip' + (st.now >= cs && st.now <= ce ? ' active' : (st.now > ce ? ' done' : ''));
+                    const m = st.minute;
+                    const isActive = (m >= cs && m <= ce) || (m >= cs + 1000 && m <= ce + 1000);
+                    const lastEndToday = (cs + 1000 <= 1440) ? Math.min(ce + 1000, 1440) : ce;
+                    chip.className = 'goku-slot-chip' + (isActive ? ' active' : (m > lastEndToday ? ' done' : ''));
                 });
             }
             // 1: slot shuru hote hi royal entry (sirf band -> chalu transition par)
