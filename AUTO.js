@@ -682,7 +682,6 @@ javascript:(function(){
 
                         <div class="goku-util-row">
                             <button class="goku-util-btn" id="goku-copy-btn">📋 COPY SIGNAL</button>
-                            <button class="goku-util-btn" id="goku-voice-btn">🔊 VOICE ON</button>
                             <button class="goku-util-btn" id="goku-demo-btn">🧪 DEMO OFF</button>
                         </div>
 
@@ -729,6 +728,14 @@ javascript:(function(){
                             </div>
                         </div>
 
+                        <div class="goku-card">
+                            <div class="goku-card-header">
+                                <div class="goku-card-title">🟢🔴 WIN / LOSS TIMELINE</div>
+                                <span style="font-size:9px; color:#C4A39B; font-weight:800;">purana → naya</span>
+                            </div>
+                            <div id="goku-timeline-chips" style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0;"></div>
+                        </div>
+
                         <div class="goku-sec-title">
                             📜 PREDICTION LOG
                             <span class="badge" id="hist-badge-total">0</span>
@@ -736,47 +743,11 @@ javascript:(function(){
                         <div class="goku-log-list" id="goku-prediction-log-list"></div>
                     </div>
 
-                    <div class="goku-tab" id="tab-risk">
-                        <div class="goku-card safety">
-                            <div class="goku-card-header">
-                                <div class="goku-card-title"><i class="fa-solid fa-shield-halved"></i> SAFETY GUARDS</div>
-                                <span style="font-size:8px; padding:3px 8px; background:#160d10; color:#ff4757; border-radius:999px; font-weight:900; letter-spacing:0.5px;" id="goku-safety-badge">OFF</span>
-                            </div>
-
-                            <div class="goku-toggle-row">
-                                <div class="goku-toggle-lbl">Confirm Before Start<small>Show warning before bot starts</small></div>
-                                <label class="goku-switch"><input type="checkbox" id="sg-confirm-toggle" checked><span class="goku-switch-slider"></span></label>
-                            </div>
-                            <div class="goku-toggle-row">
-                                <div class="goku-toggle-lbl">Bet % Warning<small>Warn if bet &gt; 25% of balance</small></div>
-                                <label class="goku-switch"><input type="checkbox" id="sg-betwarn-toggle" checked><span class="goku-switch-slider"></span></label>
-                            </div>
-                            <div class="goku-toggle-row">
-                                <div class="goku-toggle-lbl">Session Alert<small>Warn after 60 min of running</small></div>
-                                <label class="goku-switch"><input type="checkbox" id="sg-session-toggle" checked><span class="goku-switch-slider"></span></label>
-                            </div>
-                            <button class="goku-apply-btn green" id="sg-apply-btn">🛡️ APPLY GUARDS</button>
-                        </div>
-
-                        <div class="goku-card">
-                            <div class="goku-card-header">
-                                <div class="goku-card-title"><i class="fa-solid fa-bolt"></i> SMART BETTING</div>
-                                <span style="font-size:8px; padding:3px 8px; background:#e8f5ff; color:#267fb9; border:1px solid #cce7f8; border-radius:999px; font-weight:900; letter-spacing:0.5px;">5 LEVEL</span>
-                            </div>
-                            <div style="font-size:10.5px; font-weight:700; color:#64839b; line-height:1.65; margin-bottom:10px;">
-                                L1 = Balance ka 3% &middot; Har level pichle ka 2x &middot; L5 = All Wallet<br>
-                                Balance badhne par hi amounts update honge, kam hone par nahi.<br>
-                                Kisi bhi level par WIN = agla bet wapas L1 se.
-                            </div>
-                            <div class="goku-preview" id="goku-levels-preview">...</div>
-                        </div>
-                    </div>
-
                     <div class="goku-tab" id="tab-disclaimer"><div class="goku-disc-hero">
 <div style="font-size:40px;margin-bottom:6px;">👑</div>
 <div class="goku-disc-title">RDX ONI AUTO BET</div>
 <div class="goku-disc-sub">🎡 WinGo 1 MIN &nbsp;•&nbsp; 🎲 K3 1 MIN &nbsp;•&nbsp; 🤖 Smart Auto Bet Tool</div>
-</div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">📖 TOOL KAISE USE KAREIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">1️⃣</div><div class="goku-disc-item-text"><b>Game kholo</b> — WinGo 1Min ya K3 1Min, jo khelna hai wahi page kholo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">2️⃣</div><div class="goku-disc-item-text"><b>Mode select karo</b> — panel me <b>WINGO 1 MIN</b> ya <b>K3 1 MIN</b> chuno, game ke hisaab se.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">3️⃣</div><div class="goku-disc-item-text"><b>Balance check karo</b> — wallet me paryaapt balance rakho, bet amount balance ke hisaab se banta hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">4️⃣</div><div class="goku-disc-item-text"><b>START dabao</b> — bot khud prediction ke hisaab se sahi button par bet lagayega.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">5️⃣</div><div class="goku-disc-item-text"><b>STOP dabao</b> — jab rokna ho, ek tap me bot band ho jayega.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">⏰ SLOT SYSTEM</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🕐</div><div class="goku-disc-item-text">Tool sirf apne <b>fixed time slots</b> me bet lagata hai — har period me nahi.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">⏳</div><div class="goku-disc-item-text">Slot ke bahar panel <b>NEXT SLOT</b> aur countdown dikhayega. Us time bet nahi lagega, shaanti se wait karo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🎲</div><div class="goku-disc-item-text">K3 me kuch slots me <b>BIG / SMALL</b> aur kuch slots me <b>EVEN / ODD</b> prediction aata hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🟢</div><div class="goku-disc-item-text">Slot chalu hote hi panel par slot <b>glow</b> karega — wahi sahi samay hai START karne ka.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">💰 BETTING LEVELS — 5 LEVEL LADDER</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🪜</div><div class="goku-disc-item-text"><b>Level 1</b> = balance ka sirf <b>3%</b> &nbsp;(₹1000 par ₹30)</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📈</div><div class="goku-disc-item-text">Har <b>loss</b> par agla level double — ₹30 → ₹60 → ₹120 → ₹240</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">👑</div><div class="goku-disc-item-text"><b>Level 5</b> = poora wallet — sabse bada aur aakhri level.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🏆</div><div class="goku-disc-item-text">Kisi bhi level par <b>WIN</b> = agla bet wapas <b>Level 1</b> se shuru.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🔄</div><div class="goku-disc-item-text">Balance badhne par hi amounts update hote hain, kam hone par nahi.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">✨ TOOL KI KHAAS BAATEIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🎯</div><div class="goku-disc-item-text"><b>Smart Prediction</b> — har slot ke liye khaas logic se prediction banta hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🛡️</div><div class="goku-disc-item-text"><b>Safe Auto Bet</b> — bet lagne se pehle button, amount aur total sab verify hota hai. Galat bet kabhi nahi lagta.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📋</div><div class="goku-disc-item-text"><b>One-Tap Copy Signal</b> — stylish signal ek tap me copy karke Telegram par bhej sakte ho.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🔊</div><div class="goku-disc-item-text"><b>Voice Announcement</b> — prediction aur win/loss awaaz me sunai deta hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📊</div><div class="goku-disc-item-text"><b>Live History</b> — apne saare bets, profit/loss aur accuracy panel me hi dekho.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">⚠️ ZAROORI BAATEIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">💸</div><div class="goku-disc-item-text">Sirf utna paisa lagao <b>jitna haarne ki taaqat hai</b> — hamesha samajhdari se khelo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🔞</div><div class="goku-disc-item-text">Ye tool sirf <b>18+ umar</b> walon ke liye hai.</div></div></div><div style="text-align:center; padding:16px 12px 8px; font-size:10px; color:#C4A39B; font-weight:800; letter-spacing:1px; line-height:1.7;">
+</div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">📖 TOOL KAISE USE KAREIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">1️⃣</div><div class="goku-disc-item-text"><b>Game kholo</b> — WinGo 1Min ya K3 1Min, jo khelna hai wahi page kholo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">2️⃣</div><div class="goku-disc-item-text"><b>Mode select karo</b> — panel me <b>WINGO 1 MIN</b> ya <b>K3 1 MIN</b> chuno, game ke hisaab se.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">3️⃣</div><div class="goku-disc-item-text"><b>Balance check karo</b> — wallet me paryaapt balance rakho, bet amount balance ke hisaab se banta hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">4️⃣</div><div class="goku-disc-item-text"><b>START dabao</b> — bot khud prediction ke hisaab se sahi button par bet lagayega.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">5️⃣</div><div class="goku-disc-item-text"><b>STOP dabao</b> — jab rokna ho, ek tap me bot band ho jayega.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">⏰ SLOT SYSTEM</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🕐</div><div class="goku-disc-item-text">Tool sirf apne <b>fixed time slots</b> me bet lagata hai — har period me nahi.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">⏳</div><div class="goku-disc-item-text">Slot ke bahar panel <b>NEXT SLOT</b> aur countdown dikhayega. Us time bet nahi lagega, shaanti se wait karo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🎲</div><div class="goku-disc-item-text">K3 me kuch slots me <b>BIG / SMALL</b> aur kuch slots me <b>EVEN / ODD</b> prediction aata hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🟢</div><div class="goku-disc-item-text">Slot chalu hote hi panel par slot <b>glow</b> karega — wahi sahi samay hai START karne ka.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">💰 BETTING LEVELS — 5 LEVEL LADDER</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🪜</div><div class="goku-disc-item-text"><b>Level 1</b> = balance ka sirf <b>3%</b> &nbsp;(₹1000 par ₹30)</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📈</div><div class="goku-disc-item-text">Har <b>loss</b> par agla level double — ₹30 → ₹60 → ₹120 → ₹240</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">👑</div><div class="goku-disc-item-text"><b>Level 5</b> = poora wallet — sabse bada aur aakhri level.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🏆</div><div class="goku-disc-item-text">Kisi bhi level par <b>WIN</b> = agla bet wapas <b>Level 1</b> se shuru.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🔄</div><div class="goku-disc-item-text">Balance badhne par hi amounts update hote hain, kam hone par nahi.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">✨ TOOL KI KHAAS BAATEIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🎯</div><div class="goku-disc-item-text"><b>Smart Prediction</b> — har slot ke liye khaas logic se prediction banta hai.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🛡️</div><div class="goku-disc-item-text"><b>Safe Auto Bet</b> — bet lagne se pehle button, amount aur total sab verify hota hai. Galat bet kabhi nahi lagta.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📋</div><div class="goku-disc-item-text"><b>One-Tap Copy Signal</b> — stylish signal ek tap me copy karke Telegram par bhej sakte ho.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">📊</div><div class="goku-disc-item-text"><b>Live History</b> — apne saare bets, profit/loss aur accuracy panel me hi dekho.</div></div></div><div class="goku-card"><div class="goku-card-title" style="margin-bottom:6px;">⚠️ ZAROORI BAATEIN</div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">💸</div><div class="goku-disc-item-text">Sirf utna paisa lagao <b>jitna haarne ki taaqat hai</b> — hamesha samajhdari se khelo.</div></div><div class="goku-disc-item"><div style="font-size:16px;flex-shrink:0;width:24px;text-align:center;">🔞</div><div class="goku-disc-item-text">Ye tool sirf <b>18+ umar</b> walon ke liye hai.</div></div></div><div style="text-align:center; padding:16px 12px 8px; font-size:10px; color:#C4A39B; font-weight:800; letter-spacing:1px; line-height:1.7;">
 <div style="font-size:20px;margin-bottom:2px;">👨‍💻</div>
 <div style="font-family:'Space Grotesk',sans-serif;font-size:12px;color:#EFD9B4;letter-spacing:1.5px;">DEVELOPER ~ @rdxpredictions</div>
 <div>📢 Daily updates aur naye tools ke liye Telegram channel join karo</div>
@@ -787,7 +758,6 @@ javascript:(function(){
                 <div class="goku-nav">
                     <div class="goku-nav-item active" data-target="tab-predict"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Predict</span></div>
                     <div class="goku-nav-item" data-target="tab-history"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg><span>History</span></div>
-                    <div class="goku-nav-item" data-target="tab-risk"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 11h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11V12z"/></svg><span>Safety</span></div>
                     <div class="goku-nav-item" data-target="tab-disclaimer"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg><span>Info</span></div>
                 </div>
             </div>
@@ -883,8 +853,6 @@ javascript:(function(){
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let currentGame = "WINGO"; // WINGO ya K3 — mode button se badalta hai
         let k3DemoMode = false; // DEMO: K3 slot limit OFF (sirf auto-bet test ke liye, baad me hatana hai)
-        let voiceOn = true;
-        let lastAnnouncedKey = '';
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
         let pendingPredSize = null, pendingAmt = 0, pendingLevel = 0, lastBetPeriod = "";
@@ -898,14 +866,7 @@ javascript:(function(){
         let lastPreviewSig = '';
         let lastBalVal = -1;
 
-        // ===== SAFETY STATE =====
-        let safety = {
-            confirmBeforeStart: true,
-            betPercentWarn: true,
-            sessionAlert: true
-        };
         let botStartedAt = 0;
-        let sessionWarned = false;
 
         // ===================================================
         // PERIOD SLOT PREDICTION LOGIC (koi time restriction nahi)
@@ -1072,7 +1033,6 @@ javascript:(function(){
                     panel.classList.add('goku-royal-pulse');
                     setTimeout(() => panel.classList.remove('goku-royal-pulse'), 1650);
                 }
-                if (typeof rdxFxSound === 'function') rdxFxSound('slot');
             } catch (e) {}
         }
 
@@ -1176,7 +1136,6 @@ javascript:(function(){
             if (announceKey !== lastAnnouncedKey) {
                 lastAnnouncedKey = announceKey;
                 rdxDiceReveal();
-                rdxSpeak((currentGame === 'K3' ? 'K3 ' : 'WinGo ') + result.bs + ' lagao');
             }
         }
 
@@ -1342,13 +1301,6 @@ javascript:(function(){
                 document.getElementById('goku-time').innerText =
                     `${String(Math.floor(secondsLeft / 60)).padStart(2,'0')}:${String(secondsLeft % 60).padStart(2,'0')}`;
 
-                if (isBotRunning && botStartedAt && safety.sessionAlert && !sessionWarned) {
-                    if (Date.now() - botStartedAt > 60 * 60 * 1000) {
-                        sessionWarned = true;
-                        showToast('info', '⏰ SESSION ALERT', 'Bot has been running for 1 hour. Consider taking a break.');
-                    }
-                }
-
                 updateLevelsPreview();
 
                 const nearBoundary = secondsLeft <= 4 || (maxSeconds - secondsLeft) <= 3;
@@ -1390,27 +1342,6 @@ javascript:(function(){
             document.getElementById('goku-bal-val').innerText = "₹" + currentBalance.toFixed(2);
             updateLevelsPreview();
         }
-
-        // ===== SAFETY CONFIG =====
-        function updateSafetyBadge() {
-            const badge = document.getElementById('goku-safety-badge');
-            const active = safety.confirmBeforeStart || safety.betPercentWarn || safety.sessionAlert;
-            badge.style.background = active ? '#160d10' : '#26262b';
-            badge.style.color = active ? '#ff4757' : '#9ca3af';
-            badge.innerText = active ? 'ON' : 'OFF';
-        }
-
-        function applySafety() {
-            safety.confirmBeforeStart = document.getElementById('sg-confirm-toggle').checked;
-            safety.betPercentWarn = document.getElementById('sg-betwarn-toggle').checked;
-            safety.sessionAlert = document.getElementById('sg-session-toggle').checked;
-            updateSafetyBadge();
-        }
-
-        document.getElementById('sg-apply-btn').onclick = () => {
-            applySafety();
-            showToast('info', '🛡️ GUARDS UPDATED', 'Safety settings applied');
-        };
 
         // ===== BET AMOUNT SYSTEM: 5 LEVEL LADDER =====
         // Balance 1000 -> L1 30 (3%), L2 60, L3 120, L4 240, L5 All Wallet
@@ -1463,28 +1394,6 @@ javascript:(function(){
         }
 
         // ===== TOAST (premium glass design; same calls, same timing) =====
-        function rdxFxSound(type) {
-            try {
-                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : (type === 'slot' ? [80, 40, 130] : [85, 45, 85]));
-            } catch (e) {}
-            try {
-                const AC = window.AudioContext || window.webkitAudioContext;
-                if (!AC) return;
-                const ctx = rdxFxSound.ctx || (rdxFxSound.ctx = new AC());
-                if (ctx.state === 'suspended') ctx.resume();
-                const notes = type === 'win' ? [880, 1174, 1568] : (type === 'slot' ? [659, 880, 1318] : [220, 164]);
-                notes.forEach((f, i) => {
-                    const o = ctx.createOscillator(), g = ctx.createGain();
-                    o.type = 'sine'; o.frequency.value = f;
-                    const at = ctx.currentTime + i * 0.12;
-                    g.gain.setValueAtTime(0.0001, at);
-                    g.gain.exponentialRampToValueAtTime(0.11, at + 0.03);
-                    g.gain.exponentialRampToValueAtTime(0.0001, at + 0.24);
-                    o.connect(g); g.connect(ctx.destination);
-                    o.start(at); o.stop(at + 0.27);
-                });
-            } catch (e) {}
-        }
         function rdxCelebrate() {
             try {
                 const layer = document.createElement('div');
@@ -1561,8 +1470,8 @@ javascript:(function(){
                 };
                 requestAnimationFrame(tickAmt);
             }
-            if (type === 'win') { rdxCelebrate(); rdxFxSound('win'); }
-            else if (type === 'loss') { rdxLossGlow(); rdxFxSound('loss'); }
+            if (type === 'win') { rdxCelebrate(); }
+            else if (type === 'loss') { rdxLossGlow(); }
             rdxUpdateStreakBadge();
             setTimeout(() => { if (t) t.remove(); }, 3550);
         }
@@ -1611,29 +1520,17 @@ javascript:(function(){
         botBtnUI.onclick = () => {
             if (!isBotRunning) {
                 const startBot = () => {
-                    applySafety();
                     stats.profit = 0;
                     updateStatsUI();
                     isBotRunning = true;
                     activeBetPending = false;
                     botStartedAt = Date.now();
-                    sessionWarned = false;
                     botBtnUI.innerText = "🛑 STOP";
                     botBtnUI.classList.add("running");
                     document.getElementById('goku-status-txt').innerText = 'RDX: ACTIVE ⚡';
                     if (currentPredictionObj && !activeBetPending) executeAutoBetSequence();
                 };
-                if (safety.confirmBeforeStart) {
-                    applySafety();
-                    showModal(
-                        'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br><br>Please ensure you are using funds you can afford to lose.`,
-                        'warn',
-                        startBot
-                    );
-                } else {
-                    startBot();
-                }
+                startBot();
             } else {
                 isBotRunning = false;
                 botStartedAt = 0;
@@ -1690,12 +1587,10 @@ javascript:(function(){
                 if (stats.currentStreak > stats.bestWinStreak) stats.bestWinStreak = stats.currentStreak;
                 window.__rdxWinLevel = winLevel;
                 showToast('win', winLevel >= 3 ? '👑 JACKPOT WIN!' : '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
-                rdxSpeak('Win! Plus ' + Math.round(totalProfitThisRound) + ' rupees');
             } else {
                 stats.currentStreak = stats.currentStreak < 0 ? stats.currentStreak - 1 : -1;
                 if (Math.abs(stats.currentStreak) > stats.worstLossStreak) stats.worstLossStreak = Math.abs(stats.currentStreak);
                 showToast('loss', '💀 DEFEATED', `Lost: -₹${Math.abs(totalProfitThisRound).toFixed(2)}`);
-                rdxSpeak('Loss. Minus ' + Math.round(Math.abs(totalProfitThisRound)) + ' rupees');
             }
 
             const logFound = predictionLogs.find(l => l.period === activeBetPending);
@@ -1747,6 +1642,23 @@ javascript:(function(){
                 bar.className = 'goku-flow-bar ' + (log.status === 'WIN' ? 'flow-win' : (log.status === 'LOSS' ? 'flow-loss' : 'flow-pending'));
                 flowBox.appendChild(bar);
             });
+
+            const chipBox = document.getElementById('goku-timeline-chips');
+            if (chipBox) {
+                chipBox.innerHTML = '';
+                if (!predictionLogs.length) chipBox.innerHTML = '<span style="font-size:10px;color:#C4A39B;font-weight:700;">Abhi koi bet nahi — pehla bet lagte hi yahan gole banna shuru ho jayenge</span>';
+                predictionLogs.slice(0, 40).reverse().forEach(log => {
+                    const chip = document.createElement('div');
+                    const win = log.status === 'WIN', loss = log.status === 'LOSS';
+                    chip.title = log.period + ' • ' + log.pred + ' • ' + log.status;
+                    chip.style.cssText = 'width:30px;height:30px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#2B0F16;flex-shrink:0;' +
+                        (win ? 'background:radial-gradient(circle at 32% 28%,#B9E8D2,#6FB8A6 60%,#3E8A74);box-shadow:0 0 10px rgba(127,200,169,.45);'
+                         : loss ? 'background:radial-gradient(circle at 32% 28%,#F2C4C4,#D98A94 60%,#9C3D4E);box-shadow:0 0 10px rgba(217,138,148,.40);'
+                         : 'background:radial-gradient(circle at 32% 28%,#EFD9B4,#C98A6B 60%,#8A5A3E);');
+                    chip.innerHTML = (win ? '✓' : loss ? '✗' : '⏳') + '<span style="font-size:7px;line-height:1;">L' + (log.level || 1) + '</span>';
+                    chipBox.appendChild(chip);
+                });
+            }
 
             const logBox = document.getElementById('goku-prediction-log-list');
             logBox.innerHTML = '';
@@ -1970,14 +1882,10 @@ javascript:(function(){
             pendingAmt = amt;
             pendingLevel = currentLevel;
 
-            if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
-                showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
-            }
-
             const logTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             predictionLogs.unshift({
                 period: lastPeriodFetched, pred: currentPredictionObj.size,
-                number: '?', result: 'WAITING', status: 'PENDING', time: logTime
+                number: '?', result: 'WAITING', status: 'PENDING', time: logTime, level: currentLevel + 1
             });
             if (predictionLogs.length > 100) predictionLogs.length = 100;
             renderHistoryPageUI();
@@ -1995,18 +1903,6 @@ javascript:(function(){
                 await forceBet(currentPredictionObj.size, amt);
                 lastBetPeriod = activeBetPending;
             }
-        }
-
-        // ===== VOICE ANNOUNCEMENT (feature 2) =====
-        function rdxSpeak(text) {
-            if (!voiceOn) return;
-            try {
-                if (!window.speechSynthesis) return;
-                window.speechSynthesis.cancel();
-                const u = new SpeechSynthesisUtterance(text);
-                u.lang = 'en-IN'; u.rate = 1.05; u.pitch = 1;
-                window.speechSynthesis.speak(u);
-            } catch (e) {}
         }
 
         // ===== DICE ROLL REVEAL (feature 1) =====
@@ -2034,7 +1930,7 @@ javascript:(function(){
             }, 700);
         }
 
-        // ===== COPY SIGNAL (feature 7) + VOICE TOGGLE + DEMO BUTTON =====
+        // ===== COPY SIGNAL (feature 7) + DEMO BUTTON =====
         document.getElementById('goku-copy-btn').onclick = async () => {
             if (!currentPredictionObj || !lastPeriodFetched) {
                 showToast('info', '📋 SIGNAL NAHI HAI', 'Pehle prediction aane do');
@@ -2068,13 +1964,6 @@ javascript:(function(){
                 catch (e2) { showToast('info', '📋 COPY FAIL', 'Clipboard allow nahi hua'); }
                 ta.remove();
             }
-        };
-        document.getElementById('goku-voice-btn').onclick = (e) => {
-            voiceOn = !voiceOn;
-            e.currentTarget.innerText = voiceOn ? '🔊 VOICE ON' : '🔇 VOICE OFF';
-            e.currentTarget.classList.toggle('off', !voiceOn);
-            if (voiceOn) rdxSpeak('Voice on');
-            else if (window.speechSynthesis) window.speechSynthesis.cancel();
         };
         function refreshDemoBtn() {
             const btn = document.getElementById('goku-demo-btn');
