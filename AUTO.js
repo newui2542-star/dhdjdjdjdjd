@@ -728,14 +728,6 @@ javascript:(function(){
                             </div>
                         </div>
 
-                        <div class="goku-card">
-                            <div class="goku-card-header">
-                                <div class="goku-card-title">🟢🔴 WIN / LOSS TIMELINE</div>
-                                <span style="font-size:9px; color:#C4A39B; font-weight:800;">purana → naya</span>
-                            </div>
-                            <div id="goku-timeline-chips" style="display:flex;flex-wrap:wrap;gap:6px;padding:4px 0;"></div>
-                        </div>
-
                         <div class="goku-sec-title">
                             📜 PREDICTION LOG
                             <span class="badge" id="hist-badge-total">0</span>
@@ -1643,23 +1635,6 @@ javascript:(function(){
                 flowBox.appendChild(bar);
             });
 
-            const chipBox = document.getElementById('goku-timeline-chips');
-            if (chipBox) {
-                chipBox.innerHTML = '';
-                if (!predictionLogs.length) chipBox.innerHTML = '<span style="font-size:10px;color:#C4A39B;font-weight:700;">Abhi koi bet nahi — pehla bet lagte hi yahan gole banna shuru ho jayenge</span>';
-                predictionLogs.slice(0, 40).reverse().forEach(log => {
-                    const chip = document.createElement('div');
-                    const win = log.status === 'WIN', loss = log.status === 'LOSS';
-                    chip.title = log.period + ' • ' + log.pred + ' • ' + log.status;
-                    chip.style.cssText = 'width:30px;height:30px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#2B0F16;flex-shrink:0;' +
-                        (win ? 'background:radial-gradient(circle at 32% 28%,#B9E8D2,#6FB8A6 60%,#3E8A74);box-shadow:0 0 10px rgba(127,200,169,.45);'
-                         : loss ? 'background:radial-gradient(circle at 32% 28%,#F2C4C4,#D98A94 60%,#9C3D4E);box-shadow:0 0 10px rgba(217,138,148,.40);'
-                         : 'background:radial-gradient(circle at 32% 28%,#EFD9B4,#C98A6B 60%,#8A5A3E);');
-                    chip.innerHTML = (win ? '✓' : loss ? '✗' : '⏳') + '<span style="font-size:7px;line-height:1;">L' + (log.level || 1) + '</span>';
-                    chipBox.appendChild(chip);
-                });
-            }
-
             const logBox = document.getElementById('goku-prediction-log-list');
             logBox.innerHTML = '';
             predictionLogs.forEach(log => {
@@ -1885,7 +1860,7 @@ javascript:(function(){
             const logTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             predictionLogs.unshift({
                 period: lastPeriodFetched, pred: currentPredictionObj.size,
-                number: '?', result: 'WAITING', status: 'PENDING', time: logTime, level: currentLevel + 1
+                number: '?', result: 'WAITING', status: 'PENDING', time: logTime
             });
             if (predictionLogs.length > 100) predictionLogs.length = 100;
             renderHistoryPageUI();
