@@ -767,6 +767,12 @@ javascript:(function(){
                 slotCache = { period: null, result: null };
                 const pEl = document.getElementById('goku-pred');
                 if (pEl) { pEl.innerHTML = 'WAITING...'; pEl.className = 'waiting'; }
+                const ballsEl = document.getElementById('goku-history-balls');
+                if (ballsEl) ballsEl.innerHTML = '';
+                const periodEl = document.getElementById('goku-period');
+                if (periodEl) periodEl.innerText = '—';
+                const confEl = document.getElementById('goku-conf-txt');
+                if (confEl) confEl.innerText = newGame === 'K3' ? 'K3 API...' : 'API...';
                 renderSlotChips();
                 prevSlotActive = null;
                 updateSlotStrip();
@@ -1051,41 +1057,84 @@ javascript:(function(){
         }
 
         // ===== FETCH API =====
+        function k3SumOf(item) {
+            if (!item || typeof item !== 'object') return NaN;
+            // Alag-alag dice fields hon to unse sum
+            const d1 = item.num1 ?? item.dice1 ?? item.firstNumber ?? item.number1;
+            const d2 = item.num2 ?? item.dice2 ?? item.secondNumber ?? item.number2;
+            const d3 = item.num3 ?? item.dice3 ?? item.thirdNumber ?? item.number3;
+            if ([d1, d2, d3].every(d => Number(d) >= 1 && Number(d) <= 6)) {
+                return Number(d1) + Number(d2) + Number(d3);
+            }
+            const rawVal = item.openNumber ?? item.openNum ?? item.openResult ?? item.winNumber ??
+                           item.result ?? item.sum ?? item.total ?? item.dice ?? item.number ?? '';
+            const raw = Array.isArray(rawVal) ? rawVal.join(',') : String(rawVal);
+            const parts = raw.split(/[^0-9]+/).filter(x => x !== '').map(Number);
+            // "2,3,6" / "2+3+6" dice
+            if (parts.length === 3 && parts.every(d => d >= 1 && d <= 6)) return parts[0] + parts[1] + parts[2];
+            // "2+3+6=11" dice + sum
+            if (parts.length === 4 && parts.slice(0, 3).every(d => d >= 1 && d <= 6)) return parts[0] + parts[1] + parts[2];
+            // Seedha sum "11"
+            if (parts.length === 1 && parts[0] >= 3 && parts[0] <= 18) return parts[0];
+            // Compact dice "236"
+            if (parts.length === 1 && /^[1-6]{3}$/.test(raw.trim())) {
+                return raw.trim().split('').reduce((a, d) => a + Number(d), 0);
+            }
+            return NaN;
+        }
+
         async function fetchApiData() {
             if (isFetchingApi) return;
             isFetchingApi = true;
             lastFetchAt = Date.now();
+            const gameAtStart = currentGame; // race guard: mode badal jaye to purana response discard
             try {
-                const url = currentGame === 'K3'
-                    ? `https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=${Date.now()}`
-                    : `https://draw.ar-lottery01.com/WinGo/${currentApiMode}/GetHistoryIssuePage.json?_t=${Date.now()}`;
-                const res = await fetch(url);
-                const data = await res.json();
-                const rawList = (data && data.data && data.data.list) ? data.data.list : (data && data.list ? data.list : []);
+                const urls = gameAtStart === 'K3'
+                    ? [`https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=${Date.now()}`,
+                       `https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=`]
+                    : [`https://draw.ar-lottery01.com/WinGo/${currentApiMode}/GetHistoryIssuePage.json?_t=${Date.now()}`];
+                let data = null, lastErr = null;
+                for (const url of urls) {
+                    try {
+                        const res = await fetch(url, { cache: 'no-store' });
+                        if (!res.ok) throw new Error('HTTP ' + res.status);
+                        data = await res.json();
+                        break;
+                    } catch (e) { lastErr = e; }
+                }
+                if (currentGame !== gameAtStart) return; // mode badal gaya, ye data purani game ka hai
+                if (!data) throw lastErr || new Error('no data');
+                const rawList =
+                    (data.data && Array.isArray(data.data.list)) ? data.data.list :
+                    Array.isArray(data.list) ? data.list :
+                    (data.data && Array.isArray(data.data.records)) ? data.data.records :
+                    Array.isArray(data.records) ? data.records :
+                    Array.isArray(data.data) ? data.data :
+                    Array.isArray(data) ? data : [];
 
                 if (rawList.length > 0) {
                     let historyList;
-                    if (currentGame === 'K3') {
+                    if (gameAtStart === 'K3') {
                         // K3 result = 3 dice ka sum (3-18). Small 3-10, Big 11-18.
-                        // openNumber dice ("2,3,6" / "236") bhi ho sakta hai, seedha sum bhi —
-                        // dono parse hote hain. Sum 3-18 ke bahar = item reject (galat data par bet nahi).
                         historyList = rawList.map(item => {
-                            const raw = String(item.openNumber ?? item.number ?? item.result ?? item.sum ?? '');
-                            const parts = raw.split(/[^0-9]+/).filter(x => x !== '').map(Number);
-                            let sum = NaN;
-                            if (parts.length === 3 && parts.every(d => d >= 1 && d <= 6)) sum = parts[0] + parts[1] + parts[2];
-                            else if (parts.length === 1 && parts[0] >= 3 && parts[0] <= 18) sum = parts[0];
-                            else if (parts.length === 1 && /^[1-6]{3}$/.test(raw.trim())) sum = raw.trim().split('').reduce((a, d) => a + Number(d), 0);
+                            const sum = k3SumOf(item);
                             if (isNaN(sum) || sum < 3 || sum > 18) return null;
-                            return { issueNumber: item.issueNumber || item.issue, number: sum, size: sum >= 11 ? 'BIG' : 'SMALL' };
-                        }).filter(Boolean);
+                            return {
+                                issueNumber: item.issueNumber || item.issue || item.period || item.issueNo || item.periodNumber,
+                                number: sum, size: sum >= 11 ? 'BIG' : 'SMALL'
+                            };
+                        }).filter(x => x && x.issueNumber);
                     } else {
                         historyList = rawList.map(item => {
                             const num = parseInt(item.openNumber || item.number || 0);
                             return { issueNumber: item.issueNumber || item.issue, number: num, size: num >= 5 ? 'BIG' : 'SMALL' };
                         });
                     }
-                    if (historyList.length === 0) return; // data samajh nahi aaya -> prediction/bet band
+                    if (historyList.length === 0) {
+                        const confEl = document.getElementById('goku-conf-txt');
+                        if (confEl && !currentPredictionObj) confEl.innerText = gameAtStart + ' DATA?';
+                        return; // data samajh nahi aaya -> prediction/bet band
+                    }
                     latestHistoryData = historyList;
                     const lastIssue = historyList[0];
                     const currentPeriodStr = (BigInt(lastIssue.issueNumber) + 1n).toString();
@@ -1110,8 +1159,14 @@ javascript:(function(){
                     if (wasEmpty) updatePredictionDisplay(); // pehli baar / mode switch ke baad turant prediction
                 }
             } catch (e) {
+                if (currentGame === gameAtStart && !latestHistoryData.length) {
+                    const confEl = document.getElementById('goku-conf-txt');
+                    if (confEl) confEl.innerText = gameAtStart + ' API FAIL';
+                }
             } finally {
                 isFetchingApi = false;
+                // Mode switch ke beech fetch atka tha to nayi game ka data turant lao
+                if (currentGame !== gameAtStart) fetchApiData();
             }
         }
 
@@ -1773,6 +1828,7 @@ javascript:(function(){
         updateBalance();
         renderSlotChips();
         fetchApiData();
+        if (!window.__rdxFetchTick) window.__rdxFetchTick = setInterval(fetchApiData, 2500);
         renderHistoryPageUI();
         updateLevelsPreview();
         updateSafetyBadge();
