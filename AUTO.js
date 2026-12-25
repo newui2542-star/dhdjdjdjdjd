@@ -781,10 +781,10 @@ javascript:(function(){
 <div style="font-family:'Space Grotesk',sans-serif;font-size:12px;color:#EFD9B4;letter-spacing:1.5px;">DEVELOPER ~ @rdxpredictions</div>
 <div>📢 Daily updates aur naye tools ke liye Telegram channel join karo</div>
 <div style="margin-top:6px; font-size:9px; letter-spacing:2px;">🍀 PLAY RESPONSIBLY 🍀</div>
-</div></div>
-                        </div>
+</div>
                     </div>
-                </div><div class="goku-nav">
+                </div>
+                <div class="goku-nav">
                     <div class="goku-nav-item active" data-target="tab-predict"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Predict</span></div>
                     <div class="goku-nav-item" data-target="tab-history"><svg viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg><span>History</span></div>
                     <div class="goku-nav-item" data-target="tab-risk"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 11h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11V12z"/></svg><span>Safety</span></div>
