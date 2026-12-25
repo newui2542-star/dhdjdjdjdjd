@@ -806,6 +806,7 @@ javascript:(function(){
         let lastAnnouncedKey = '';
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
+        let pendingPredSize = null, pendingAmt = 0, pendingLevel = 0, lastBetPeriod = "";
         let stats = { total: 0, wins: 0, losses: 0, profit: 0.0, currentStreak: 0, bestWinStreak: 0, worstLossStreak: 0 };
         let predictionLogs = [];
 
@@ -1560,11 +1561,12 @@ javascript:(function(){
         function checkWinLoss(lastIssueData) {
             const actualNum = parseInt(lastIssueData.number);
             const actualSize = lastIssueData.size;
-            const isWin = (currentPredictionObj.size === actualSize);
+            const predSize = pendingPredSize || (currentPredictionObj && currentPredictionObj.size);
+            const isWin = (predSize === actualSize);
 
             stats.total++;
-            const winLevel = currentLevel;
-            const amt = betLevelsArray[currentLevel] || betLevelsArray[0];
+            const winLevel = pendingAmt ? pendingLevel : currentLevel;
+            const amt = pendingAmt || betLevelsArray[currentLevel] || betLevelsArray[0];
             let totalProfitThisRound = 0;
 
             if (isWin) {
@@ -1599,6 +1601,7 @@ javascript:(function(){
                 logFound.status = totalProfitThisRound > 0 ? 'WIN' : 'LOSS';
             }
             activeBetPending = false;
+            pendingPredSize = null; pendingAmt = 0;
             updateStatsUI();
             renderHistoryPageUI();
 
@@ -1831,6 +1834,7 @@ javascript:(function(){
             if (!isBotRunning) return;
             if (!isPredictionPeriodSlot(lastPeriodFetched)) return; // period slot ke bahar auto bet band
             if (!currentPredictionObj || activeBetPending) return;
+            if (lastBetPeriod === lastPeriodFetched) return; // is period bet lag chuka
             // Galat mode/page guard: K3 page par WinGo mode chala to purana clicker
             // history wale "Big" ko button samajh sakta hai — isliye yahi rok do.
             const k3Btns = k3FindButtons();
@@ -1855,6 +1859,9 @@ javascript:(function(){
             }
 
             activeBetPending = lastPeriodFetched;
+            pendingPredSize = currentPredictionObj.size;
+            pendingAmt = amt;
+            pendingLevel = currentLevel;
 
             if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
                 showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
@@ -1870,6 +1877,7 @@ javascript:(function(){
 
             if (currentGame === 'K3') {
                 const placed = await forceBetK3(currentPredictionObj.size, amt);
+                if (placed) lastBetPeriod = activeBetPending;
                 if (!placed) {
                     // Bet laga hi nahi -> pending aur log saaf, ladder level wahi rahega
                     activeBetPending = false;
@@ -1878,6 +1886,7 @@ javascript:(function(){
                 }
             } else {
                 await forceBet(currentPredictionObj.size, amt);
+                lastBetPeriod = activeBetPending;
             }
         }
 
@@ -1984,6 +1993,31 @@ javascript:(function(){
                     if (isBotRunning) setTimeout(() => executeAutoBetSequence(), 800);
                 });
         };
+
+        // ===== AUTO BET WATCHDOG =====
+        // Period change wala ek hi execute miss ho jaye (API late, slip lock,
+        // pending atka) to agla period bhi miss ho jata tha. Ye har 3 sec
+        // check karta hai: purana pending history se settle, aur current
+        // period me bet na laga ho to laga do (ek period = ek bet).
+        setInterval(() => {
+            try {
+                if (!isBotRunning || !lastPeriodFetched) return;
+                if (activeBetPending && activeBetPending !== lastPeriodFetched) {
+                    const settled = (latestHistoryData || []).find(h => String(h.issueNumber) === String(activeBetPending));
+                    if (settled) checkWinLoss(settled);
+                    else if (BigInt(lastPeriodFetched) - BigInt(activeBetPending) > 2n) {
+                        // Result history me hi nahi mila — pending chhodo, bot aage badhe
+                        activeBetPending = false; pendingPredSize = null; pendingAmt = 0;
+                    }
+                }
+                if (!activeBetPending && currentPredictionObj &&
+                    lastBetPeriod !== lastPeriodFetched &&
+                    isPredictionPeriodSlot(lastPeriodFetched) &&
+                    (60 - new Date().getSeconds()) >= 12) {
+                    executeAutoBetSequence();
+                }
+            } catch (e) {}
+        }, 3000);
 
         // ===== INIT =====
         startLiveClock();
