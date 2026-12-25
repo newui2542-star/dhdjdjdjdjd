@@ -267,7 +267,7 @@ javascript:(function(){
 .goku-quick-card.loss{color:#dc6262!important;background:#fff5f5!important;border-color:#f6dada!important}
 .goku-info-icon.money{background:#e6f5ff!important;color:#258bd0!important}.goku-info-icon.profit{background:#e9fbf4!important;color:#159b70!important}
 .goku-info-val.gold{color:#247fba!important}.goku-info-val.green{color:#159b70!important}.goku-info-val.red{color:#dc6262!important}
-.goku-modes{grid-template-columns:1fr!important;background:#eaf6ff!important;border:1px solid #cde7f8!important;padding:4px!important}
+.goku-modes{grid-template-columns:repeat(2,1fr)!important;background:#eaf6ff!important;border:1px solid #cde7f8!important;padding:4px!important}
 .goku-mode-btn{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important;padding:9px!important;font-size:10px!important;letter-spacing:1px!important}
 .goku-mode-btn.active{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important}
 .goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#43b8f1,#287ed0)!important;color:#fff!important;box-shadow:0 5px 15px rgba(40,130,195,.20)!important}
@@ -378,6 +378,106 @@ javascript:(function(){
 .goku-start-btn{position:sticky;bottom:0;z-index:5;padding:14px!important;font-size:16px!important;border-radius:14px!important;letter-spacing:2.5px!important;box-shadow:0 10px 24px rgba(40,130,195,.32)!important}
 .goku-nav{padding:6px 8px calc(6px + env(safe-area-inset-bottom))!important}
 @media(max-width:360px){#goku-pred{font-size:40px!important}.goku-quick-4 .goku-quick-val{font-size:14px!important}.goku-quick-card.profit .goku-quick-val{font-size:11.5px!important}.goku-balance-strip .goku-info-val{font-size:13.5px!important}}
+/* ===== A: MIDNIGHT NAVY + GOLD THEME ===== */
+#goku-app-root{color:#e8ecf5!important}
+#goku-panel{background:linear-gradient(165deg,#0b1530,#0a1128 55%,#0e1a3d)!important;color:#e8ecf5!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 0 1px rgba(212,175,55,.12),0 0 34px rgba(212,175,55,.14)!important}
+#goku-trigger{background:#0b1530!important;border:2px solid #d4af37!important;box-shadow:0 6px 22px rgba(212,175,55,.35)!important}
+.goku-header{background:linear-gradient(135deg,#12224d,#0b1530)!important;border-bottom:1px solid rgba(212,175,55,.35)!important}
+.goku-header-title{color:#f5d67b!important;letter-spacing:1.6px!important}
+.goku-header-sub,.goku-header-time{color:#93a3c4!important}
+.goku-header-logo{background:#0e1a3d!important;border:2px solid #d4af37!important}
+.goku-status-pill{background:rgba(212,175,55,.10)!important;border:1px solid rgba(212,175,55,.45)!important;color:#f5d67b!important}
+.goku-close-btn{background:rgba(255,255,255,.06)!important;color:#f5d67b!important;border:1px solid rgba(212,175,55,.4)!important}
+.goku-body{background:transparent!important}
+.goku-hero{background:linear-gradient(150deg,rgba(255,255,255,.07),rgba(212,175,55,.05))!important;border:1px solid rgba(212,175,55,.35)!important;box-shadow:0 8px 24px rgba(2,6,23,.45)!important}
+.goku-hero-period-lbl,.goku-quick-lbl,.goku-info-lbl,.goku-acc-lbl,.goku-log-period,.goku-toggle-lbl small{color:#93a3c4!important}
+.goku-hero-period-val,.goku-sec-title,.goku-card-title,.goku-acc-big,.goku-log-period b{color:#f5d67b!important}
+.goku-hero-timer{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;box-shadow:0 5px 16px rgba(212,175,55,.35)!important}
+#goku-pred.big{color:#f5c542!important;text-shadow:0 0 26px rgba(245,197,66,.45)}
+#goku-pred.small{color:#2ee6c8!important;text-shadow:0 0 26px rgba(46,230,200,.40)}
+#goku-pred.waiting{color:#7d8db3!important;text-shadow:none}
+.goku-ki-head{color:#c8b26a!important}.goku-ki-bar{background:rgba(255,255,255,.08)!important;border:1px solid rgba(212,175,55,.3)!important}.goku-ki-fill{background:linear-gradient(90deg,#f5d67b,#c9962e)!important}
+.goku-quick-card,.goku-info-card,.goku-hist-card,.goku-card,.goku-log-card,.goku-balance-strip{background:rgba(255,255,255,.045)!important;border:1px solid rgba(212,175,55,.22)!important;box-shadow:0 4px 14px rgba(2,6,23,.35)!important;color:#e8ecf5!important}
+.goku-quick-card.total{color:#f5d67b!important}.goku-quick-card.win{color:#34d399!important}.goku-quick-card.loss{color:#fb7185!important}.goku-quick-card.profit{color:#34d399!important}
+.goku-info-icon.money{background:rgba(212,175,55,.14)!important;color:#f5d67b!important}.goku-info-icon.profit{background:rgba(52,211,153,.14)!important;color:#34d399!important}
+.goku-info-val.gold{color:#f5d67b!important}.goku-info-val.green{color:#34d399!important}.goku-info-val.red{color:#fb7185!important}
+.goku-modes{background:rgba(255,255,255,.05)!important;border:1px solid rgba(212,175,55,.3)!important}
+.goku-mode-btn,.goku-mode-btn.active{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;font-weight:900!important}
+.goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#f5d67b,#c9962e)!important;color:#0a1128!important;box-shadow:0 10px 26px rgba(212,175,55,.35)!important}
+.goku-start-btn.running{background:linear-gradient(135deg,#fb7185,#e11d48)!important;color:#fff!important;box-shadow:0 10px 26px rgba(225,29,72,.35)!important}
+.goku-status-line{color:#93a3c4!important}.goku-status-line i{color:#d4af37!important}
+.goku-acc-stat{background:rgba(255,255,255,.05)!important}.goku-acc-stat-lbl{color:#93a3c4!important}
+.goku-acc-ring .bg{stroke:rgba(255,255,255,.10)!important}
+.goku-log-card.win{background:rgba(52,211,153,.08)!important;border-color:rgba(52,211,153,.35)!important}.goku-log-card.loss{background:rgba(251,113,133,.08)!important;border-color:rgba(251,113,133,.35)!important}
+.goku-log-pred.big{background:rgba(245,197,66,.14)!important;color:#f5c542!important}.goku-log-pred.small{background:rgba(46,230,200,.12)!important;color:#2ee6c8!important}
+.tag-pending{background:rgba(255,255,255,.08)!important;color:#93a3c4!important}
+.goku-sec-title::before{background:#d4af37!important}.goku-sec-title .badge{background:rgba(212,175,55,.12)!important;color:#f5d67b!important;border:1px solid rgba(212,175,55,.4)!important}
+.goku-card.safety,.goku-preview,.goku-disc-hero{background:rgba(212,175,55,.06)!important;border-color:rgba(212,175,55,.25)!important}
+.goku-card-header{border-color:rgba(212,175,55,.18)!important}.goku-toggle-row{border-color:rgba(255,255,255,.08)!important}.goku-toggle-lbl{color:#dbe3f5!important}
+.goku-switch-slider{background:rgba(255,255,255,.16)!important}.goku-switch input:checked + .goku-switch-slider{background:#c9962e!important}
+.goku-input-group label{color:#93a3c4!important}.goku-input-group label i{color:#d4af37!important}
+.goku-input-group input{background:rgba(255,255,255,.06)!important;border:1px solid rgba(212,175,55,.3)!important;color:#e8ecf5!important}
+.goku-input-group input:focus{border-color:#d4af37!important;box-shadow:0 0 0 3px rgba(212,175,55,.18)!important}
+.goku-preview{color:#aebadd!important}.goku-preview b{color:#f5d67b!important}
+.goku-disc-icon,.goku-modal-icon.warn,.goku-modal-title{color:#f5d67b!important}.goku-disc-title{color:#f5d67b!important}.goku-disc-sub,.goku-disc-item-text{color:#93a3c4!important}.goku-disc-item{border-color:rgba(255,255,255,.09)!important}.goku-disc-item i{color:#d4af37!important}.goku-disc-item-text b{color:#f5d67b!important}
+.goku-nav{background:#0b1530!important;border-top:1px solid rgba(212,175,55,.3)!important}
+.goku-nav-item svg,.goku-nav-item span{fill:#7d8db3!important;color:#7d8db3!important}
+.goku-nav-item.active{background:rgba(212,175,55,.12)!important}.goku-nav-item.active svg{fill:#f5d67b!important}.goku-nav-item.active span{color:#f5d67b!important}
+.goku-modal{background:linear-gradient(160deg,#101f45,#0b1530)!important;color:#e8ecf5!important;border:1px solid rgba(212,175,55,.45)!important;box-shadow:0 22px 60px rgba(2,6,23,.65)!important}
+.goku-modal-text{color:#aebadd!important}.goku-modal-text b{color:#f5d67b!important}
+.goku-modal-overlay{background:rgba(2,6,23,.62)!important}.goku-modal-btn.cancel{background:rgba(255,255,255,.07)!important;color:#aebadd!important;border:1px solid rgba(255,255,255,.14)!important}
+#goku-backdrop{background:rgba(2,6,23,.55)!important}
+/* ===== 1+6: SLOT COUNTDOWN + SLOT PROGRESS BAR ===== */
+.goku-mode-btn:not(.active){opacity:.45!important}
+.goku-slot-strip{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.28)}
+.goku-slot-head{display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:#c8b26a;margin-bottom:6px}
+.goku-slot-head #goku-slot-val{color:#f5d67b;font-size:11px}
+.goku-slot-strip.active{border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.08)}
+.goku-slot-strip.active .goku-slot-head{color:#6ee7b7}.goku-slot-strip.active #goku-slot-val{color:#34d399}
+.goku-slot-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.goku-slot-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#f5d67b,#c9962e);transition:width .5s ease}
+.goku-slot-strip.active .goku-slot-fill{background:linear-gradient(90deg,#34d399,#059669)}
+/* ===== 7: PREMIUM WIN/LOSS TOAST UPGRADE ===== */
+.goku-toast{width:min(400px,94vw)!important;max-width:400px!important;padding:17px 18px 20px!important;border-radius:22px!important;gap:15px!important}
+.goku-toast.win{background:linear-gradient(145deg,rgba(16,42,34,.97),rgba(10,32,26,.96))!important;border:1.5px solid #d4af37!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 30px rgba(212,175,55,.28)!important}
+.goku-toast.loss{background:linear-gradient(145deg,rgba(46,16,28,.97),rgba(32,10,22,.96))!important;border:1.5px solid rgba(251,113,133,.65)!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 28px rgba(225,29,72,.30)!important}
+.goku-toast.info{background:linear-gradient(145deg,rgba(16,31,69,.97),rgba(11,21,48,.96))!important;border:1.5px solid rgba(212,175,55,.55)!important;box-shadow:0 22px 52px rgba(2,6,23,.6),0 0 28px rgba(212,175,55,.22)!important}
+.goku-toast::after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg);animation:gokuToastShine 1.15s ease .15s forwards;pointer-events:none}
+@keyframes gokuToastShine{to{left:130%}}
+.goku-toast-icon{width:56px!important;height:56px!important;font-size:25px!important;border:2px solid rgba(212,175,55,.55)}
+.goku-toast-title{font-size:16px!important;letter-spacing:1.6px!important}
+.goku-toast.win .goku-toast-title{color:#6ee7b7!important}
+.goku-toast.loss .goku-toast-title{color:#fda4af!important}
+.goku-toast.info .goku-toast-title{color:#f5d67b!important}
+.goku-toast-amount{font-size:30px!important}
+.goku-toast.win .goku-toast-amount{color:#34d399!important;text-shadow:0 0 20px rgba(52,211,153,.45)}
+.goku-toast.loss .goku-toast-amount{color:#fb7185!important;text-shadow:0 0 20px rgba(251,113,133,.40)}
+.goku-toast-desc{color:#aebadd!important;font-size:12px!important}
+.goku-toast-time{color:#7d8db3!important}
+.goku-toast.win .goku-streak-chip{background:rgba(212,175,55,.16);color:#f5d67b;border:1px solid #d4af37}
+.goku-toast.loss .goku-streak-chip{background:rgba(56,189,248,.14);color:#7dd3fc;border:1px solid rgba(56,189,248,.55)}
+.goku-toast-progress{height:5px!important}
+.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#34d399)}
+.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#f5d67b,#c9962e)}
+/* ===== 1: SLOT ROYAL ENTRY ===== */
+.goku-royal-sweep{position:fixed;inset:0;pointer-events:none;z-index:2147483652;overflow:hidden}
+.goku-royal-sweep::before{content:'';position:absolute;top:-20%;left:-70%;width:55%;height:140%;background:linear-gradient(105deg,transparent,rgba(245,214,123,.34),rgba(212,175,55,.55),rgba(245,214,123,.34),transparent);transform:skewX(-16deg);animation:gokuRoyalSweep 1.25s cubic-bezier(.4,.6,.3,1) forwards}
+.goku-royal-sweep::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 110px 30px rgba(212,175,55,.45);animation:gokuRoyalGlow 1.5s ease-out forwards}
+@keyframes gokuRoyalSweep{to{left:135%}}
+@keyframes gokuRoyalGlow{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+#goku-panel.goku-royal-pulse{animation:gokuRoyalPulse 1.6s ease-in-out}
+@keyframes gokuRoyalPulse{0%,100%{box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 34px rgba(212,175,55,.14)}30%,65%{box-shadow:0 22px 60px rgba(2,6,23,.65),0 0 0 2px #d4af37,0 0 64px rgba(212,175,55,.65)}}
+/* ===== 5: GOLDEN RAIN ===== */
+.goku-coin{box-shadow:0 5px 14px rgba(212,175,55,.55)!important;border:1px solid rgba(146,64,14,.45)}
+/* ===== 9: SLOT CALENDAR STRIP ===== */
+.goku-slot-cal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:7px}
+.goku-slot-chip{padding:6px 2px;border-radius:10px;text-align:center;background:rgba(255,255,255,.04);border:1px solid rgba(212,175,55,.20);color:#93a3c4}
+.goku-slot-chip b{display:block;font-family:'Space Grotesk',sans-serif;font-size:10px;letter-spacing:.4px;color:#c8b26a}
+.goku-slot-chip span{font-size:9px;font-weight:800}
+.goku-slot-chip.active{background:rgba(52,211,153,.14);border-color:#34d399;color:#6ee7b7;box-shadow:0 0 16px rgba(52,211,153,.35);animation:gokuStreakPulse 1.3s ease-in-out infinite}
+.goku-slot-chip.active b{color:#34d399}
+.goku-slot-chip.done{opacity:.42}
+.goku-slot-chip.done b{color:#7d8db3}
 `;
         document.head.appendChild(style);
 
@@ -426,6 +526,17 @@ javascript:(function(){
                                 </div>
                                 <div class="goku-ki-bar"><div class="goku-ki-fill" id="goku-conf-fill"></div></div>
                             </div>
+                            <div class="goku-slot-strip" id="goku-slot-strip">
+                                <div class="goku-slot-head"><span id="goku-slot-lbl">⏳ NEXT SLOT</span><span id="goku-slot-val">—</span></div>
+                                <div class="goku-slot-bar"><div class="goku-slot-fill" id="goku-slot-fill"></div></div>
+                                <div class="goku-slot-cal" id="goku-slot-cal">
+                                    <div class="goku-slot-chip" data-s="4" data-e="19"><b>004–019</b></div>
+                                    <div class="goku-slot-chip" data-s="69" data-e="84"><b>069–084</b></div>
+                                    <div class="goku-slot-chip" data-s="185" data-e="200"><b>185–200</b></div>
+                                    <div class="goku-slot-chip" data-s="496" data-e="513"><b>496–513</b></div>
+                                    <div class="goku-slot-chip" data-s="770" data-e="786"><b>770–786</b></div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="goku-quick-strip goku-quick-4">
@@ -451,7 +562,8 @@ javascript:(function(){
 
                         <div class="goku-mode-row">
                             <div class="goku-modes">
-                                <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60">WINGO 1 MIN</button>
+                                <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60" data-game="WINGO">WINGO 1 MIN</button>
+                                <button class="goku-mode-btn" data-api="K3_1M" data-sec="60" data-game="K3">K3 1 MIN</button>
                             </div>
                             <div class="goku-status-line">
                                 <i class="fa-solid fa-circle"></i>
@@ -528,22 +640,6 @@ javascript:(function(){
                                 <div class="goku-toggle-lbl">Session Alert<small>Warn after 60 min of running</small></div>
                                 <label class="goku-switch"><input type="checkbox" id="sg-session-toggle" checked><span class="goku-switch-slider"></span></label>
                             </div>
-                            <div class="goku-toggle-row">
-                                <div class="goku-toggle-lbl">Automatic Auto Bet Off<small>15 bets ke baad auto bet khud band ho jayega</small></div>
-                                <label class="goku-switch"><input type="checkbox" id="sg-autooff-toggle" checked><span class="goku-switch-slider"></span></label>
-                            </div>
-
-                            <div class="goku-input-row" style="margin-top:12px;">
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-arrow-down"></i> Stop Loss (₹)</label>
-                                    <input type="number" id="sg-stop-loss" value="500" min="0">
-                                </div>
-                                <div class="goku-input-group">
-                                    <label><i class="fa-solid fa-arrow-up"></i> Take Profit (₹)</label>
-                                    <input type="number" id="sg-take-profit" value="1000" min="0">
-                                </div>
-                            </div>
-
                             <button class="goku-apply-btn green" id="sg-apply-btn">🛡️ APPLY GUARDS</button>
                         </div>
 
@@ -653,10 +749,27 @@ javascript:(function(){
         // ===== TIMER MODES =====
         document.querySelectorAll('.goku-mode-btn').forEach(tab => {
             tab.onclick = () => {
+                const newGame = tab.getAttribute('data-game') || 'WINGO';
+                if (newGame === currentGame) return;
                 document.querySelectorAll('.goku-mode-btn').forEach(t => t.classList.remove('active'));
                 tab.classList.add('active');
                 currentApiMode = tab.getAttribute('data-api');
                 maxSeconds = parseInt(tab.getAttribute('data-sec'));
+                currentGame = newGame;
+                // Mode badla -> purani game ka data/prediction saaf, chalta bot band
+                // (galat game ke result se settle na ho isliye)
+                if (isBotRunning) autoStopBot({ title: '⏸️ BOT STOP', desc: 'Mode change hua — nayi game me dobara START karo' });
+                activeBetPending = false;
+                currentPredictionObj = null;
+                latestHistoryData = [];
+                lastPeriodFetched = "";
+                lastHistorySig = '';
+                slotCache = { period: null, result: null };
+                const pEl = document.getElementById('goku-pred');
+                if (pEl) { pEl.innerHTML = 'WAITING...'; pEl.className = 'waiting'; }
+                renderSlotChips();
+                updateSlotStrip();
+                fetchApiData();
             };
         });
 
@@ -666,6 +779,7 @@ javascript:(function(){
         let currentLevel = 0, currentBalance = 0, betLevelsArray = [];
         let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
+        let currentGame = "WINGO"; // WINGO ya K3 — mode button se badalta hai
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
         let stats = { total: 0, wins: 0, losses: 0, profit: 0.0, currentStreak: 0, bestWinStreak: 0, worstLossStreak: 0 };
@@ -682,73 +796,201 @@ javascript:(function(){
         let safety = {
             confirmBeforeStart: true,
             betPercentWarn: true,
-            sessionAlert: true,
-            autoOff15: true,
-            stopLossAmount: 500,
-            takeProfitAmount: 1000,
-            stopLossActive: true,
-            takeProfitActive: true
+            sessionAlert: true
         };
         let botStartedAt = 0;
         let sessionWarned = false;
-        let betsPlacedThisRun = 0;
-        const AUTO_OFF_BET_LIMIT = 15;
 
         // ===================================================
-        // DEVIL.html PREDICTION LOGIC (as-it-is, koi time limit nahi)
-        // Prediction + Auto Bet har time work karega.
-        // state shim: genPrediction ke stepAdvice ke liye, AUTO1 ke
-        // predictionLogs se bhara jata hai (logic text unchanged).
+        // PERIOD SLOT PREDICTION LOGIC (koi time restriction nahi)
+        // WINGO: Prediction + Auto Bet SIRF tab jab period ke last 3 digits
+        // in slots me hon: 004-019, 069-084, 185-200, 496-513, 770-786
+        // Logic A (496-513, 069-084, 770-786):
+        //   Last 10 results me Total Big Count Even (0,2,4,6,8,10) -> SMALL
+        //   Total Big Count Odd (1,3,5,7,9) -> BIG
+        // Logic B (004-019, 185-200):
+        //   Total Big Count Even -> BIG
+        //   Total Big Count Odd -> SMALL
+        //
+        // K3 (alag slots + alag logic, sirf Big/Small bet):
+        //   Slots: 461-476, 523-529, 832-846, 871-876, 882-891, 935-940, 953-958
+        //   Logic: predict wale period ke pichle 2 periods ke SUM multiply karo,
+        //   phir digits plus karte raho jab tak single digit na mile.
+        //   Example: period 223, prev 222 sum 9, 221 sum 13 -> 9x13=117 -> 1+1+7=9
+        //   Single digit 0-4 -> SMALL, 5-9 -> BIG
         // ===================================================
-        let state = { history: [] };
-        let devilCache = { period: null, result: null };
+        const SLOT_LOGIC_A = [[496, 513], [69, 84], [770, 786]];
+        const SLOT_LOGIC_B = [[4, 19], [185, 200]];
+        const SLOT_K3 = [[461,476],[523,529],[832,846],[871,876],[882,891],[935,940],[953,958]];
+        function currentSlots() {
+            return currentGame === 'K3' ? SLOT_K3 : [[4,19],[69,84],[185,200],[496,513],[770,786]];
+        }
+        function renderSlotChips() {
+            const cal = document.getElementById('goku-slot-cal');
+            if (!cal) return;
+            const pad3 = n => String(n).padStart(3, '0');
+            cal.style.gridTemplateColumns = currentGame === 'K3' ? 'repeat(4,1fr)' : 'repeat(3,1fr)';
+            cal.innerHTML = currentSlots().map(r =>
+                `<div class="goku-slot-chip" data-s="${r[0]}" data-e="${r[1]}"><b>${pad3(r[0])}–${pad3(r[1])}</b></div>`).join('');
+        }
+        let slotCache = { period: null, result: null };
 
-        function bsOf(n){ return Number(n) >= 5 ? "BIG" : "SMALL"; }
-
-        /* AI Prediction Generator for Current Live Period */
-        function genPrediction(recentNums){
-          const last  = recentNums.length ? recentNums[0] : 7;
-          const last2 = recentNums.length > 1 ? recentNums[1] : 3;
-          const last3 = recentNums.length > 2 ? recentNums[2] : 6;
-          const b1 = bsOf(last), b2 = bsOf(last2), b3 = bsOf(last3);
-
-          let bs, patternName;
-          if(b1 === b2 && b2 === b3){
-            bs = b1;
-            patternName = "Dragon Streak 🔥";
-          }else if(b1 !== b2 && b2 !== b3){
-            bs = b1 === "BIG" ? "SMALL" : "BIG";
-            patternName = "Zig-Zag Mirror ⚡";
-          }else if(b1 === b2){
-            bs = b1 === "BIG" ? "SMALL" : "BIG";
-            patternName = "AABB Double Twin 🎯";
-          }else{
-            bs = b1;
-            patternName = "Quantum Momentum 🚀";
-          }
-
-          const pool = bs === "BIG" ? [5,6,7,8,9] : [0,1,2,3,4];
-          const num = pool[Math.floor(Math.random() * pool.length)];
-          const conf = (95.4 + Math.random() * 3.8).toFixed(1);
-
-          // Check if last resolved round was a LOSS to recommend Level 2
-          const lastResolved = state.history.find(h => h.resolved);
-          const stepAdvice = (lastResolved && lastResolved.overall === "LOSS")
-            ? "Level 2 (3x Recovery)"
-            : "Level 1 (Base Safe)";
-
-          return {
-            bs, num, conf, patternName, stepAdvice,
-            bsHint: patternName,
-            numHint: `High-Prob ${bs} Number`
-          };
+        function periodLast3(periodStr) {
+            const s = String(periodStr || '');
+            return s.length >= 3 ? parseInt(s.slice(-3), 10) : NaN;
         }
 
-        // ===== PREDICTION DISPLAY (DEVIL logic, har time) =====
+        function slotLogicOf(periodStr) {
+            const last3 = periodLast3(periodStr);
+            if (isNaN(last3)) return null;
+            if (currentGame === 'K3') {
+                return SLOT_K3.some(r => last3 >= r[0] && last3 <= r[1]) ? 'K3' : null;
+            }
+            if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
+            if (SLOT_LOGIC_B.some(r => last3 >= r[0] && last3 <= r[1])) return 'B';
+            return null;
+        }
+
+        function isPredictionPeriodSlot(periodStr) {
+            return slotLogicOf(periodStr) !== null;
+        }
+
+        function slotPredict(periodStr, history) {
+            const logic = slotLogicOf(periodStr);
+            if (!logic) return null;
+            if (logic === 'K3') {
+                if (!history || history.length < 2) return null;
+                const prev1 = history[0], prev2 = history[1]; // prev1 = period-1, prev2 = period-2
+                // Dono previous period exact hone chahiye, warna data purana/galat hai -> no prediction
+                try {
+                    const cur = BigInt(periodStr);
+                    if (BigInt(prev1.issueNumber) !== cur - 1n || BigInt(prev2.issueNumber) !== cur - 2n) return null;
+                } catch (e) { return null; }
+                const sum1 = Number(prev1.number), sum2 = Number(prev2.number);
+                if (!(sum1 >= 3 && sum1 <= 18) || !(sum2 >= 3 && sum2 <= 18)) return null;
+                const product = sum1 * sum2;
+                let digit = product;
+                while (digit > 9) digit = String(digit).split('').reduce((a, d) => a + Number(d), 0);
+                return {
+                    bs: digit <= 4 ? 'SMALL' : 'BIG',
+                    logic: 'K3', digit: digit,
+                    calc: sum1 + '×' + sum2 + '=' + product + '→' + digit
+                };
+            }
+            if (!history || history.length < 10) return null;
+            const last10 = history.slice(0, 10);
+            const bigCount = last10.filter(h => h.size === 'BIG').length; // WinGo: number>=5, K3: sum>=11
+            const isEven = (bigCount % 2 === 0);
+            let bs;
+            if (logic === 'A') bs = isEven ? 'SMALL' : 'BIG';
+            else bs = isEven ? 'BIG' : 'SMALL';
+            return { bs: bs, bigCount: bigCount, logic: logic };
+        }
+
+        function slotStatus(periodStr) {
+            const SLOT_ALL = currentSlots();
+            const last3 = periodLast3(periodStr);
+            if (isNaN(last3)) return null;
+            for (const r of SLOT_ALL) {
+                if (last3 >= r[0] && last3 <= r[1]) {
+                    return { active: true, start: r[0], end: r[1], now: last3,
+                             left: r[1] - last3,
+                             pct: Math.round(((last3 - r[0] + 1) / (r[1] - r[0] + 1)) * 100) };
+                }
+            }
+            let next = SLOT_ALL.find(r => r[0] > last3);
+            let periodsLeft, gapStart;
+            if (next) {
+                periodsLeft = next[0] - last3;
+                const prev = [...SLOT_ALL].reverse().find(r => r[1] < last3);
+                gapStart = prev ? prev[1] : next[0] - 100;
+            } else {
+                next = SLOT_ALL[0];
+                periodsLeft = (1000 - last3) + next[0];
+                gapStart = SLOT_ALL[SLOT_ALL.length - 1][1];
+            }
+            const gapTotal = periodsLeft + (last3 - gapStart);
+            const pct = gapTotal > 0 ? Math.max(2, Math.min(98, Math.round(((last3 - gapStart) / gapTotal) * 100))) : 2;
+            return { active: false, nextStart: next[0], nextEnd: next[1], now: last3, periodsLeft: periodsLeft, pct: pct };
+        }
+
+        let prevSlotActive = null;
+        function rdxRoyalEntry() {
+            try {
+                const sweep = document.createElement('div');
+                sweep.className = 'goku-royal-sweep';
+                document.body.appendChild(sweep);
+                setTimeout(() => { if (sweep) sweep.remove(); }, 1600);
+                const panel = document.getElementById('goku-panel');
+                if (panel) {
+                    panel.classList.remove('goku-royal-pulse');
+                    void panel.offsetWidth;
+                    panel.classList.add('goku-royal-pulse');
+                    setTimeout(() => panel.classList.remove('goku-royal-pulse'), 1650);
+                }
+                if (typeof rdxFxSound === 'function') rdxFxSound('slot');
+            } catch (e) {}
+        }
+
+        function updateSlotStrip() {
+            const strip = document.getElementById('goku-slot-strip');
+            const lbl = document.getElementById('goku-slot-lbl');
+            const val = document.getElementById('goku-slot-val');
+            const fill = document.getElementById('goku-slot-fill');
+            if (!strip || !lbl || !val || !fill) return;
+            const st = slotStatus(lastPeriodFetched);
+            if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
+            const pad3 = n => String(n).padStart(3, '0');
+            if (st.active) {
+                strip.className = 'goku-slot-strip active';
+                lbl.innerText = '🎯 SLOT ACTIVE ' + pad3(st.start) + '–' + pad3(st.end);
+                val.innerText = pad3(st.now) + ' / ' + pad3(st.end) + ' • ' + st.left + ' bache';
+            } else {
+                strip.className = 'goku-slot-strip';
+                lbl.innerText = '⏳ NEXT SLOT ' + pad3(st.nextStart) + '–' + pad3(st.nextEnd);
+                // Next slot ka exact start time + live countdown (har second update)
+                const secsLeftInPeriod = 60 - new Date().getSeconds();
+                const totalSecs = (st.periodsLeft - 1) * 60 + secsLeftInPeriod;
+                const startDate = new Date(Date.now() + totalSecs * 1000);
+                let hh = startDate.getHours();
+                const ampm = hh >= 12 ? 'PM' : 'AM';
+                hh = hh % 12; if (hh === 0) hh = 12;
+                const startTime = hh + ':' + String(startDate.getMinutes()).padStart(2, '0') + ' ' + ampm;
+                const ch = Math.floor(totalSecs / 3600), cm = Math.floor((totalSecs % 3600) / 60), cs = totalSecs % 60;
+                const countdown = (ch > 0 ? ch + 'h ' : '') + String(cm).padStart(2, '0') + ':' + String(cs).padStart(2, '0');
+                val.innerText = 'Start ' + startTime + ' • ' + countdown + ' baad';
+            }
+            fill.style.width = st.pct + '%';
+            // 9: calendar chips — active glow, nikal gaya to dim
+            const cal = document.getElementById('goku-slot-cal');
+            if (cal) {
+                cal.querySelectorAll('.goku-slot-chip').forEach(chip => {
+                    const cs = parseInt(chip.getAttribute('data-s'), 10);
+                    const ce = parseInt(chip.getAttribute('data-e'), 10);
+                    chip.className = 'goku-slot-chip' + (st.now >= cs && st.now <= ce ? ' active' : (st.now > ce ? ' done' : ''));
+                });
+            }
+            // 1: slot shuru hote hi royal entry (sirf band -> chalu transition par)
+            if (prevSlotActive === false && st.active) rdxRoyalEntry();
+            prevSlotActive = st.active;
+        }
+        // Live countdown: har second slot strip refresh
+        if (!window.__rdxSlotTick) window.__rdxSlotTick = setInterval(updateSlotStrip, 1000);
+
+        // ===== PREDICTION DISPLAY (period slot logic) =====
         function updatePredictionDisplay() {
+            updateSlotStrip();
             const pEl = document.getElementById('goku-pred');
             const confTxt = document.getElementById('goku-conf-txt');
             const confFill = document.getElementById('goku-conf-fill');
+
+            if (!isPredictionPeriodSlot(lastPeriodFetched)) {
+                // Period slot ke bahar -> NO prediction, NO auto bet
+                currentPredictionObj = null;
+                pEl.innerHTML = 'SLOT LOCKED'; pEl.className = 'waiting';
+                confTxt.innerText = '0%'; confFill.style.width = '0%';
+                return;
+            }
 
             if (!latestHistoryData || latestHistoryData.length === 0) {
                 currentPredictionObj = null;
@@ -759,15 +1001,11 @@ javascript:(function(){
 
             let result = null;
             try {
-                if (devilCache.period === lastPeriodFetched && devilCache.result) {
-                    result = devilCache.result; // ek period = ek hi prediction (DEVIL jaisa lock)
+                if (slotCache.period === lastPeriodFetched && slotCache.result) {
+                    result = slotCache.result; // ek period = ek hi prediction lock
                 } else {
-                    state.history = predictionLogs
-                        .filter(l => l.status === 'WIN' || l.status === 'LOSS')
-                        .map(l => ({ resolved: true, overall: l.status }));
-                    const recentNums = latestHistoryData.slice(0, 12).map(h => Number(h.number));
-                    result = genPrediction(recentNums);
-                    devilCache = { period: lastPeriodFetched, result: result };
+                    result = slotPredict(lastPeriodFetched, latestHistoryData);
+                    if (result) slotCache = { period: lastPeriodFetched, result: result };
                 }
             } catch(e) { result = null; }
 
@@ -779,11 +1017,16 @@ javascript:(function(){
                 return;
             }
 
-            currentPredictionObj = { size: result.bs, conf: result.conf, num: result.num, patternName: result.patternName };
+            currentPredictionObj = { size: result.bs, bigCount: result.bigCount, logic: result.logic, calc: result.calc };
             pEl.innerHTML = result.bs;
             pEl.className = result.bs === 'BIG' ? 'big' : 'small';
-            confTxt.innerText = result.conf + '%';
-            confFill.style.width = parseFloat(result.conf) + '%';
+            if (result.calc) {
+                confTxt.innerText = result.calc;
+                confFill.style.width = Math.round((result.digit / 9) * 100) + '%';
+            } else {
+                confTxt.innerText = result.bigCount + ' BIG / 10';
+                confFill.style.width = (result.bigCount * 10) + '%';
+            }
         }
 
         // ===== FETCH API =====
@@ -792,16 +1035,36 @@ javascript:(function(){
             isFetchingApi = true;
             lastFetchAt = Date.now();
             try {
-                const url = `https://draw.ar-lottery01.com/WinGo/${currentApiMode}/GetHistoryIssuePage.json?_t=${Date.now()}`;
+                const url = currentGame === 'K3'
+                    ? `https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=${Date.now()}`
+                    : `https://draw.ar-lottery01.com/WinGo/${currentApiMode}/GetHistoryIssuePage.json?_t=${Date.now()}`;
                 const res = await fetch(url);
                 const data = await res.json();
                 const rawList = (data && data.data && data.data.list) ? data.data.list : (data && data.list ? data.list : []);
 
                 if (rawList.length > 0) {
-                    const historyList = rawList.map(item => {
-                        const num = parseInt(item.openNumber || item.number || 0);
-                        return { issueNumber: item.issueNumber || item.issue, number: num, size: num >= 5 ? 'BIG' : 'SMALL' };
-                    });
+                    let historyList;
+                    if (currentGame === 'K3') {
+                        // K3 result = 3 dice ka sum (3-18). Small 3-10, Big 11-18.
+                        // openNumber dice ("2,3,6" / "236") bhi ho sakta hai, seedha sum bhi —
+                        // dono parse hote hain. Sum 3-18 ke bahar = item reject (galat data par bet nahi).
+                        historyList = rawList.map(item => {
+                            const raw = String(item.openNumber ?? item.number ?? item.result ?? item.sum ?? '');
+                            const parts = raw.split(/[^0-9]+/).filter(x => x !== '').map(Number);
+                            let sum = NaN;
+                            if (parts.length === 3 && parts.every(d => d >= 1 && d <= 6)) sum = parts[0] + parts[1] + parts[2];
+                            else if (parts.length === 1 && parts[0] >= 3 && parts[0] <= 18) sum = parts[0];
+                            else if (parts.length === 1 && /^[1-6]{3}$/.test(raw.trim())) sum = raw.trim().split('').reduce((a, d) => a + Number(d), 0);
+                            if (isNaN(sum) || sum < 3 || sum > 18) return null;
+                            return { issueNumber: item.issueNumber || item.issue, number: sum, size: sum >= 11 ? 'BIG' : 'SMALL' };
+                        }).filter(Boolean);
+                    } else {
+                        historyList = rawList.map(item => {
+                            const num = parseInt(item.openNumber || item.number || 0);
+                            return { issueNumber: item.issueNumber || item.issue, number: num, size: num >= 5 ? 'BIG' : 'SMALL' };
+                        });
+                    }
+                    if (historyList.length === 0) return; // data samajh nahi aaya -> prediction/bet band
                     latestHistoryData = historyList;
                     const lastIssue = historyList[0];
                     const currentPeriodStr = (BigInt(lastIssue.issueNumber) + 1n).toString();
@@ -821,7 +1084,9 @@ javascript:(function(){
                             if (isBotRunning) setTimeout(() => executeAutoBetSequence(), 2000);
                         }, 1000);
                     }
+                    const wasEmpty = !lastPeriodFetched;
                     lastPeriodFetched = currentPeriodStr;
+                    if (wasEmpty) updatePredictionDisplay(); // pehli baar / mode switch ke baad turant prediction
                 }
             } catch (e) {
             } finally {
@@ -888,7 +1153,22 @@ javascript:(function(){
 
         function updateBalance() {
             const e = document.querySelector('.Wallet__C-balance-l1 div, .balance-amount, #balance, .balance, .money');
-            const v = e ? e.innerText.replace(/[^\d.]/g,'') : "0.00";
+            let v = e ? e.innerText.replace(/[^\d.]/g,'') : "0.00";
+            if (!parseFloat(v)) {
+                // K3 page fallback: "Wallet balance" label wale card me amount dhundho
+                try {
+                    const label = Array.from(document.querySelectorAll('div, span')).find(el =>
+                        el.children.length === 0 && el.innerText && el.innerText.trim().toLowerCase() === 'wallet balance' &&
+                        !el.closest('#goku-app-root'));
+                    let node = label;
+                    for (let i = 0; i < 4 && node && !parseFloat(v); i++) {
+                        node = node.parentElement;
+                        if (!node) break;
+                        const m = (node.innerText || '').match(/\d[\d,]*\.\d{2}/);
+                        if (m) v = m[0].replace(/,/g, '');
+                    }
+                } catch (err) {}
+            }
             const nv = parseFloat(v) || 0;
             if (nv === lastBalVal) return;
             lastBalVal = nv;
@@ -901,7 +1181,7 @@ javascript:(function(){
         // ===== SAFETY CONFIG =====
         function updateSafetyBadge() {
             const badge = document.getElementById('goku-safety-badge');
-            const active = safety.stopLossActive || safety.takeProfitActive || safety.confirmBeforeStart || safety.autoOff15;
+            const active = safety.confirmBeforeStart || safety.betPercentWarn || safety.sessionAlert;
             badge.style.background = active ? '#160d10' : '#26262b';
             badge.style.color = active ? '#ff4757' : '#9ca3af';
             badge.innerText = active ? 'ON' : 'OFF';
@@ -911,26 +1191,12 @@ javascript:(function(){
             safety.confirmBeforeStart = document.getElementById('sg-confirm-toggle').checked;
             safety.betPercentWarn = document.getElementById('sg-betwarn-toggle').checked;
             safety.sessionAlert = document.getElementById('sg-session-toggle').checked;
-            safety.autoOff15 = document.getElementById('sg-autooff-toggle').checked;
-            safety.stopLossAmount = parseFloat(document.getElementById('sg-stop-loss').value) || 0;
-            safety.takeProfitAmount = parseFloat(document.getElementById('sg-take-profit').value) || 0;
-            safety.stopLossActive = safety.stopLossAmount > 0;
-            safety.takeProfitActive = safety.takeProfitAmount > 0;
             updateSafetyBadge();
-        }
-
-        function guardHit(nextAmt) {
-            nextAmt = nextAmt || 0;
-            if (safety.stopLossActive && stats.profit - nextAmt <= -safety.stopLossAmount)
-                return { title: '🛡️ STOP-LOSS HIT', desc: `Stopped. P/L: ₹${stats.profit.toFixed(2)}` };
-            if (safety.takeProfitActive && stats.profit >= safety.takeProfitAmount)
-                return { title: '🎯 TAKE-PROFIT HIT', desc: `Stopped at +₹${stats.profit.toFixed(2)}` };
-            return null;
         }
 
         document.getElementById('sg-apply-btn').onclick = () => {
             applySafety();
-            showToast('info', '🛡️ GUARDS ACTIVE', `SL: ₹${safety.stopLossAmount} • TP: ₹${safety.takeProfitAmount}`);
+            showToast('info', '🛡️ GUARDS UPDATED', 'Safety settings applied');
         };
 
         // ===== BET AMOUNT SYSTEM: 5 LEVEL LADDER =====
@@ -986,14 +1252,14 @@ javascript:(function(){
         // ===== TOAST (premium glass design; same calls, same timing) =====
         function rdxFxSound(type) {
             try {
-                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : [85, 45, 85]);
+                if (navigator.vibrate) navigator.vibrate(type === 'win' ? [55, 40, 90] : (type === 'slot' ? [80, 40, 130] : [85, 45, 85]));
             } catch (e) {}
             try {
                 const AC = window.AudioContext || window.webkitAudioContext;
                 if (!AC) return;
                 const ctx = rdxFxSound.ctx || (rdxFxSound.ctx = new AC());
                 if (ctx.state === 'suspended') ctx.resume();
-                const notes = type === 'win' ? [880, 1174, 1568] : [220, 164];
+                const notes = type === 'win' ? [880, 1174, 1568] : (type === 'slot' ? [659, 880, 1318] : [220, 164]);
                 notes.forEach((f, i) => {
                     const o = ctx.createOscillator(), g = ctx.createGain();
                     o.type = 'sine'; o.frequency.value = f;
@@ -1010,17 +1276,22 @@ javascript:(function(){
             try {
                 const layer = document.createElement('div');
                 layer.className = 'goku-fx-layer';
-                const colors = ['#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#a78bfa'];
-                for (let i = 0; i < 16; i++) {
+                const colors = ['#f5d67b', '#d4af37', '#34d399', '#f5c542', '#2ee6c8'];
+                const winLevel = (typeof window !== 'undefined' && window.__rdxWinLevel) ? window.__rdxWinLevel : 0;
+                const coinCount = 20 + winLevel * 18; // L1:20, L2:38, L3:56, L4:74, L5:92 gold coins
+                for (let i = 0; i < coinCount; i++) {
                     const c = document.createElement('div');
                     c.className = 'goku-coin'; c.textContent = '₹';
-                    c.style.left = (4 + Math.random() * 90) + '%';
-                    c.style.animationDelay = (Math.random() * 0.35) + 's';
+                    const sz = 24 + Math.random() * 18;
+                    c.style.width = sz + 'px'; c.style.height = sz + 'px';
+                    c.style.fontSize = Math.round(sz * 0.5) + 'px';
+                    c.style.left = (2 + Math.random() * 94) + '%';
+                    c.style.animationDelay = (Math.random() * (0.35 + winLevel * 0.18)) + 's';
                     c.style.setProperty('--drift', ((Math.random() - 0.5) * 130) + 'px');
                     c.style.setProperty('--spin', (300 + Math.random() * 420) + 'deg');
                     layer.appendChild(c);
                 }
-                for (let i = 0; i < 22; i++) {
+                for (let i = 0; i < 22 + winLevel * 8; i++) {
                     const c = document.createElement('div');
                     c.className = 'goku-confetti';
                     c.style.left = (2 + Math.random() * 94) + '%';
@@ -1031,7 +1302,7 @@ javascript:(function(){
                     layer.appendChild(c);
                 }
                 document.body.appendChild(layer);
-                setTimeout(() => { if (layer) layer.remove(); }, 2300);
+                setTimeout(() => { if (layer) layer.remove(); }, 2300 + winLevel * 350);
             } catch (e) {}
         }
         function rdxLossGlow() {
@@ -1132,7 +1403,6 @@ javascript:(function(){
                     updateStatsUI();
                     isBotRunning = true;
                     activeBetPending = false;
-                    betsPlacedThisRun = 0;
                     botStartedAt = Date.now();
                     sessionWarned = false;
                     botBtnUI.innerText = "🛑 STOP";
@@ -1144,7 +1414,7 @@ javascript:(function(){
                     applySafety();
                     showModal(
                         'START BOT?',
-                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br>Stop Loss: <b>₹${safety.stopLossAmount}</b><br>Take Profit: <b>₹${safety.takeProfitAmount}</b><br><br>Please ensure you are using funds you can afford to lose.`,
+                        `You are about to start <b>auto-betting</b>.<br><br>Engine: <b>RDX ONI AUTO BET PREDICTION</b><br><br>Please ensure you are using funds you can afford to lose.`,
                         'warn',
                         startBot
                     );
@@ -1182,6 +1452,7 @@ javascript:(function(){
             const isWin = (currentPredictionObj.size === actualSize);
 
             stats.total++;
+            const winLevel = currentLevel;
             const amt = betLevelsArray[currentLevel] || betLevelsArray[0];
             let totalProfitThisRound = 0;
 
@@ -1200,7 +1471,8 @@ javascript:(function(){
             if (totalProfitThisRound > 0) {
                 stats.currentStreak = stats.currentStreak > 0 ? stats.currentStreak + 1 : 1;
                 if (stats.currentStreak > stats.bestWinStreak) stats.bestWinStreak = stats.currentStreak;
-                showToast('win', '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
+                window.__rdxWinLevel = winLevel;
+                showToast('win', winLevel >= 3 ? '👑 JACKPOT WIN!' : '⚡ POWER UP!', `Won: +₹${totalProfitThisRound.toFixed(2)}`);
             } else {
                 stats.currentStreak = stats.currentStreak < 0 ? stats.currentStreak - 1 : -1;
                 if (Math.abs(stats.currentStreak) > stats.worstLossStreak) stats.worstLossStreak = Math.abs(stats.currentStreak);
@@ -1217,14 +1489,6 @@ javascript:(function(){
             updateStatsUI();
             renderHistoryPageUI();
 
-            const hit = guardHit(0);
-            if (hit) { autoStopBot(hit); return; }
-
-            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT && isBotRunning) {
-                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
-                updatePredictionDisplay();
-                return;
-            }
         }
 
         function updateStatsUI() {
@@ -1288,7 +1552,100 @@ javascript:(function(){
             });
         }
 
-        // ===== AUTO BET CLICKER =====
+
+        // ===== K3 SAFE AUTO BET (fail-safe: shak ho to bet NAHI lagega) =====
+        // K3 page par history table me bhi "Big"/"Small" likha hota hai, isliye
+        // button sirf wahi mana jata hai jispar "Big/Small/Even/Odd + 2X" ho.
+        // Charon buttons exactly ek-ek mile tabhi aage badhta hai.
+        function k3FindButtons() {
+            const norm = t => (t || '').replace(/\s+/g, '').toUpperCase();
+            const all = Array.from(document.querySelectorAll('button, div, span')).filter(el => {
+                if (el.closest('#goku-app-root')) return false;
+                const r = el.getBoundingClientRect();
+                if (r.width < 55 || r.height < 32) return false;
+                const st = window.getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden') return false;
+                return /^(SMALL|BIG|EVEN|ODD)2(\.0)?X$/.test(norm(el.innerText));
+            });
+            // Nested duplicates hatao: jo element dusre match ko andar rakhta hai wo bahar
+            const innermost = all.filter(el => !all.some(o => o !== el && el.contains(o)));
+            const found = {};
+            innermost.forEach(el => {
+                const label = norm(el.innerText).replace(/2(\.0)?X$/, '');
+                (found[label] = found[label] || []).push(el);
+            });
+            return found;
+        }
+
+        async function forceBetK3(targetVal, amount) {
+            if (!isBotRunning) return false;
+            const dispatchForceClick = (node) => {
+                if (!node) return;
+                ['pointerdown','mousedown','touchstart','pointerup','mouseup','touchend','click'].forEach(evt => {
+                    node.dispatchEvent(new MouseEvent(evt, { bubbles: true, cancelable: true, view: window }));
+                });
+            };
+            const found = k3FindButtons();
+            const labels = ['SMALL', 'BIG', 'EVEN', 'ODD'];
+            // Charon buttons exactly ek-ek hone chahiye, warna page K3 betting
+            // area nahi hai ya layout badal gaya — bet bilkul nahi lagega.
+            if (!labels.every(l => found[l] && found[l].length === 1)) {
+                showToast('info', '⛔ K3 BUTTON NAHI MILA', 'Bet nahi laga — K3 1Min page par ho aur mode K3 select hai, ye check karo');
+                return false;
+            }
+            const targetBtn = found[targetVal.toUpperCase()][0];
+            dispatchForceClick(targetBtn);
+            await new Promise(r => setTimeout(r, 700));
+            if (!isBotRunning) return false;
+
+            // Bet slip verify: "Total amount" wala confirm + amount input + slip me
+            // wahi label jo prediction tha. EVEN/ODD dikha to galat selection — abort.
+            const confirmNodes = Array.from(document.querySelectorAll('button, div, span')).filter(el =>
+                !el.closest('#goku-app-root') && el.innerText && el.innerText.toLowerCase().includes('total amount'));
+            if (confirmNodes.length === 0) {
+                showToast('info', '⛔ BET SLIP NAHI KHULA', 'Bet nahi laga — confirm nahi dabaya gaya');
+                return false;
+            }
+            const confirmEl = confirmNodes[confirmNodes.length - 1];
+            let slip = confirmEl, inputField = null;
+            for (let i = 0; i < 7 && slip; i++) {
+                inputField = slip.querySelector && slip.querySelector('input[type="number"], input[type="tel"], input[type="text"], .van-field__control');
+                if (inputField) break;
+                slip = slip.parentElement;
+            }
+            const slipText = ((slip && slip.innerText) || '').toUpperCase();
+            const wrongPick = /\bEVEN\b/.test(slipText) || /\bODD\b/.test(slipText);
+            const rightPick = new RegExp('\\b' + targetVal.toUpperCase() + '\\b').test(slipText);
+            if (wrongPick || !rightPick || !inputField) {
+                // Slip band karne ki koshish, confirm bilkul nahi
+                const cancelEl = slip && Array.from(slip.querySelectorAll('button, div, span')).find(el =>
+                    el.innerText && /^(cancel|close|×|x)$/i.test(el.innerText.trim()));
+                if (cancelEl) dispatchForceClick(cancelEl);
+                showToast('info', '⛔ SELECTION VERIFY FAIL', 'Bet nahi laga — slip me ' + targetVal + ' confirm nahi hua');
+                return false;
+            }
+
+            try {
+                const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+                nativeSetter.call(inputField, amount);
+                inputField.dispatchEvent(new Event('input', { bubbles: true }));
+                inputField.dispatchEvent(new Event('change', { bubbles: true }));
+            } catch (err) {
+                inputField.value = amount;
+                inputField.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+            await new Promise(r => setTimeout(r, 500));
+            if (!isBotRunning) return false;
+            if (parseFloat(inputField.value) !== parseFloat(amount)) {
+                showToast('info', '⛔ AMOUNT VERIFY FAIL', 'Bet nahi laga — amount ₹' + amount + ' set nahi hua');
+                return false;
+            }
+            dispatchForceClick(confirmEl);
+            await new Promise(r => setTimeout(r, 800));
+            return true;
+        }
+
+        // ===== AUTO BET CLICKER (WinGo — pehle jaisa hi) =====
         async function forceBet(targetVal, amount) {
             if (!isBotRunning) return;
 
@@ -1338,25 +1695,32 @@ javascript:(function(){
 
         async function executeAutoBetSequence() {
             if (!isBotRunning) return;
-            if (safety.autoOff15 && betsPlacedThisRun >= AUTO_OFF_BET_LIMIT) {
-                autoStopBot({ title: '⏹ AUTO BET OFF', desc: `15 bets complete. P/L: ₹${stats.profit.toFixed(2)}` });
-                updatePredictionDisplay();
+            if (!isPredictionPeriodSlot(lastPeriodFetched)) return; // period slot ke bahar auto bet band
+            if (!currentPredictionObj || activeBetPending) return;
+            // Galat mode/page guard: K3 page par WinGo mode chala to purana clicker
+            // history wale "Big" ko button samajh sakta hai — isliye yahi rok do.
+            const k3Btns = k3FindButtons();
+            const onK3Page = ['SMALL','BIG','EVEN','ODD'].every(l => k3Btns[l] && k3Btns[l].length === 1);
+            if (currentGame === 'WINGO' && onK3Page) {
+                showToast('info', '⛔ GALAT MODE', 'Ye K3 page hai — panel me K3 1 MIN select karo, bet nahi laga');
                 return;
             }
-            if (!currentPredictionObj || activeBetPending) return;
+            if (currentGame === 'K3' && !onK3Page) {
+                showToast('info', '⛔ K3 PAGE NAHI MILA', 'Bet nahi laga — pehle K3 1Min game kholo');
+                return;
+            }
+            // K3: period ke aakhri 10 second me bet nahi (lock ho sakta hai)
+            if (currentGame === 'K3' && (60 - new Date().getSeconds()) < 10) return;
 
             betLevelsArray = generateBetLevels();
             const amt = betLevelsArray[currentLevel] || betLevelsArray[0];
 
-            const hit = guardHit(amt);
-            if (hit) { autoStopBot(hit); return; }
             if (currentBalance > 0 && amt > currentBalance) {
                 autoStopBot({ title: '💸 LOW BALANCE', desc: `Bet ₹${amt} > balance ₹${currentBalance.toFixed(2)}` });
                 return;
             }
 
             activeBetPending = lastPeriodFetched;
-            betsPlacedThisRun++;
 
             if (safety.betPercentWarn && currentBalance > 0 && amt > currentBalance * 0.25) {
                 showToast('info', '⚠️ HIGH BET', `Bet ₹${amt} is ${Math.round((amt/currentBalance)*100)}% of balance`);
@@ -1370,11 +1734,23 @@ javascript:(function(){
             if (predictionLogs.length > 100) predictionLogs.length = 100;
             renderHistoryPageUI();
 
-            await forceBet(currentPredictionObj.size, amt);
+            if (currentGame === 'K3') {
+                const placed = await forceBetK3(currentPredictionObj.size, amt);
+                if (!placed) {
+                    // Bet laga hi nahi -> pending aur log saaf, ladder level wahi rahega
+                    activeBetPending = false;
+                    predictionLogs = predictionLogs.filter(l => l.period !== lastPeriodFetched);
+                    renderHistoryPageUI();
+                }
+            } else {
+                await forceBet(currentPredictionObj.size, amt);
+            }
         }
 
         // ===== INIT =====
         startLiveClock();
+        updateBalance();
+        renderSlotChips();
         fetchApiData();
         renderHistoryPageUI();
         updateLevelsPreview();
