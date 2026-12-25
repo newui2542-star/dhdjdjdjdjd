@@ -509,90 +509,90 @@ javascript:(function(){
 .goku-history-balls .goku-log-ball:first-child{box-shadow:0 0 0 2px rgba(212,175,55,.85),0 0 14px rgba(212,175,55,.55),inset -3px -5px 8px rgba(0,0,0,.35)}
 @media(prefers-reduced-motion:reduce){#goku-panel::before,.goku-start-btn:not(.running)::after,.goku-start-btn.running{animation:none!important}}
 
-/* ===== THEME A: SAGE MIST + CREAM (calm) ===== */
-#goku-app-root{color:#24473A!important}
-#goku-panel{background:linear-gradient(165deg,#FCFAF4,#F4F1E7 55%,#EDF0E6)!important;color:#24473A!important;border:1px solid #D3DCCB!important;box-shadow:0 22px 55px rgba(70,95,80,.28),0 0 0 1px rgba(143,169,152,.18)!important}
-#goku-panel::before{opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,rgba(122,155,134,.75),transparent 60%),radial-gradient(1.5px 1.5px at 90px 80px,rgba(180,154,90,.65),transparent 60%),radial-gradient(2px 2px at 160px 45px,rgba(122,155,134,.6),transparent 60%),radial-gradient(1.5px 1.5px at 230px 110px,rgba(95,150,140,.7),transparent 60%),radial-gradient(2px 2px at 300px 60px,rgba(122,155,134,.7),transparent 60%),radial-gradient(1.5px 1.5px at 60px 150px,rgba(180,154,90,.55),transparent 60%),radial-gradient(2px 2px at 200px 180px,rgba(122,155,134,.5),transparent 60%),radial-gradient(1.5px 1.5px at 320px 160px,rgba(95,150,140,.6),transparent 60%)!important}
-#goku-trigger{background:#F7F5EF!important;border:2px solid #8FA998!important;box-shadow:0 6px 22px rgba(90,120,100,.35)!important}
-.goku-header{background:linear-gradient(135deg,#EFF3EA,#F7F5EF)!important;border-bottom:1px solid #D3DCCB!important}
-.goku-header-title{color:#2E5A47!important}
-.goku-header-sub,.goku-header-time{color:#72857A!important}
-.goku-header-logo{background:#EFF3EA!important;border:2px solid #8FA998!important}
-.goku-status-pill{background:rgba(143,169,152,.16)!important;border:1px solid #A9BFA9!important;color:#3E6B57!important}
-.goku-close-btn{background:rgba(255,255,255,.7)!important;color:#3E6B57!important;border:1px solid #C9D6C4!important}
+/* ===== THEME F: BURGUNDY + CREAM ===== */
+#goku-app-root{color:#F5EAD9!important}
+#goku-panel{background:linear-gradient(165deg,#3D1622,#2B0F16 55%,#421A28)!important;color:#F5EAD9!important;border:1px solid rgba(227,192,143,.32)!important;box-shadow:0 22px 55px rgba(15,3,8,.28),0 0 0 1px rgba(227,192,143,.18)!important}
+#goku-panel::before{opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,rgba(227,192,143,.75),transparent 60%),radial-gradient(1.5px 1.5px at 90px 80px,rgba(235,201,143,.65),transparent 60%),radial-gradient(2px 2px at 160px 45px,rgba(227,192,143,.6),transparent 60%),radial-gradient(1.5px 1.5px at 230px 110px,rgba(217,138,148,.7),transparent 60%),radial-gradient(2px 2px at 300px 60px,rgba(227,192,143,.7),transparent 60%),radial-gradient(1.5px 1.5px at 60px 150px,rgba(235,201,143,.55),transparent 60%),radial-gradient(2px 2px at 200px 180px,rgba(227,192,143,.5),transparent 60%),radial-gradient(1.5px 1.5px at 320px 160px,rgba(217,138,148,.6),transparent 60%)!important}
+#goku-trigger{background:#2B0F16!important;border:2px solid #E3C08F!important;box-shadow:0 6px 22px rgba(20,5,10,.35)!important}
+.goku-header{background:linear-gradient(135deg,#421A28,#2B0F16)!important;border-bottom:1px solid rgba(227,192,143,.32)!important}
+.goku-header-title{color:#EFD9B4!important}
+.goku-header-sub,.goku-header-time{color:#C4A39B!important}
+.goku-header-logo{background:#2B0F16!important;border:2px solid #E3C08F!important}
+.goku-status-pill{background:rgba(227,192,143,.16)!important;border:1px solid #D9B98A!important;color:#E8CCA3!important}
+.goku-close-btn{background:rgba(255,240,230,.08)!important;color:#E8CCA3!important;border:1px solid rgba(227,192,143,.38)!important}
 .goku-body{background:transparent!important}
-.goku-hero{background:linear-gradient(150deg,rgba(255,255,255,.85),rgba(232,238,226,.75))!important;border:1px solid #D3DCCB!important;box-shadow:0 8px 24px rgba(90,120,100,.16)!important}
-.goku-hero-period-lbl,.goku-quick-lbl,.goku-info-lbl,.goku-acc-lbl,.goku-log-period,.goku-toggle-lbl small{color:#72857A!important}
-.goku-hero-period-val,.goku-sec-title,.goku-card-title,.goku-acc-big,.goku-log-period b{color:#2E5A47!important}
-.goku-hero-timer{background:linear-gradient(135deg,#7FA38E,#5B8570)!important;color:#FCFAF4!important;box-shadow:0 5px 16px rgba(91,133,112,.35)!important}
-#goku-pred.big{color:#A97B2F!important;text-shadow:0 0 22px rgba(180,154,90,.35)}
-#goku-pred.small{color:#2F7D6B!important;text-shadow:0 0 22px rgba(47,125,107,.30)}
-#goku-pred.waiting{color:#93A89B!important;text-shadow:none}
-.goku-die{background:linear-gradient(145deg,#FFFFFF,#E4EBDD)!important;color:#2E5A47!important;box-shadow:0 6px 18px rgba(90,120,100,.30)!important}
-.goku-quick-card,.goku-info-card,.goku-hist-card,.goku-card,.goku-log-card,.goku-balance-strip{background:rgba(255,255,255,.72)!important;border:1px solid #DDE4D6!important;box-shadow:0 4px 14px rgba(90,120,100,.12)!important;color:#24473A!important}
-.goku-quick-card.total{color:#2E5A47!important}.goku-quick-card.win{color:#2F7D6B!important}.goku-quick-card.loss{color:#C05B5B!important}.goku-quick-card.profit{color:#2F7D6B!important}
-.goku-info-icon.money{background:rgba(180,154,90,.16)!important;color:#A97B2F!important}.goku-info-icon.profit{background:rgba(47,125,107,.14)!important;color:#2F7D6B!important}
-.goku-info-val.gold{color:#A97B2F!important}.goku-info-val.green{color:#2F7D6B!important}.goku-info-val.red{color:#C05B5B!important}
-.goku-history-balls .goku-log-ball:first-child{box-shadow:0 0 0 2px rgba(143,169,152,.95),0 0 14px rgba(122,155,134,.55),inset -3px -5px 8px rgba(0,0,0,.30)!important}
-.goku-slot-strip{background:rgba(143,169,152,.12)!important;border:1px solid #C9D6C4!important}
-.goku-slot-head{color:#5B8570!important}.goku-slot-head #goku-slot-val{color:#2E5A47!important}
-.goku-slot-strip.active{border-color:#7FA38E!important;background:rgba(127,163,142,.16)!important}
-.goku-slot-strip.active .goku-slot-head{color:#3E6B57!important}.goku-slot-strip.active #goku-slot-val{color:#2F7D6B!important}
-.goku-slot-bar{background:rgba(90,120,100,.14)!important}
-.goku-slot-fill{background:linear-gradient(90deg,#A9BFA9,#7FA38E)!important}
-.goku-slot-strip.active .goku-slot-fill{background:linear-gradient(90deg,#5FA08C,#2F7D6B)!important}
-.goku-slot-chip{background:rgba(255,255,255,.65)!important;border:1px solid #D3DCCB!important;color:#72857A!important}
-.goku-slot-chip b{color:#5B8570!important}
-.goku-slot-chip.active{background:rgba(127,163,142,.22)!important;border-color:#7FA38E!important;color:#2E5A47!important;box-shadow:0 0 14px rgba(122,155,134,.40)!important}
-.goku-slot-chip.active b{color:#2F7D6B!important}
-.goku-slot-chip.done{opacity:.45!important}.goku-slot-chip.done b{color:#93A89B!important}
-.goku-modes{background:rgba(143,169,152,.14)!important;border:1px solid #C9D6C4!important}
-.goku-mode-btn,.goku-mode-btn.active{background:linear-gradient(135deg,#7FA38E,#5B8570)!important;color:#FCFAF4!important}
-.goku-util-btn{border:1px solid #C9D6C4!important;background:rgba(255,255,255,.7)!important;color:#3E6B57!important}
-#goku-demo-btn{border-color:rgba(192,91,91,.5)!important;color:#B05050!important}
-#goku-demo-btn.on{background:linear-gradient(135deg,#C97070,#A94F4F)!important;color:#fff!important;box-shadow:0 0 14px rgba(192,91,91,.45)!important}
-.goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#7FA38E,#4A7A63)!important;color:#FCFAF4!important;box-shadow:0 10px 24px rgba(74,122,99,.35)!important}
-.goku-start-btn:not(.running)::after{border-color:rgba(127,163,142,.85)!important}
-.goku-start-btn.running{background:linear-gradient(135deg,#C97070,#A94F4F)!important;color:#fff!important}
-@keyframes gokuStopPulse{0%,100%{box-shadow:0 10px 24px rgba(169,79,79,.35)}50%{box-shadow:0 10px 36px rgba(169,79,79,.65)}}
-.goku-status-line{color:#72857A!important}.goku-status-line i{color:#7FA38E!important}
-.goku-acc-stat{background:rgba(255,255,255,.65)!important}.goku-acc-stat-lbl{color:#72857A!important}
-.goku-acc-ring .bg{stroke:rgba(90,120,100,.16)!important}
-.goku-log-card.win{background:rgba(47,125,107,.08)!important;border-color:rgba(47,125,107,.35)!important}.goku-log-card.loss{background:rgba(192,91,91,.08)!important;border-color:rgba(192,91,91,.35)!important}
-.goku-log-pred.big{background:rgba(180,154,90,.16)!important;color:#A97B2F!important}.goku-log-pred.small{background:rgba(47,125,107,.12)!important;color:#2F7D6B!important}
-.goku-log-pred.even{background:rgba(47,125,107,.12)!important;color:#2F7D6B!important}.goku-log-pred.odd{background:rgba(192,91,91,.12)!important;color:#B05050!important}
-.tag-pending{background:rgba(143,169,152,.16)!important;color:#72857A!important}
-.goku-sec-title::before{background:#7FA38E!important}.goku-sec-title .badge{background:rgba(143,169,152,.16)!important;color:#3E6B57!important;border:1px solid #C9D6C4!important}
-.goku-card.safety,.goku-preview,.goku-disc-hero{background:rgba(143,169,152,.10)!important;border-color:#D3DCCB!important}
-.goku-card-header{border-color:#E1E8DA!important}.goku-toggle-row{border-color:#E7ECE1!important}.goku-toggle-lbl{color:#33584A!important}
-.goku-switch-slider{background:rgba(90,120,100,.25)!important}.goku-switch input:checked + .goku-switch-slider{background:#5B8570!important}
-.goku-input-group label{color:#72857A!important}.goku-input-group label i{color:#7FA38E!important}
-.goku-input-group input{background:rgba(255,255,255,.85)!important;border:1px solid #C9D6C4!important;color:#24473A!important}
-.goku-input-group input:focus{border-color:#7FA38E!important;box-shadow:0 0 0 3px rgba(127,163,142,.22)!important}
-.goku-preview{color:#5C7268!important}.goku-preview b{color:#2E5A47!important}
-.goku-disc-icon,.goku-modal-icon.warn,.goku-modal-title{color:#3E6B57!important}.goku-disc-title{color:#2E5A47!important}.goku-disc-sub,.goku-disc-item-text{color:#72857A!important}.goku-disc-item{border-color:#E1E8DA!important}.goku-disc-item i{color:#7FA38E!important}.goku-disc-item-text b{color:#2E5A47!important}
-.goku-nav{background:#EFF3EA!important;border-top:1px solid #D3DCCB!important}
-.goku-nav-item svg,.goku-nav-item span{fill:#8AA294!important;color:#8AA294!important}
-.goku-nav-item.active{background:rgba(127,163,142,.18)!important}.goku-nav-item.active svg{fill:#2E5A47!important}.goku-nav-item.active span{color:#2E5A47!important}
-.goku-modal{background:linear-gradient(160deg,#FCFAF4,#F0F2E8)!important;color:#24473A!important;border:1px solid #C9D6C4!important;box-shadow:0 22px 55px rgba(70,95,80,.32)!important}
-.goku-modal-text{color:#5C7268!important}.goku-modal-text b{color:#2E5A47!important}
-.goku-modal-overlay{background:rgba(52,74,63,.45)!important}.goku-modal-btn.cancel{background:rgba(255,255,255,.8)!important;color:#5C7268!important;border:1px solid #D3DCCB!important}
-#goku-backdrop{background:rgba(52,74,63,.40)!important}
-.goku-toast.win{background:linear-gradient(145deg,rgba(246,250,244,.98),rgba(232,242,234,.97))!important;border:1.5px solid #7FA38E!important;box-shadow:0 22px 50px rgba(70,95,80,.35)!important}
-.goku-toast.loss{background:linear-gradient(145deg,rgba(252,246,244,.98),rgba(248,234,231,.97))!important;border:1.5px solid rgba(192,91,91,.55)!important;box-shadow:0 22px 50px rgba(120,80,75,.32)!important}
-.goku-toast.info{background:linear-gradient(145deg,rgba(250,250,244,.98),rgba(240,243,233,.97))!important;border:1.5px solid #A9BFA9!important;box-shadow:0 22px 50px rgba(70,95,80,.32)!important}
-.goku-toast-icon{border:2px solid rgba(127,163,142,.55)!important}
-.goku-toast.win .goku-toast-title{color:#2F7D6B!important}.goku-toast.loss .goku-toast-title{color:#B05050!important}.goku-toast.info .goku-toast-title{color:#3E6B57!important}
-.goku-toast.win .goku-toast-amount{color:#2F7D6B!important;text-shadow:none!important}.goku-toast.loss .goku-toast-amount{color:#B05050!important;text-shadow:none!important}
-.goku-toast-desc{color:#5C7268!important}.goku-toast-time{color:#93A89B!important}
-.goku-toast.win .goku-streak-chip{background:rgba(127,163,142,.18)!important;color:#2E5A47!important;border:1px solid #7FA38E!important}
-.goku-toast.loss .goku-streak-chip{background:rgba(143,169,152,.16)!important;color:#3E6B57!important;border:1px solid #A9BFA9!important}
-.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#A9BFA9,#2F7D6B)!important}
-.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,#C9D6C4,#7FA38E)!important}
+.goku-hero{background:linear-gradient(150deg,rgba(255,240,230,.09),rgba(201,138,107,.08))!important;border:1px solid rgba(227,192,143,.32)!important;box-shadow:0 8px 24px rgba(20,5,10,.16)!important}
+.goku-hero-period-lbl,.goku-quick-lbl,.goku-info-lbl,.goku-acc-lbl,.goku-log-period,.goku-toggle-lbl small{color:#C4A39B!important}
+.goku-hero-period-val,.goku-sec-title,.goku-card-title,.goku-acc-big,.goku-log-period b{color:#EFD9B4!important}
+.goku-hero-timer{background:linear-gradient(135deg,#EBC98F,#C98A6B)!important;color:#2B0F16!important;box-shadow:0 5px 16px rgba(91,133,112,.35)!important}
+#goku-pred.big{color:#EBC98F!important;text-shadow:0 0 22px rgba(235,201,143,.35)}
+#goku-pred.small{color:#8FD0C2!important;text-shadow:0 0 22px rgba(127,200,169,.30)}
+#goku-pred.waiting{color:#A9827A!important;text-shadow:none}
+.goku-die{background:linear-gradient(145deg,#FFFFFF,#E4EBDD)!important;color:#EFD9B4!important;box-shadow:0 6px 18px rgba(20,5,10,.30)!important}
+.goku-quick-card,.goku-info-card,.goku-hist-card,.goku-card,.goku-log-card,.goku-balance-strip{background:rgba(255,240,230,.06)!important;border:1px solid rgba(227,192,143,.22)!important;box-shadow:0 4px 14px rgba(20,5,10,.12)!important;color:#F5EAD9!important}
+.goku-quick-card.total{color:#EFD9B4!important}.goku-quick-card.win{color:#8FD0C2!important}.goku-quick-card.loss{color:#E59A9A!important}.goku-quick-card.profit{color:#8FD0C2!important}
+.goku-info-icon.money{background:rgba(235,201,143,.16)!important;color:#EBC98F!important}.goku-info-icon.profit{background:rgba(127,200,169,.14)!important;color:#8FD0C2!important}
+.goku-info-val.gold{color:#EBC98F!important}.goku-info-val.green{color:#8FD0C2!important}.goku-info-val.red{color:#E59A9A!important}
+.goku-history-balls .goku-log-ball:first-child{box-shadow:0 0 0 2px rgba(227,192,143,.95),0 0 14px rgba(227,192,143,.55),inset -3px -5px 8px rgba(0,0,0,.30)!important}
+.goku-slot-strip{background:rgba(227,192,143,.12)!important;border:1px solid rgba(227,192,143,.38)!important}
+.goku-slot-head{color:#C98A6B!important}.goku-slot-head #goku-slot-val{color:#EFD9B4!important}
+.goku-slot-strip.active{border-color:#D9A679!important;background:rgba(217,166,121,.16)!important}
+.goku-slot-strip.active .goku-slot-head{color:#E8CCA3!important}.goku-slot-strip.active #goku-slot-val{color:#8FD0C2!important}
+.goku-slot-bar{background:rgba(20,5,10,.14)!important}
+.goku-slot-fill{background:linear-gradient(90deg,#D9B98A,#D9A679)!important}
+.goku-slot-strip.active .goku-slot-fill{background:linear-gradient(90deg,#6FB8A6,#8FD0C2)!important}
+.goku-slot-chip{background:rgba(255,240,230,.06)!important;border:1px solid rgba(227,192,143,.32)!important;color:#C4A39B!important}
+.goku-slot-chip b{color:#C98A6B!important}
+.goku-slot-chip.active{background:rgba(217,166,121,.22)!important;border-color:#D9A679!important;color:#EFD9B4!important;box-shadow:0 0 14px rgba(227,192,143,.40)!important}
+.goku-slot-chip.active b{color:#8FD0C2!important}
+.goku-slot-chip.done{opacity:.45!important}.goku-slot-chip.done b{color:#A9827A!important}
+.goku-modes{background:rgba(227,192,143,.14)!important;border:1px solid rgba(227,192,143,.38)!important}
+.goku-mode-btn,.goku-mode-btn.active{background:linear-gradient(135deg,#EBC98F,#C98A6B)!important;color:#2B0F16!important}
+.goku-util-btn{border:1px solid rgba(227,192,143,.38)!important;background:rgba(255,240,230,.08)!important;color:#E8CCA3!important}
+#goku-demo-btn{border-color:rgba(229,154,154,.5)!important;color:#E8A3A3!important}
+#goku-demo-btn.on{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important;box-shadow:0 0 14px rgba(229,154,154,.45)!important}
+.goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#EBC98F,#C98A6B)!important;color:#2B0F16!important;box-shadow:0 10px 24px rgba(74,122,99,.35)!important}
+.goku-start-btn:not(.running)::after{border-color:rgba(217,166,121,.85)!important}
+.goku-start-btn.running{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important}
+@keyframes gokuStopPulse{0%,100%{box-shadow:0 10px 24px rgba(196,91,107,.35)}50%{box-shadow:0 10px 36px rgba(196,91,107,.65)}}
+.goku-status-line{color:#C4A39B!important}.goku-status-line i{color:#D9A679!important}
+.goku-acc-stat{background:rgba(255,240,230,.06)!important}.goku-acc-stat-lbl{color:#C4A39B!important}
+.goku-acc-ring .bg{stroke:rgba(20,5,10,.16)!important}
+.goku-log-card.win{background:rgba(127,200,169,.08)!important;border-color:rgba(127,200,169,.35)!important}.goku-log-card.loss{background:rgba(229,154,154,.08)!important;border-color:rgba(229,154,154,.35)!important}
+.goku-log-pred.big{background:rgba(235,201,143,.16)!important;color:#EBC98F!important}.goku-log-pred.small{background:rgba(127,200,169,.12)!important;color:#8FD0C2!important}
+.goku-log-pred.even{background:rgba(127,200,169,.12)!important;color:#8FD0C2!important}.goku-log-pred.odd{background:rgba(229,154,154,.12)!important;color:#E8A3A3!important}
+.tag-pending{background:rgba(227,192,143,.16)!important;color:#C4A39B!important}
+.goku-sec-title::before{background:#D9A679!important}.goku-sec-title .badge{background:rgba(227,192,143,.16)!important;color:#E8CCA3!important;border:1px solid rgba(227,192,143,.38)!important}
+.goku-card.safety,.goku-preview,.goku-disc-hero{background:rgba(227,192,143,.10)!important;border-color:rgba(227,192,143,.32)!important}
+.goku-card-header{border-color:rgba(227,192,143,.20)!important}.goku-toggle-row{border-color:rgba(227,192,143,.16)!important}.goku-toggle-lbl{color:#EAD9C8!important}
+.goku-switch-slider{background:rgba(20,5,10,.25)!important}.goku-switch input:checked + .goku-switch-slider{background:#C98A6B!important}
+.goku-input-group label{color:#C4A39B!important}.goku-input-group label i{color:#D9A679!important}
+.goku-input-group input{background:rgba(0,0,0,.28)!important;border:1px solid rgba(227,192,143,.38)!important;color:#F5EAD9!important}
+.goku-input-group input:focus{border-color:#D9A679!important;box-shadow:0 0 0 3px rgba(217,166,121,.22)!important}
+.goku-preview{color:#D8BBAE!important}.goku-preview b{color:#EFD9B4!important}
+.goku-disc-icon,.goku-modal-icon.warn,.goku-modal-title{color:#E8CCA3!important}.goku-disc-title{color:#EFD9B4!important}.goku-disc-sub,.goku-disc-item-text{color:#C4A39B!important}.goku-disc-item{border-color:rgba(227,192,143,.20)!important}.goku-disc-item i{color:#D9A679!important}.goku-disc-item-text b{color:#EFD9B4!important}
+.goku-nav{background:#2B0F16!important;border-top:1px solid rgba(227,192,143,.32)!important}
+.goku-nav-item svg,.goku-nav-item span{fill:#B08D84!important;color:#B08D84!important}
+.goku-nav-item.active{background:rgba(217,166,121,.18)!important}.goku-nav-item.active svg{fill:#EFD9B4!important}.goku-nav-item.active span{color:#EFD9B4!important}
+.goku-modal{background:linear-gradient(160deg,#421A28,#2B0F16)!important;color:#F5EAD9!important;border:1px solid rgba(227,192,143,.38)!important;box-shadow:0 22px 55px rgba(15,3,8,.32)!important}
+.goku-modal-text{color:#D8BBAE!important}.goku-modal-text b{color:#EFD9B4!important}
+.goku-modal-overlay{background:rgba(20,5,10,.45)!important}.goku-modal-btn.cancel{background:rgba(255,240,230,.08)!important;color:#D8BBAE!important;border:1px solid rgba(227,192,143,.32)!important}
+#goku-backdrop{background:rgba(20,5,10,.40)!important}
+.goku-toast.win{background:linear-gradient(145deg,rgba(52,24,32,.98),rgba(38,16,24,.97))!important;border:1.5px solid #D9A679!important;box-shadow:0 22px 50px rgba(15,3,8,.35)!important}
+.goku-toast.loss{background:linear-gradient(145deg,rgba(58,22,30,.98),rgba(42,15,22,.97))!important;border:1.5px solid rgba(229,154,154,.55)!important;box-shadow:0 22px 50px rgba(15,3,8,.32)!important}
+.goku-toast.info{background:linear-gradient(145deg,rgba(54,26,34,.98),rgba(40,17,25,.97))!important;border:1.5px solid #D9B98A!important;box-shadow:0 22px 50px rgba(15,3,8,.32)!important}
+.goku-toast-icon{border:2px solid rgba(217,166,121,.55)!important}
+.goku-toast.win .goku-toast-title{color:#8FD0C2!important}.goku-toast.loss .goku-toast-title{color:#E8A3A3!important}.goku-toast.info .goku-toast-title{color:#E8CCA3!important}
+.goku-toast.win .goku-toast-amount{color:#8FD0C2!important;text-shadow:none!important}.goku-toast.loss .goku-toast-amount{color:#E8A3A3!important;text-shadow:none!important}
+.goku-toast-desc{color:#D8BBAE!important}.goku-toast-time{color:#A9827A!important}
+.goku-toast.win .goku-streak-chip{background:rgba(217,166,121,.18)!important;color:#EFD9B4!important;border:1px solid #D9A679!important}
+.goku-toast.loss .goku-streak-chip{background:rgba(227,192,143,.16)!important;color:#E8CCA3!important;border:1px solid #D9B98A!important}
+.goku-toast.win .goku-toast-progress{background:linear-gradient(90deg,#D9B98A,#8FD0C2)!important}
+.goku-toast.info .goku-toast-progress{background:linear-gradient(90deg,rgba(227,192,143,.38),#D9A679)!important}
 #goku-panel.goku-royal-pulse{animation:gokuRoyalPulseSage 1.6s ease-in-out}
-@keyframes gokuRoyalPulseSage{0%,100%{box-shadow:0 22px 55px rgba(70,95,80,.28)}30%,65%{box-shadow:0 22px 55px rgba(70,95,80,.32),0 0 0 2px #8FA998,0 0 50px rgba(122,155,134,.55)}}
-.goku-royal-sweep::before{background:linear-gradient(105deg,transparent,rgba(201,214,196,.35),rgba(143,169,152,.5),rgba(201,214,196,.35),transparent)!important}
-.goku-royal-sweep::after{box-shadow:inset 0 0 110px 30px rgba(143,169,152,.40)!important}
+@keyframes gokuRoyalPulseSage{0%,100%{box-shadow:0 22px 55px rgba(15,3,8,.28)}30%,65%{box-shadow:0 22px 55px rgba(15,3,8,.32),0 0 0 2px #E3C08F,0 0 50px rgba(227,192,143,.55)}}
+.goku-royal-sweep::before{background:linear-gradient(105deg,transparent,rgba(232,201,160,.35),rgba(227,192,143,.5),rgba(232,201,160,.35),transparent)!important}
+.goku-royal-sweep::after{box-shadow:inset 0 0 110px 30px rgba(227,192,143,.40)!important}
 `;
         document.head.appendChild(style);
 
