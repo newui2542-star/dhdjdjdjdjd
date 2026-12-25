@@ -846,14 +846,16 @@ javascript:(function(){
         // ===================================================
         const SLOT_LOGIC_A = [[496, 513], [69, 84], [770, 786]];
         const SLOT_LOGIC_B = [[4, 19], [185, 200]];
-        const SLOT_K3 = [[461,476],[523,529],[832,846],[871,876],[882,891],[935,940],[953,958]];
+        const SLOT_K3_A = [[461,476],[523,529],[832,846],[882,891],[953,958]];
+        const SLOT_K3_B = [[602,612],[875,881],[934,943],[990,1000]];
+        const SLOT_K3 = [[461,476],[523,529],[602,612],[832,846],[875,881],[882,891],[934,943],[953,958],[990,1000]];
         function currentSlots() {
             return currentGame === 'K3' ? SLOT_K3 : [[4,19],[69,84],[185,200],[496,513],[770,786]];
         }
         function renderSlotChips() {
             const cal = document.getElementById('goku-slot-cal');
             if (!cal) return;
-            const pad3 = n => String(n).padStart(3, '0');
+            const pad3 = n => String(n % 1000).padStart(3, '0');
             cal.style.gridTemplateColumns = currentGame === 'K3' ? 'repeat(4,1fr)' : 'repeat(3,1fr)';
             cal.innerHTML = currentSlots().map(r =>
                 `<div class="goku-slot-chip" data-s="${r[0]}" data-e="${r[1]}"><b>${pad3(r[0])}–${pad3(r[1])}</b></div>`).join('');
@@ -869,8 +871,14 @@ javascript:(function(){
             const last3 = periodLast3(periodStr);
             if (isNaN(last3)) return null;
             if (currentGame === 'K3') {
-                if (k3DemoMode) return 'K3'; // DEMO: har period prediction + auto bet
-                return SLOT_K3.some(r => last3 >= r[0] && last3 <= r[1]) ? 'K3' : null;
+                let minute = parseInt(String(periodStr).slice(-4), 10);
+                if (isNaN(minute) || minute < 1 || minute > 1440) minute = last3 === 0 ? 1000 : last3;
+                const inB = SLOT_K3_B.some(r => minute >= r[0] && minute <= r[1]);
+                const inA = SLOT_K3_A.some(r => minute >= r[0] && minute <= r[1]);
+                if (k3DemoMode) return inA && !inB ? 'K3A' : 'K3B'; // DEMO: slot limit OFF, A range me A warna B
+                if (inB) return 'K3B';
+                if (inA) return 'K3A';
+                return null;
             }
             if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
             if (SLOT_LOGIC_B.some(r => last3 >= r[0] && last3 <= r[1])) return 'B';
@@ -884,7 +892,7 @@ javascript:(function(){
         function slotPredict(periodStr, history) {
             const logic = slotLogicOf(periodStr);
             if (!logic) return null;
-            if (logic === 'K3') {
+            if (logic === 'K3A' || logic === 'K3B') {
                 if (!history || history.length < 2) return null;
                 const prev1 = history[0], prev2 = history[1]; // prev1 = period-1, prev2 = period-2
                 // Dono previous period exact hone chahiye, warna data purana/galat hai -> no prediction
@@ -894,12 +902,24 @@ javascript:(function(){
                 } catch (e) { return null; }
                 const sum1 = Number(prev1.number), sum2 = Number(prev2.number);
                 if (!(sum1 >= 3 && sum1 <= 18) || !(sum2 >= 3 && sum2 <= 18)) return null;
+                if (logic === 'K3B') {
+                    // Logic B: dono sum + karo, single digit tak + karte raho,
+                    // final digit Even -> EVEN, Odd -> ODD (example 13+7=20->2 EVEN)
+                    const total = sum1 + sum2;
+                    let digit = total;
+                    while (digit > 9) digit = String(digit).split('').reduce((a, d) => a + Number(d), 0);
+                    return {
+                        bs: digit % 2 === 0 ? 'EVEN' : 'ODD',
+                        logic: 'K3B', digit: digit,
+                        calc: sum1 + '+' + sum2 + '=' + total + '→' + digit
+                    };
+                }
                 const product = sum1 * sum2;
                 let digit = product;
                 while (digit > 9) digit = String(digit).split('').reduce((a, d) => a + Number(d), 0);
                 return {
                     bs: digit <= 4 ? 'SMALL' : 'BIG',
-                    logic: 'K3', digit: digit,
+                    logic: 'K3A', digit: digit,
                     calc: sum1 + '×' + sum2 + '=' + product + '→' + digit
                 };
             }
@@ -993,7 +1013,7 @@ javascript:(function(){
             }
             const st = slotStatus(lastPeriodFetched);
             if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
-            const pad3 = n => String(n).padStart(3, '0');
+            const pad3 = n => String(n % 1000).padStart(3, '0');
             if (st.active) {
                 strip.className = 'goku-slot-strip active';
                 lbl.innerText = '🎯 SLOT ACTIVE ' + pad3(st.start) + '–' + pad3(st.end);
@@ -1070,7 +1090,7 @@ javascript:(function(){
 
             currentPredictionObj = { size: result.bs, bigCount: result.bigCount, logic: result.logic, calc: result.calc };
             pEl.innerHTML = result.bs;
-            pEl.className = result.bs === 'BIG' ? 'big' : 'small';
+            pEl.className = (result.bs === 'BIG' || result.bs === 'EVEN') ? 'big' : 'small';
             const announceKey = currentGame + ':' + lastPeriodFetched;
             if (announceKey !== lastAnnouncedKey) {
                 lastAnnouncedKey = announceKey;
@@ -1562,7 +1582,10 @@ javascript:(function(){
             const actualNum = parseInt(lastIssueData.number);
             const actualSize = lastIssueData.size;
             const predSize = pendingPredSize || (currentPredictionObj && currentPredictionObj.size);
-            const isWin = (predSize === actualSize);
+            const actualParity = actualNum % 2 === 0 ? 'EVEN' : 'ODD';
+            const isWin = (predSize === 'EVEN' || predSize === 'ODD')
+                ? (predSize === actualParity)
+                : (predSize === actualSize);
 
             stats.total++;
             const winLevel = pendingAmt ? pendingLevel : currentLevel;
@@ -1597,7 +1620,7 @@ javascript:(function(){
             const logFound = predictionLogs.find(l => l.period === activeBetPending);
             if (logFound) {
                 logFound.number = actualNum;
-                logFound.result = actualSize;
+                logFound.result = (predSize === 'EVEN' || predSize === 'ODD') ? actualParity : actualSize;
                 logFound.status = totalProfitThisRound > 0 ? 'WIN' : 'LOSS';
             }
             activeBetPending = false;
@@ -1736,8 +1759,11 @@ javascript:(function(){
                 slip = slip.parentElement;
             }
             const slipText = ((slip && slip.innerText) || '').toUpperCase();
-            const wrongPick = /\bEVEN\b/.test(slipText) || /\bODD\b/.test(slipText);
-            const rightPick = new RegExp('\\b' + targetVal.toUpperCase() + '\\b').test(slipText);
+            const targetLabel = targetVal.toUpperCase();
+            const wrongPick = ['SMALL', 'BIG', 'EVEN', 'ODD']
+                .filter(l => l !== targetLabel)
+                .some(l => new RegExp('\\b' + l + '\\b').test(slipText));
+            const rightPick = new RegExp('\\b' + targetLabel + '\\b').test(slipText);
             if (wrongPick || !rightPick || !inputField) {
                 // Slip band karne ki koshish, confirm bilkul nahi
                 const cancelEl = slip && Array.from(slip.querySelectorAll('button, div, span')).find(el =>
