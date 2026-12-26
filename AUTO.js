@@ -1613,6 +1613,8 @@ javascript:(function(){
                 try { localStorage.setItem('rdx_manual_balance', String(manualBalance)); } catch (e) {}
                 const balEl2 = document.getElementById('goku-bal-val');
                 if (balEl2) balEl2.innerText = "₹" + currentBalance.toFixed(2) + " ✍️";
+                const manInp = document.getElementById('goku-manual-input');
+                if (manInp && document.activeElement !== manInp) manInp.value = manualBalance.toFixed(2);
                 updateLevelsPreview();
             }
 
@@ -1762,7 +1764,7 @@ javascript:(function(){
             const confirmEl = pool.filter(el => !pool.some(o => o !== el && el.contains(o))).pop() || pool[pool.length - 1];
             let slip = confirmEl, inputField = null;
             for (let i = 0; i < 10 && slip; i++) {
-                const inp = slip.querySelector && slip.querySelector('input[type="number"], input[type="tel"], input[type="text"], .van-field__control');
+                const inp = slip.querySelector && Array.from(slip.querySelectorAll('input[type="number"], input[type="tel"], input[type="text"], .van-field__control')).find(el => !el.closest('#goku-app-root'));
                 const hasCancel = slip.querySelector && Array.from(slip.querySelectorAll('button, div, span, li, a')).some(el =>
                     el.innerText && el.innerText.trim().toLowerCase() === 'cancel');
                 if (inp && hasCancel) { inputField = inp; break; }
@@ -1837,7 +1839,7 @@ javascript:(function(){
                 await new Promise(r => setTimeout(r, 600));
                 if (!isBotRunning) return;
 
-                const inputField = document.querySelector('input[type="number"], input[type="tel"], input[type="text"], .van-field__control');
+                const inputField = Array.from(document.querySelectorAll('input[type="number"], input[type="tel"], input[type="text"], .van-field__control')).find(el => !el.closest('#goku-app-root')); // panel ka manual-balance input kabhi nahi
                 if (inputField) {
                     try {
                         const nativeSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
