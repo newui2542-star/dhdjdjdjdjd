@@ -437,6 +437,11 @@ javascript:(function(){
 #goku-pred.goku-pred-pop{animation:gokuPredPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes gokuPredPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
 .goku-util-row{display:flex;gap:6px;margin-top:8px}
+.goku-manual-bal{display:flex;gap:6px;margin-top:8px;align-items:center}
+.goku-manual-bal input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid rgba(227,192,143,.38);background:rgba(0,0,0,.25);color:#F5EAD9;font-weight:800;font-size:13px;outline:none}
+.goku-manual-bal input::placeholder{color:rgba(245,234,217,.45);font-weight:600}
+.goku-manual-bal button{padding:9px 12px;border-radius:10px;border:1px solid rgba(227,192,143,.38);background:rgba(227,192,143,.14);color:#EBC98F;font-weight:900;font-size:11px;cursor:pointer}
+.goku-manual-bal button.on{background:linear-gradient(135deg,#EBC98F,#C98A6B);color:#2B0F16}
 .goku-util-btn{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:rgba(255,255,255,.05);color:#f5d67b;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:.6px;cursor:pointer}
 .goku-util-btn.off{opacity:.45}
 .goku-slot-strip{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.28)}
@@ -665,6 +670,12 @@ javascript:(function(){
                             </div>
                         </div>
 
+                        <div class="goku-manual-bal">
+                            <input id="goku-manual-input" type="number" inputmode="decimal" placeholder="✍️ Apna balance type karo (₹)">
+                            <button id="goku-manual-set">SET</button>
+                            <button id="goku-manual-auto">AUTO</button>
+                        </div>
+
                         <div class="goku-mode-row">
                             <div class="goku-modes">
                                 <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60" data-game="WINGO">WINGO 1 MIN</button>
@@ -835,7 +846,8 @@ javascript:(function(){
         let isBotRunning = false;
         let isAutoScale = false, autoScaleLevels = 5, fixedBaseBet = 10, martingaleMultiplier = 2, maxLevelsAllowed = 5;
         let currentLevel = 0, currentBalance = 0, betLevelsArray = [];
-        let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
+        let ladderBaseBalance = 0;
+        let manualBalanceMode = false, manualBalance = 0; // user khud balance type kare to page se nahi padhega // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let currentGame = "WINGO";
         let latestHistoryData = [];
@@ -1320,6 +1332,12 @@ javascript:(function(){
         }
 
         function updateBalance() {
+            if (manualBalanceMode) {
+                currentBalance = manualBalance;
+                const balEl = document.getElementById('goku-bal-val');
+                if (balEl) balEl.innerText = "₹" + currentBalance.toFixed(2) + " ✍️";
+                return;
+            }
             const e = document.querySelector('.Wallet__C-balance-l1 div, .balance-amount, #balance, .balance, .money');
             let v = e ? e.innerText.replace(/[^\d.]/g,'') : "0.00";
             if (!parseFloat(v)) {
@@ -1588,6 +1606,15 @@ javascript:(function(){
                 if (currentLevel >= maxLevelsAllowed) currentLevel = 0;
             }
             stats.profit += totalProfitThisRound;
+            if (manualBalanceMode) {
+                manualBalance = Math.max(0, manualBalance + totalProfitThisRound);
+                currentBalance = manualBalance;
+                if (currentBalance > ladderBaseBalance) ladderBaseBalance = currentBalance;
+                try { localStorage.setItem('rdx_manual_balance', String(manualBalance)); } catch (e) {}
+                const balEl2 = document.getElementById('goku-bal-val');
+                if (balEl2) balEl2.innerText = "₹" + currentBalance.toFixed(2) + " ✍️";
+                updateLevelsPreview();
+            }
 
             if (totalProfitThisRound > 0) {
                 stats.currentStreak = stats.currentStreak > 0 ? stats.currentStreak + 1 : 1;
@@ -1979,6 +2006,52 @@ javascript:(function(){
                 }
             } catch (e) {}
         }, 3000);
+
+        // ===== MANUAL BALANCE =====
+        function setManualBalance(val) {
+            manualBalanceMode = true;
+            manualBalance = Math.max(0, val);
+            currentBalance = manualBalance;
+            ladderBaseBalance = manualBalance; // level amounts isi balance se banenge
+            currentLevel = 0;
+            lastBalVal = -1;
+            try {
+                localStorage.setItem('rdx_manual_balance', String(manualBalance));
+                localStorage.setItem('rdx_manual_mode', '1');
+            } catch (e) {}
+            document.getElementById('goku-manual-set').classList.add('on');
+            document.getElementById('goku-manual-auto').classList.remove('on');
+            updateBalance();
+            updateLevelsPreview();
+            const lv = generateBetLevels();
+            showToast('info', '✍️ BALANCE SET', '₹' + manualBalance.toFixed(2) + ' — L1 ₹' + lv[0] + ' / L2 ₹' + lv[1] + ' / L3 ₹' + lv[2] + ' / L4 ₹' + lv[3]);
+        }
+        document.getElementById('goku-manual-set').onclick = () => {
+            const inp = document.getElementById('goku-manual-input');
+            const val = parseFloat(inp.value);
+            if (!val || val <= 0) { showToast('info', '⚠️ BALANCE LIKHO', 'Pehle apna current balance type karo, jaise 1000'); return; }
+            setManualBalance(val);
+        };
+        document.getElementById('goku-manual-auto').onclick = () => {
+            manualBalanceMode = false;
+            ladderBaseBalance = 0;
+            currentLevel = 0;
+            lastBalVal = -1;
+            try { localStorage.setItem('rdx_manual_mode', '0'); } catch (e) {}
+            document.getElementById('goku-manual-set').classList.remove('on');
+            document.getElementById('goku-manual-auto').classList.add('on');
+            updateBalance();
+            showToast('info', '🔄 AUTO BALANCE', 'Ab balance page se padha jayega');
+        };
+        try {
+            if (localStorage.getItem('rdx_manual_mode') === '1') {
+                const savedBal = parseFloat(localStorage.getItem('rdx_manual_balance'));
+                if (savedBal > 0) {
+                    document.getElementById('goku-manual-input').value = savedBal;
+                    setManualBalance(savedBal);
+                }
+            }
+        } catch (e) {}
 
         // ===== INIT =====
         startLiveClock();
