@@ -439,8 +439,6 @@ javascript:(function(){
 .goku-util-row{display:flex;gap:6px;margin-top:8px}
 .goku-util-btn{flex:1;padding:8px 4px;border-radius:10px;border:1px solid rgba(212,175,55,.35);background:rgba(255,255,255,.05);color:#f5d67b;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:.6px;cursor:pointer}
 .goku-util-btn.off{opacity:.45}
-#goku-demo-btn{display:none;border-color:rgba(255,71,87,.55);color:#ff8b96}
-#goku-demo-btn.on{background:linear-gradient(135deg,#ff4757,#c81e2b);color:#fff;box-shadow:0 0 16px rgba(255,71,87,.55)}
 .goku-slot-strip{margin-top:9px;padding:8px 10px;border-radius:12px;background:rgba(212,175,55,.07);border:1px solid rgba(212,175,55,.28)}
 .goku-slot-head{display:flex;justify-content:space-between;align-items:center;font-family:'Space Grotesk',sans-serif;font-size:10px;font-weight:900;letter-spacing:1px;color:#c8b26a;margin-bottom:6px}
 .goku-slot-head #goku-slot-val{color:#f5d67b;font-size:11px}
@@ -549,8 +547,6 @@ javascript:(function(){
 .goku-modes{background:rgba(227,192,143,.14)!important;border:1px solid rgba(227,192,143,.38)!important}
 .goku-mode-btn,.goku-mode-btn.active{background:linear-gradient(135deg,#EBC98F,#C98A6B)!important;color:#2B0F16!important}
 .goku-util-btn{border:1px solid rgba(227,192,143,.38)!important;background:rgba(255,240,230,.08)!important;color:#E8CCA3!important}
-#goku-demo-btn{border-color:rgba(229,154,154,.5)!important;color:#E8A3A3!important}
-#goku-demo-btn.on{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important;box-shadow:0 0 14px rgba(229,154,154,.45)!important}
 .goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#EBC98F,#C98A6B)!important;color:#2B0F16!important;box-shadow:0 10px 24px rgba(74,122,99,.35)!important}
 .goku-start-btn:not(.running)::after{border-color:rgba(217,166,121,.85)!important}
 .goku-start-btn.running{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important}
@@ -682,7 +678,6 @@ javascript:(function(){
 
                         <div class="goku-util-row">
                             <button class="goku-util-btn" id="goku-copy-btn">📋 COPY SIGNAL</button>
-                            <button class="goku-util-btn" id="goku-demo-btn">🧪 DEMO OFF</button>
                         </div>
 
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
@@ -828,8 +823,6 @@ javascript:(function(){
                 if (periodEl) periodEl.innerText = '—';
                 const statusEl = document.getElementById('goku-status-txt');
                 if (statusEl) statusEl.innerText = 'RDX: ' + newGame + ' SYNC...';
-                k3DemoMode = false; // demo sirf K3 ke liye, mode badalte hi OFF
-                refreshDemoBtn();
                 renderSlotChips();
                 prevSlotActive = null;
                 updateSlotStrip();
@@ -844,7 +837,6 @@ javascript:(function(){
         let ladderBaseBalance = 0; // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let currentGame = "WINGO"; // WINGO ya K3 — mode button se badalta hai
-        let k3DemoMode = false; // DEMO: K3 slot limit OFF (sirf auto-bet test ke liye, baad me hatana hai)
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
         let pendingPredSize = null, pendingAmt = 0, pendingLevel = 0, lastBetPeriod = "";
@@ -909,7 +901,6 @@ javascript:(function(){
                 if (isNaN(minute) || minute < 1 || minute > 1440) minute = last3 === 0 ? 1000 : last3;
                 const inB = SLOT_K3_B.some(r => minute >= r[0] && minute <= r[1]);
                 const inA = SLOT_K3_A.some(r => minute >= r[0] && minute <= r[1]);
-                if (k3DemoMode) return inA && !inB ? 'K3A' : 'K3B'; // DEMO: slot limit OFF, A range me A warna B
                 if (inB) return 'K3B';
                 if (inA) return 'K3A';
                 return null;
@@ -1034,16 +1025,6 @@ javascript:(function(){
             const val = document.getElementById('goku-slot-val');
             const fill = document.getElementById('goku-slot-fill');
             if (!strip || !lbl || !val || !fill) return;
-            if (currentGame === 'K3' && k3DemoMode) {
-                strip.className = 'goku-slot-strip active';
-                lbl.innerText = '🧪 DEMO MODE — SLOT LIMIT OFF';
-                val.innerText = 'Har period bet lagega';
-                fill.style.width = '100%';
-                const calD = document.getElementById('goku-slot-cal');
-                if (calD) calD.querySelectorAll('.goku-slot-chip').forEach(c => c.className = 'goku-slot-chip active');
-                prevSlotActive = true;
-                return;
-            }
             const st = slotStatus(lastPeriodFetched);
             if (!st) { lbl.innerText = '⏳ NEXT SLOT'; val.innerText = '—'; fill.style.width = '0%'; strip.className = 'goku-slot-strip'; return; }
             const pad3 = n => String(n % 1000).padStart(3, '0');
@@ -1905,7 +1886,7 @@ javascript:(function(){
             }, 700);
         }
 
-        // ===== COPY SIGNAL (feature 7) + DEMO BUTTON =====
+        // ===== COPY SIGNAL (feature 7) =====
         document.getElementById('goku-copy-btn').onclick = async () => {
             if (!currentPredictionObj || !lastPeriodFetched) {
                 showToast('info', '📋 SIGNAL NAHI HAI', 'Pehle prediction aane do');
@@ -1940,36 +1921,6 @@ javascript:(function(){
                 ta.remove();
             }
         };
-        function refreshDemoBtn() {
-            const btn = document.getElementById('goku-demo-btn');
-            if (!btn) return;
-            btn.style.display = currentGame === 'K3' ? 'block' : 'none';
-            btn.innerText = k3DemoMode ? '🧪 DEMO ON' : '🧪 DEMO OFF';
-            btn.classList.toggle('on', k3DemoMode);
-        }
-        document.getElementById('goku-demo-btn').onclick = () => {
-            if (currentGame !== 'K3') return;
-            if (k3DemoMode) {
-                k3DemoMode = false;
-                refreshDemoBtn();
-                slotCache = { period: null, result: null };
-                updatePredictionDisplay();
-                showToast('info', '🧪 DEMO OFF', 'K3 slot limit wapas ON');
-                return;
-            }
-            showModal('🧪 DEMO MODE ON KARUN?',
-                'Demo ON hote hi K3 ki <b>period slot limit hat jayegi</b> — har period prediction banegi aur bot START ho to <b>har minute bet lagega</b>.<br><br>Ye sirf auto-bet test karne ke liye hai. Test ho jaye to DEMO OFF kar dena.',
-                'warn', () => {
-                    k3DemoMode = true;
-                    refreshDemoBtn();
-                    slotCache = { period: null, result: null };
-                    lastAnnouncedKey = '';
-                    updatePredictionDisplay();
-                    showToast('info', '🧪 DEMO ON', 'Slot limit OFF — har period prediction + auto bet');
-                    if (isBotRunning) setTimeout(() => executeAutoBetSequence(), 800);
-                });
-        };
-
         // ===== AUTO BET WATCHDOG =====
         // Period change wala ek hi execute miss ho jaye (API late, slip lock,
         // pending atka) to agla period bhi miss ho jata tha. Ye har 3 sec
@@ -2003,6 +1954,5 @@ javascript:(function(){
         if (!window.__rdxFetchTick) window.__rdxFetchTick = setInterval(fetchApiData, 2500);
         renderHistoryPageUI();
         updateLevelsPreview();
-        updateSafetyBadge();
     }
 })();
