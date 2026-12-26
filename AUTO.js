@@ -267,7 +267,7 @@ javascript:(function(){
 .goku-quick-card.loss{color:#dc6262!important;background:#fff5f5!important;border-color:#f6dada!important}
 .goku-info-icon.money{background:#e6f5ff!important;color:#258bd0!important}.goku-info-icon.profit{background:#e9fbf4!important;color:#159b70!important}
 .goku-info-val.gold{color:#247fba!important}.goku-info-val.green{color:#159b70!important}.goku-info-val.red{color:#dc6262!important}
-.goku-modes{grid-template-columns:repeat(2,1fr)!important;background:#eaf6ff!important;border:1px solid #cde7f8!important;padding:4px!important}
+.goku-modes{grid-template-columns:repeat(3,1fr)!important;background:#eaf6ff!important;border:1px solid #cde7f8!important;padding:4px!important}
 .goku-mode-btn{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important;padding:9px!important;font-size:10px!important;letter-spacing:1px!important}
 .goku-mode-btn.active{background:linear-gradient(135deg,#42b7f0,#287fd0)!important;color:#fff!important}
 .goku-start-btn,.goku-apply-btn,.goku-apply-btn.green,.goku-modal-btn.confirm{background:linear-gradient(135deg,#43b8f1,#287ed0)!important;color:#fff!important;box-shadow:0 5px 15px rgba(40,130,195,.20)!important}
@@ -669,6 +669,7 @@ javascript:(function(){
                             <div class="goku-modes">
                                 <button class="goku-mode-btn active" data-api="WinGo_1M" data-sec="60" data-game="WINGO">WINGO 1 MIN</button>
                                 <button class="goku-mode-btn" data-api="K3_1M" data-sec="60" data-game="K3">K3 1 MIN</button>
+                                <button class="goku-mode-btn" data-api="TrxWinGo_1M" data-sec="60" data-game="TRX">TRX 1 MIN</button>
                             </div>
                             <div class="goku-status-line">
                                 <i class="fa-solid fa-circle"></i>
@@ -875,15 +876,21 @@ javascript:(function(){
         const SLOT_K3_A = [[461,476],[515,530],[832,846],[882,891]];
         const SLOT_K3_B = [[602,612],[870,881],[930,943],[990,1000]];
         const SLOT_K3 = [[461,476],[515,530],[602,612],[832,846],[870,881],[882,891],[930,943],[990,1000]];
+        // TRX 1 MIN: sirf WinGo Logic A, slots Ansari ke diye hue (201-241, 185-242 ke andar hai)
+        const SLOT_TRX = [[185,242],[121,150],[160,180],[201,241]];
+        const SLOT_TRX_ALL = [[121,150],[160,242]];
         function currentSlots() {
-            return currentGame === 'K3' ? SLOT_K3 : [[4,19],[69,84],[185,200],[496,513],[770,786]];
+            if (currentGame === 'K3') return SLOT_K3;
+            if (currentGame === 'TRX') return SLOT_TRX_ALL;
+            return [[4,19],[69,84],[185,200],[496,513],[770,786]];
         }
         function renderSlotChips() {
             const cal = document.getElementById('goku-slot-cal');
             if (!cal) return;
             const pad3 = n => String(n % 1000).padStart(3, '0');
-            cal.style.gridTemplateColumns = currentGame === 'K3' ? 'repeat(4,1fr)' : 'repeat(3,1fr)';
-            cal.innerHTML = currentSlots().map(r =>
+            cal.style.gridTemplateColumns = currentGame === 'K3' ? 'repeat(4,1fr)' : (currentGame === 'TRX' ? 'repeat(2,1fr)' : 'repeat(3,1fr)');
+            const chipRanges = currentGame === 'TRX' ? [[121,150],[160,180],[185,242],[201,241]] : currentSlots();
+            cal.innerHTML = chipRanges.map(r =>
                 `<div class="goku-slot-chip" data-s="${r[0]}" data-e="${r[1]}"><b>${pad3(r[0])}–${pad3(r[1])}</b></div>`).join('');
         }
         let slotCache = { period: null, result: null };
@@ -905,6 +912,7 @@ javascript:(function(){
                 if (inA) return 'K3A';
                 return null;
             }
+            if (currentGame === 'TRX') return SLOT_TRX.some(r => last3 >= r[0] && last3 <= r[1]) ? 'A' : null;
             if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
             if (SLOT_LOGIC_B.some(r => last3 >= r[0] && last3 <= r[1])) return 'B';
             return null;
@@ -1153,6 +1161,9 @@ javascript:(function(){
                 const urls = gameAtStart === 'K3'
                     ? [`https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=${Date.now()}`,
                        `https://draw.ar-lottery01.com/K3/K3_1M/GetHistoryIssuePage.json?ts=`]
+                    : gameAtStart === 'TRX'
+                    ? [`https://draw.ar-lottery01.com/TrxWinGo/TrxWinGo_1M/GetHistoryIssuePage.json?ts=${Date.now()}`,
+                       `https://draw.ar-lottery01.com/TrxWinGo/TrxWinGo_1M/GetHistoryIssuePage.json?ts=`]
                     : [`https://draw.ar-lottery01.com/WinGo/${currentApiMode}/GetHistoryIssuePage.json?_t=${Date.now()}`];
                 let data = null, lastErr = null;
                 for (const url of urls) {
@@ -1814,7 +1825,7 @@ javascript:(function(){
             // history wale "Big" ko button samajh sakta hai — isliye yahi rok do.
             const k3Btns = k3FindButtons();
             const onK3Page = ['SMALL','BIG','EVEN','ODD'].every(l => k3Btns[l] && k3Btns[l].length === 1);
-            if (currentGame === 'WINGO' && onK3Page) {
+            if ((currentGame === 'WINGO' || currentGame === 'TRX') && onK3Page) {
                 showToast('info', '⛔ GALAT MODE', 'Ye K3 page hai — panel me K3 1 MIN select karo, bet nahi laga');
                 return;
             }
@@ -1902,7 +1913,7 @@ javascript:(function(){
             const text =
                 '👑 ' + stylish('RDX ONI AUTO BET') + ' 👑\n' +
                 '━━━━━━━━━━━━━━\n' +
-                (currentGame === 'K3' ? '🎲 𝗚𝗮𝗺𝗲: K3 1 MIN' : '🎡 𝗚𝗮𝗺𝗲: WINGO 1 MIN') + '\n' +
+                (currentGame === 'K3' ? '🎲 𝗚𝗮𝗺𝗲: K3 1 MIN' : currentGame === 'TRX' ? '💎 𝗚𝗮𝗺𝗲: TRX 1 MIN' : '🎡 𝗚𝗮𝗺𝗲: WINGO 1 MIN') + '\n' +
                 '🔢 𝗣𝗲𝗿𝗶𝗼𝗱: ' + lastPeriodFetched + '\n' +
                 '🎯 𝗣𝗿𝗲𝗱𝗶𝗰𝘁𝗶𝗼𝗻: ' + predEmoji + ' ' + stylish(currentPredictionObj.size) + '\n' +
                 '💰 𝗕𝗲𝘁: ₹' + amt + ' (Level ' + (currentLevel + 1) + ')\n' +
