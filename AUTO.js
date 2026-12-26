@@ -437,6 +437,8 @@ javascript:(function(){
 #goku-pred.goku-pred-pop{animation:gokuPredPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes gokuPredPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
 .goku-util-row{display:flex;gap:6px;margin-top:8px}
+#goku-demo-btn{border-color:rgba(229,154,154,.5);color:#E8A3A3}
+#goku-demo-btn.on{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important;box-shadow:0 0 14px rgba(229,154,154,.45)}
 .goku-manual-bal{display:flex;gap:6px;margin-top:8px;align-items:center}
 .goku-manual-bal input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid rgba(227,192,143,.38);background:rgba(0,0,0,.25);color:#F5EAD9;font-weight:800;font-size:13px;outline:none}
 .goku-manual-bal input::placeholder{color:rgba(245,234,217,.45);font-weight:600}
@@ -690,6 +692,7 @@ javascript:(function(){
 
                         <div class="goku-util-row">
                             <button class="goku-util-btn" id="goku-copy-btn">📋 COPY SIGNAL</button>
+                            <button class="goku-util-btn" id="goku-demo-btn">🧪 DEMO OFF</button>
                         </div>
 
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
@@ -850,6 +853,7 @@ javascript:(function(){
         let manualBalanceMode = false, manualBalance = 0; // user khud balance type kare to page se nahi padhega // sabse zyada balance; amounts sirf iske badhne par update honge
         let currentApiMode = "WinGo_1M", maxSeconds = 60, timerWorker;
         let currentGame = "WINGO";
+        let demoMode = false; // DEMO: teeno game ki slot limit OFF (test ke liye)
         let latestHistoryData = [];
         let lastPeriodFetched = "", currentPredictionObj = null, activeBetPending = false;
         let pendingPredSize = null, pendingAmt = 0, pendingLevel = 0, lastBetPeriod = "";
@@ -934,12 +938,14 @@ javascript:(function(){
                 const inA = SLOT_K3_A.some(r => minute >= r[0] && minute <= r[1]);
                 if (inB) return 'K3B';
                 if (inA) return 'K3A';
+                if (demoMode) return 'K3B'; // DEMO: slot ke bahar Logic B
                 return null;
             }
-            if (currentGame === 'TRX') return SLOT_TRX.some(r => last3 >= r[0] && last3 <= r[1]) ? 'A' : null;
-            if (isWinGoNightBlock()) return null; // raat 1-4 AM WinGo band
+            if (currentGame === 'TRX') return (demoMode || SLOT_TRX.some(r => last3 >= r[0] && last3 <= r[1])) ? 'A' : null;
+            if (!demoMode && isWinGoNightBlock()) return null; // raat 1-4 AM WinGo band (DEMO me nahi)
             if (SLOT_LOGIC_A.some(r => last3 >= r[0] && last3 <= r[1])) return 'A';
             if (SLOT_LOGIC_B.some(r => last3 >= r[0] && last3 <= r[1])) return 'B';
+            if (demoMode) return 'A'; // DEMO: slot ke bahar Logic A
             return null;
         }
 
@@ -1058,6 +1064,16 @@ javascript:(function(){
             const val = document.getElementById('goku-slot-val');
             const fill = document.getElementById('goku-slot-fill');
             if (!strip || !lbl || !val || !fill) return;
+            if (demoMode) {
+                strip.className = 'goku-slot-strip active';
+                lbl.innerText = '🧪 DEMO MODE — SLOT LIMIT OFF';
+                val.innerText = 'Har period bet lagega';
+                fill.style.width = '100%';
+                const calD = document.getElementById('goku-slot-cal');
+                if (calD) calD.querySelectorAll('.goku-slot-chip').forEach(c => c.className = 'goku-slot-chip active');
+                prevSlotActive = true;
+                return;
+            }
             if (currentGame === 'WINGO' && isWinGoNightBlock()) {
                 strip.className = 'goku-slot-strip';
                 lbl.innerText = '🌙 NIGHT LOCK — 1:00 AM TO 4:00 AM';
@@ -1948,6 +1964,32 @@ javascript:(function(){
         }
 
         // ===== COPY SIGNAL (feature 7) =====
+        function refreshDemoBtn() {
+            const btn = document.getElementById('goku-demo-btn');
+            if (!btn) return;
+            btn.innerText = demoMode ? '🧪 DEMO ON' : '🧪 DEMO OFF';
+            btn.classList.toggle('on', demoMode);
+        }
+        document.getElementById('goku-demo-btn').onclick = () => {
+            if (demoMode) {
+                demoMode = false;
+                refreshDemoBtn();
+                slotCache = { period: null, result: null };
+                updatePredictionDisplay();
+                showToast('info', '🧪 DEMO OFF', 'Teeno game ki slot limit wapas ON');
+                return;
+            }
+            showModal('🧪 DEMO MODE ON KARUN?',
+                'Demo ON hote hi <b>WinGo, K3 aur TRX teeno ki slot limit hat jayegi</b> — har period prediction banegi aur bot START ho to <b>har minute bet lagega</b>. Raat 1-4 AM wala WinGo NIGHT LOCK bhi demo me nahi lagega.<br><br>Ye sirf test karne ke liye hai. Test ho jaye to DEMO OFF kar dena.',
+                'warn', () => {
+                    demoMode = true;
+                    refreshDemoBtn();
+                    slotCache = { period: null, result: null };
+                    updatePredictionDisplay();
+                    showToast('info', '🧪 DEMO ON', 'Slot limit OFF — har period prediction + auto bet');
+                    if (isBotRunning) setTimeout(() => executeAutoBetSequence(), 800);
+                });
+        };
         document.getElementById('goku-copy-btn').onclick = async () => {
             if (!currentPredictionObj || !lastPeriodFetched) {
                 showToast('info', '📋 SIGNAL NAHI HAI', 'Pehle prediction aane do');
