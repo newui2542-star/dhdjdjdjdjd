@@ -437,7 +437,7 @@ javascript:(function(){
 #goku-pred.goku-pred-pop{animation:gokuPredPop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes gokuPredPop{0%{transform:scale(.55);opacity:.2}100%{transform:scale(1);opacity:1}}
 .goku-util-row{display:flex;gap:6px;margin-top:8px}
-#goku-demo-btn{border-color:rgba(229,154,154,.5);color:#E8A3A3}
+#goku-demo-btn{display:block!important;width:100%;margin-top:8px;padding:11px 4px;border-radius:10px;border:1.5px solid rgba(229,154,154,.65);background:rgba(196,91,107,.16);color:#E8A3A3;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:900;letter-spacing:1px;cursor:pointer}
 #goku-demo-btn.on{background:linear-gradient(135deg,#C45B6B,#9C3D4E)!important;color:#fff!important;box-shadow:0 0 14px rgba(229,154,154,.45)}
 .goku-manual-bal{display:flex;gap:6px;margin-top:8px;align-items:center}
 .goku-manual-bal input{flex:1;min-width:0;padding:9px 10px;border-radius:10px;border:1px solid rgba(227,192,143,.38);background:rgba(0,0,0,.25);color:#F5EAD9;font-weight:800;font-size:13px;outline:none}
@@ -692,9 +692,9 @@ javascript:(function(){
 
                         <div class="goku-util-row">
                             <button class="goku-util-btn" id="goku-copy-btn">📋 COPY SIGNAL</button>
-                            <button class="goku-util-btn" id="goku-demo-btn">🧪 DEMO OFF</button>
                         </div>
 
+                        <button id="goku-demo-btn">🧪 DEMO OFF — SLOT LIMIT ON</button>
                         <button class="goku-start-btn" id="goku-bot-btn">⚡ START</button>
                     </div>
 
@@ -1967,7 +1967,7 @@ javascript:(function(){
         function refreshDemoBtn() {
             const btn = document.getElementById('goku-demo-btn');
             if (!btn) return;
-            btn.innerText = demoMode ? '🧪 DEMO ON' : '🧪 DEMO OFF';
+            btn.innerText = demoMode ? '🧪 DEMO ON — SLOT LIMIT OFF' : '🧪 DEMO OFF — SLOT LIMIT ON';
             btn.classList.toggle('on', demoMode);
         }
         document.getElementById('goku-demo-btn').onclick = () => {
